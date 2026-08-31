@@ -1,0 +1,146 @@
+import aipanArt from "@/assets/art-aipan.jpg";
+import mandalaArt from "@/assets/art-mandala.jpg";
+import gondArt from "@/assets/art-gond.jpg";
+import aipanKit from "@/assets/kit-aipan.jpg";
+import mandalaKit from "@/assets/kit-mandala.jpg";
+import gondKit from "@/assets/kit-gond.jpg";
+
+export type ArtFormSlug = "aipan" | "mandala" | "gond";
+
+export type ArtForm = {
+  slug: ArtFormSlug;
+  name: string;
+  origin: string;
+  short: string;
+  story: string;
+  art: string;
+  accent: "maroon" | "royal" | "forest";
+};
+
+export const artForms: ArtForm[] = [
+  {
+    slug: "aipan",
+    name: "Aipan",
+    origin: "Uttarakhand",
+    short: "Geometric stories drawn from the traditional art of Uttarakhand.",
+    story:
+      "Aipan is drawn on doorsteps and walls in the Kumaon hills — white rice paste on red earth, made to welcome, to bless, to mark a day as special. Every grid, dot and lotus carries a meaning passed down by the women who painted them.",
+    art: aipanArt,
+    accent: "maroon",
+  },
+  {
+    slug: "mandala",
+    name: "Mandala",
+    origin: "Pan-Indian",
+    short: "Ancient patterns transformed into a mindful creative experience.",
+    story:
+      "A mandala begins at the centre and grows outward, one steady ring at a time. Painting one is less about the finished circle and more about the slow, quiet hour it takes you to get there.",
+    art: mandalaArt,
+    accent: "royal",
+  },
+  {
+    slug: "gond",
+    name: "Gond",
+    origin: "Madhya Pradesh",
+    short: "Bring the rhythm of Gond storytelling into your own hands.",
+    story:
+      "Gond artists of central India fill animals, trees and rivers with dots and dashes — each pattern a kind of heartbeat. The paintings are folk tales told without words, in colours borrowed from the forest.",
+    art: gondArt,
+    accent: "forest",
+  },
+];
+
+export type Product = {
+  slug: string;
+  name: string;
+  form: ArtFormSlug;
+  price: number;
+  short: string;
+  image: string;
+  difficulty: string;
+  time: string;
+  inside: string[];
+  gifting: string;
+};
+
+export const products: Product[] = [
+  {
+    slug: "aipan-coaster-set",
+    name: "Aipan Wooden Coaster Set",
+    form: "aipan",
+    price: 1490,
+    short: "Four mango-wood coasters, pre-marked with Kumaoni grids to paint in white and gold.",
+    image: aipanKit,
+    difficulty: "Beginner",
+    time: "2–3 hours",
+    inside: [
+      "4 mango-wood coasters with faint guide lines",
+      "3 pots of pigment — chalk white, deep maroon, antique gold",
+      "2 fine liner brushes + 1 dotting tool",
+      "Aipan pattern booklet with 12 motifs",
+      "Sealant sachet and lint cloth",
+    ],
+    gifting: "Arrives in a maroon rigid box with gold-foiled lotus — ready to gift as is.",
+  },
+  {
+    slug: "mandala-wall-panel",
+    name: "Mandala Wall Panel",
+    form: "mandala",
+    price: 1890,
+    short: "A round birch panel with a pre-drawn mandala, gold ink and three jewel pigments.",
+    image: mandalaKit,
+    difficulty: "Gentle",
+    time: "3–4 hours",
+    inside: [
+      "10-inch birch panel, mandala outline pre-printed",
+      "Royal blue, terracotta and cream pigments",
+      "Gold ink with dropper",
+      "3 detail brushes (00, 000, liner)",
+      "Guide card on layering and breathing pace",
+      "Brass hanging hook",
+    ],
+    gifting: "Deep green box, gold thread tie, blank note card included.",
+  },
+  {
+    slug: "gond-canvas-kit",
+    name: "Gond Storyteller Canvas",
+    form: "gond",
+    price: 1690,
+    short: "Handmade paper canvas outlined with a Gond deer, waiting for your dots and dashes.",
+    image: gondKit,
+    difficulty: "Beginner",
+    time: "3 hours",
+    inside: [
+      "A4 handmade paper canvas with Gond outline",
+      "Forest green, indigo, terracotta and mustard paints",
+      "4 brushes + 3 wooden dotting tools",
+      "Palette dish",
+      "Story card on Gond art and its makers",
+    ],
+    gifting: "Royal blue box with gold lotus emblem and story card.",
+  },
+];
+
+export const giftCategories = [
+  {
+    title: "For Friends",
+    copy: "Something to make together on a slow Sunday.",
+    accent: "terracotta",
+  },
+  { title: "For Family", copy: "A shared evening instead of another object.", accent: "maroon" },
+  { title: "For Art Lovers", copy: "Pigments, gold ink and a form they haven't tried.", accent: "royal" },
+  { title: "For Curious Minds", copy: "A first brush, a first pattern, a first story.", accent: "forest" },
+];
+
+export const pillars = [
+  { title: "Learn", copy: "Discover the story behind the art." },
+  { title: "Create", copy: "Make it yourself instead of simply buying it." },
+  { title: "Connect", copy: "Experience Indian heritage in a personal way." },
+  { title: "Keep", copy: "Turn the finished artwork into something meaningful." },
+];
+
+export const inr = (n: number) => `₹${n.toLocaleString("en-IN")}`;
+
+export const getForm = (slug: string) => artForms.find((f) => f.slug === slug);
+export const getProduct = (slug: string) => products.find((p) => p.slug === slug);
+export const productsByForm = (slug: string) => products.filter((p) => p.form === slug);
