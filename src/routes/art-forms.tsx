@@ -40,7 +40,7 @@ function ArtFormsPage() {
         {artForms.map((form, i) => (
           <section key={form.slug} className={i % 2 === 1 ? "haveli-wall py-20 md:py-28" : ""}>
             <div
-              className={`mx-auto grid max-w-[1400px] items-center gap-12 px-5 md:grid-cols-2 md:gap-20 md:px-10 ${
+              className={`container-page grid items-center gap-12 md:grid-cols-2 md:gap-20 ${
                 i % 2 === 1 ? "md:[&>*:first-child]:order-2" : ""
               }`}
             >

@@ -47,7 +47,7 @@ function OurStory() {
 
         <div className="mx-auto mt-20 grid max-w-4xl gap-12 md:grid-cols-2">
           <Reveal>
-            <h2 className="text-3xl">Our Philosophy</h2>
+            <h2 id="philosophy" className="scroll-mt-32 text-3xl">Our Philosophy</h2>
             <p className="body-lede mt-5">
               Heritage survives when it is practised. So we don't sell finished artwork — we hand
               over the pigments, the guide lines and the story, and leave the making to you.

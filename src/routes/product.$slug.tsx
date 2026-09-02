@@ -41,7 +41,7 @@ function ProductPage() {
 
   return (
     <div className="page-top">
-      <div className="mx-auto grid max-w-[1400px] gap-12 px-5 md:grid-cols-2 md:gap-16 md:px-10">
+      <div className="container-page grid items-start gap-12 md:grid-cols-2 md:gap-16">
         <Reveal className="zoom-frame border border-border/70">
           <img
             src={product.image}
@@ -104,7 +104,7 @@ function ProductPage() {
 
       {/* What's inside */}
       <section className="py-20 md:py-28">
-        <div className="mx-auto grid max-w-[1400px] gap-12 px-5 md:grid-cols-[0.9fr_1.1fr] md:gap-20 md:px-10">
+        <div className="container-page grid gap-12 md:grid-cols-[0.9fr_1.1fr] md:gap-20">
           <Reveal>
             <p className="eyebrow">What's Inside</p>
             <h2 className="display-lg mt-4">Everything, nothing extra</h2>

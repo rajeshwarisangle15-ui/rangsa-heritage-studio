@@ -37,7 +37,7 @@ function CollectionPage() {
   return (
     <div className="page-top">
       <section className="haveli-wall">
-        <div className="mx-auto grid max-w-[1400px] items-center gap-12 px-5 py-16 md:grid-cols-2 md:gap-20 md:px-10 md:py-24">
+        <div className="container-page grid items-center gap-12 section-y md:grid-cols-2 md:gap-20">
           <Reveal>
             <p className="eyebrow">{form.origin}</p>
             <h1 className="display-xl mt-4">{form.name}</h1>
