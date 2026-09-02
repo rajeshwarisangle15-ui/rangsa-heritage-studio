@@ -2,19 +2,18 @@ import { Link } from "@tanstack/react-router";
 import hands from "@/assets/hands-creating.jpg";
 import gifting from "@/assets/gifting.jpg";
 import { giftCategories, pillars, products, inr, artForms } from "@/lib/rangsa-data";
-import { Elephant, Lotus, Paisley, Peacock, PeacockFeather, VineRule } from "./Motifs";
+import { Elephant, Lotus, Paisley, Peacock } from "./Motifs";
 import { Reveal, useInView } from "./Reveal";
 
 /* ---------------- Storytelling ---------------- */
 
 export function Storytelling() {
   return (
-    <section className="py-24 md:py-36">
-      <div className="mx-auto grid max-w-[1400px] items-center gap-14 px-5 md:grid-cols-2 md:gap-20 md:px-10">
-        <Reveal>
+    <section className="section-y">
+      <div className="container-page grid items-center gap-14 md:grid-cols-2 md:gap-16 lg:gap-20">
+        <Reveal className="max-w-xl">
           <p className="eyebrow">Our Purpose</p>
           <h2 className="display-lg mt-4 max-w-md">Where Heritage Meets Your Hands</h2>
-          <VineRule className="mt-7 h-4 w-36 text-gold" />
           <div className="mt-7 space-y-5">
             <p className="body-lede">
               Many Indian art forms once lived in everyday life — on doorsteps, walls, cloth and
@@ -26,25 +25,23 @@ export function Storytelling() {
               heritage in your own hand.
             </p>
           </div>
-          <div className="mt-9 flex items-center gap-6 text-gold">
-            <Lotus className="h-6 w-10" />
-            <Paisley className="h-7 w-8" />
-            <Elephant className="h-7 w-10 text-forest/70" />
-          </div>
+          <Link
+            to="/art-forms"
+            className="mt-9 inline-block border-b border-gold/50 pb-1 text-[0.7rem] uppercase tracking-[0.2em] text-maroon transition-colors duration-500 hover:border-maroon"
+          >
+            Read the art forms
+          </Link>
         </Reveal>
 
-        <Reveal delay={140} className="relative">
-          <div className="arch zoom-frame border border-gold/40">
-            <img
-              src={hands}
-              alt="Hands painting fine white Aipan patterns onto a wooden panel"
-              loading="lazy"
-              width={1280}
-              height={1600}
-              className="aspect-[4/5] w-full object-cover"
-            />
-          </div>
-          <PeacockFeather className="absolute -bottom-8 -left-8 hidden h-32 w-9 text-maroon/25 lg:block" />
+        <Reveal delay={140} className="zoom-frame border border-border/70">
+          <img
+            src={hands}
+            alt="Hands painting fine white Aipan patterns onto a wooden panel"
+            loading="lazy"
+            width={1280}
+            height={1600}
+            className="aspect-[4/5] w-full object-cover"
+          />
         </Reveal>
       </div>
     </section>
@@ -53,28 +50,26 @@ export function Storytelling() {
 
 /* ---------------- Why RangSa ---------------- */
 
-const pillarIcons = [Lotus, Paisley, Peacock, Elephant];
+const pillarIcons = [Lotus, Paisley, Peacock, Elephant] as const;
 
 export function WhyRangSa() {
   return (
-    <section className="haveli-wall py-24 md:py-32">
-      <div className="mx-auto max-w-[1400px] px-5 md:px-10">
-        <Reveal className="text-center">
+    <section className="haveli-wall section-y">
+      <div className="container-page">
+        <Reveal className="max-w-xl">
           <p className="eyebrow">Why RangSa</p>
           <h2 className="display-lg mt-4">Made slowly, kept for long</h2>
         </Reveal>
 
-        <div className="mt-16 grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
           {pillars.map((p, i) => {
-            const Icon = pillarIcons[i];
+            const Icon = pillarIcons[i % pillarIcons.length];
             return (
-              <Reveal key={p.title} delay={i * 120} className="bg-background">
-                <div className="group h-full px-8 py-12 transition-colors duration-700 hover:bg-secondary/70">
-                  <Icon className="h-9 w-12 text-gold transition-colors duration-700 group-hover:text-maroon" />
-                  <h3 className="mt-8 text-2xl">{p.title}</h3>
-                  <p className="mt-3 text-sm font-light leading-relaxed text-muted-foreground">
-                    {p.copy}
-                  </p>
+              <Reveal key={p.title} delay={i * 110}>
+                <div className="flex h-full flex-col border-t border-border pt-6">
+                  <Icon className="h-8 w-11 text-gold" />
+                  <h3 className="mt-6 text-2xl">{p.title}</h3>
+                  <p className="body-note mt-3">{p.copy}</p>
                 </div>
               </Reveal>
             );
@@ -98,52 +93,41 @@ export function Process() {
   const { ref, shown } = useInView<HTMLDivElement>(0.2);
 
   return (
-    <section ref={ref} className="py-24 md:py-32">
-      <div className="mx-auto max-w-[1100px] px-5 text-center md:px-10">
-        <p className="eyebrow">The Journey</p>
-        <h2 className="display-lg mt-4">From wall paintings to your table</h2>
+    <section ref={ref} className="section-y">
+      <div className="container-page">
+        <Reveal className="max-w-xl">
+          <p className="eyebrow">The Journey</p>
+          <h2 className="display-lg mt-4">From wall paintings to your table</h2>
+        </Reveal>
 
         <svg
-          viewBox="0 0 800 120"
+          viewBox="0 0 800 60"
+          preserveAspectRatio="none"
           aria-hidden="true"
-          className="mx-auto mt-14 h-24 w-full text-gold"
+          className="mt-12 h-10 w-full text-gold"
           fill="none"
           stroke="currentColor"
           strokeWidth="1"
           strokeLinecap="round"
         >
-          <path d="M40 60h720" className="draw-line" data-shown={shown} pathLength={1} />
+          <path d="M0 40h800" className="draw-line" data-shown={shown} pathLength={1} />
           <path
-            d="M120 60c20-26 46-26 66 0-20 26-46 26-66 0z"
+            d="M386 26c12 8 12 20 0 28-12-8-12-20 0-28z"
             className="draw-line"
             data-shown={shown}
-            style={{ transitionDelay: "600ms" }}
-            pathLength={1}
-          />
-          <path
-            d="M400 34c14 10 14 42 0 52-14-10-14-42 0-52z"
-            className="draw-line"
-            data-shown={shown}
-            style={{ transitionDelay: "900ms" }}
-            pathLength={1}
-          />
-          <path
-            d="M614 60c20-26 46-26 66 0-20 26-46 26-66 0z"
-            className="draw-line"
-            data-shown={shown}
-            style={{ transitionDelay: "1200ms" }}
+            style={{ transitionDelay: "700ms" }}
             pathLength={1}
           />
         </svg>
 
-        <ol className="mt-4 grid gap-10 text-left sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map((s, i) => (
-            <Reveal as="li" key={s.title} delay={i * 180}>
-              <span className="font-display text-4xl text-gold">0{i + 1}</span>
-              <h3 className="mt-3 text-xl">{s.title}</h3>
-              <p className="mt-2 text-sm font-light leading-relaxed text-muted-foreground">
-                {s.copy}
-              </p>
+            <Reveal as="li" key={s.title} delay={i * 150}>
+              <div className="flex h-full flex-col">
+                <span className="font-display text-3xl text-gold">0{i + 1}</span>
+                <h3 className="mt-3 text-xl">{s.title}</h3>
+                <p className="body-note mt-2">{s.copy}</p>
+              </div>
             </Reveal>
           ))}
         </ol>
@@ -163,28 +147,30 @@ export function ProductCard({
 }) {
   const form = artForms.find((f) => f.slug === product.form);
   return (
-    <Reveal as="article" delay={index * 130} className="group">
-      <Link to="/product/$slug" params={{ slug: product.slug }} className="block">
-        <div className="zoom-frame border border-gold/35 bg-card transition-shadow duration-700 group-hover:shadow-[var(--shadow-haveli)]">
+    <Reveal as="article" delay={index * 130} className="group h-full">
+      <Link
+        to="/product/$slug"
+        params={{ slug: product.slug }}
+        className="flex h-full flex-col"
+      >
+        <div className="zoom-frame border border-border/70 bg-card transition-shadow duration-700 group-hover:shadow-[var(--shadow-haveli)]">
           <img
             src={product.image}
             alt={product.name}
             loading="lazy"
             width={1280}
             height={1280}
-            className="aspect-square w-full object-cover"
+            className="aspect-[4/5] w-full object-cover"
           />
         </div>
-        <p className="mt-5 text-[0.6rem] uppercase tracking-[0.28em] text-muted-foreground">
+        <p className="mt-6 text-[0.6rem] uppercase tracking-[0.26em] text-muted-foreground">
           {form?.name}
         </p>
-        <h3 className="mt-2 text-2xl">{product.name}</h3>
-        <p className="mt-2 text-sm font-light leading-relaxed text-muted-foreground">
-          {product.short}
-        </p>
-        <div className="mt-4 flex items-center justify-between">
+        <h3 className="mt-2 text-2xl leading-tight">{product.name}</h3>
+        <p className="body-note mt-3">{product.short}</p>
+        <div className="mt-auto flex items-baseline justify-between gap-4 pt-6">
           <span className="font-display text-xl text-maroon">{inr(product.price)}</span>
-          <span className="border-b border-gold/60 pb-1 text-[0.65rem] uppercase tracking-[0.22em] text-maroon transition-colors duration-500 group-hover:border-maroon">
+          <span className="border-b border-gold/50 pb-1 text-[0.65rem] uppercase tracking-[0.2em] text-maroon transition-colors duration-500 group-hover:border-maroon">
             Create Yours
           </span>
         </div>
@@ -195,19 +181,26 @@ export function ProductCard({
 
 export function ProductRail() {
   return (
-    <section className="py-24 md:py-32">
-      <div className="mx-auto max-w-[1400px] px-5 md:px-10">
-        <Reveal className="flex flex-wrap items-end justify-between gap-6">
-          <div>
+    <section className="section-y">
+      <div className="container-page">
+        <Reveal className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+          <div className="max-w-xl">
             <p className="eyebrow">The Kits</p>
             <h2 className="display-lg mt-4">Begin with one afternoon</h2>
+            <p className="body-note mt-5 max-w-md">
+              Three art forms, curated as complete kits — pigments, surfaces, brushes and the story
+              behind each one.
+            </p>
           </div>
-          <Link to="/shop" className="btn-outline-gold">
-            View All Kits
+          <Link
+            to="/shop"
+            className="shrink-0 border-b border-gold/50 pb-1 text-[0.7rem] uppercase tracking-[0.2em] text-maroon transition-colors duration-500 hover:border-maroon"
+          >
+            View all kits
           </Link>
         </Reveal>
 
-        <div className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-14 grid items-stretch gap-x-10 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
           {products.map((p, i) => (
             <ProductCard key={p.slug} product={p} index={i} />
           ))}
@@ -228,20 +221,20 @@ const giftAccent: Record<string, string> = {
 
 export function Gifting() {
   return (
-    <section className="haveli-wall py-24 md:py-32">
-      <div className="mx-auto grid max-w-[1400px] items-center gap-14 px-5 lg:grid-cols-[1.1fr_1fr] lg:gap-20 md:px-10">
-        <Reveal className="zoom-frame border border-gold/40">
+    <section className="haveli-wall section-y">
+      <div className="container-page grid items-start gap-14 lg:grid-cols-2 lg:gap-20">
+        <Reveal className="zoom-frame border border-border/70">
           <img
             src={gifting}
             alt="Maroon and deep green RangSa gift boxes with gold lotus foiling"
             loading="lazy"
             width={1600}
             height={1200}
-            className="aspect-[4/3] w-full object-cover"
+            className="aspect-[4/5] w-full object-cover"
           />
         </Reveal>
 
-        <Reveal delay={140}>
+        <Reveal delay={140} className="max-w-xl">
           <p className="eyebrow">Gifting</p>
           <h2 className="display-lg mt-4 max-w-sm">Give Something They Can Create.</h2>
           <p className="body-lede mt-6 max-w-md">
@@ -249,18 +242,16 @@ export function Gifting() {
             blank card for your note.
           </p>
 
-          <div className="mt-10 grid gap-px border border-border bg-border sm:grid-cols-2">
+          <div className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2">
             {giftCategories.map((g) => (
-              <div key={g.title} className="bg-background px-6 py-7">
+              <div key={g.title} className="flex h-full flex-col border-t border-border pt-5">
                 <h3 className={`text-xl ${giftAccent[g.accent]}`}>{g.title}</h3>
-                <p className="mt-2 text-sm font-light leading-relaxed text-muted-foreground">
-                  {g.copy}
-                </p>
+                <p className="body-note mt-2">{g.copy}</p>
               </div>
             ))}
           </div>
 
-          <Link to="/gifting" className="btn-royal mt-10">
+          <Link to="/gifting" className="btn-royal mt-12">
             Explore Gifting
           </Link>
         </Reveal>
