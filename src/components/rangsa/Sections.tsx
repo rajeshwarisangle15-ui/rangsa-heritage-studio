@@ -83,10 +83,30 @@ export function WhyRangSa() {
 /* ---------------- Process (drawn reveal) ---------------- */
 
 const steps = [
-  { title: "Traditional Art", copy: "A form with centuries behind it." },
-  { title: "Story", copy: "Where it comes from, and why it was made." },
-  { title: "DIY Experience", copy: "Pigments, guide lines, and a slow afternoon." },
-  { title: "Your Creation", copy: "Something finished by your own hand." },
+  {
+    title: "Traditional Art",
+    copy: "A form with centuries behind it.",
+    image: aipanArt,
+    alt: "Traditional Aipan patterns painted by hand",
+  },
+  {
+    title: "Story",
+    copy: "Where it comes from, and why it was made.",
+    image: gondArt,
+    alt: "A Gond painting, dot by dot, in forest colours",
+  },
+  {
+    title: "DIY Art Experience",
+    copy: "Pigments, guide lines, and a slow afternoon.",
+    image: mandalaKit,
+    alt: "A RangSa mandala kit with pigments, brushes and surfaces laid out",
+  },
+  {
+    title: "Your Creation",
+    copy: "Something finished by your own hand.",
+    image: hands,
+    alt: "Hands painting fine white patterns onto a wooden panel",
+  },
 ];
 
 export function Process() {
