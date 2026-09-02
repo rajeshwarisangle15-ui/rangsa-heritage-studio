@@ -35,7 +35,7 @@ function CollectionPage() {
   const items = productsByForm(form.slug);
 
   return (
-    <div className="pt-32">
+    <div className="page-top">
       <section className="haveli-wall">
         <div className="mx-auto grid max-w-[1400px] items-center gap-12 px-5 py-16 md:grid-cols-2 md:gap-20 md:px-10 md:py-24">
           <Reveal>
@@ -45,7 +45,7 @@ function CollectionPage() {
             <p className="body-lede mt-7 max-w-md">{form.story}</p>
             <Lotus className="mt-8 h-6 w-10 text-gold" />
           </Reveal>
-          <Reveal delay={140} className="zoom-frame arch border border-gold/40">
+          <Reveal delay={140} className="zoom-frame arch border border-border/70">
             <img
               src={form.art}
               alt={`${form.name} artwork`}
@@ -57,7 +57,7 @@ function CollectionPage() {
         </div>
       </section>
 
-      <div className="mx-auto max-w-[1400px] px-5 py-20 md:px-10 md:py-28">
+      <div className="container-page section-y">
         <Reveal>
           <h2 className="display-lg">The {form.name} kits</h2>
         </Reveal>

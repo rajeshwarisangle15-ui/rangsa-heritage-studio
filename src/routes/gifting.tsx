@@ -30,8 +30,8 @@ const accent: Record<string, string> = {
 
 function GiftingPage() {
   return (
-    <div className="pt-36">
-      <div className="mx-auto max-w-[1400px] px-5 md:px-10">
+    <div className="page-top">
+      <div className="container-page">
         <Reveal className="mx-auto max-w-2xl text-center">
           <p className="eyebrow">Gifting</p>
           <h1 className="display-lg mt-4">Give Something They Can Create.</h1>
@@ -41,7 +41,7 @@ function GiftingPage() {
           </p>
         </Reveal>
 
-        <Reveal delay={120} className="zoom-frame mt-14 border border-gold/40">
+        <Reveal delay={120} className="zoom-frame mt-14 border border-border/70">
           <img
             src={gift}
             alt="Stacked maroon and deep green RangSa gift boxes with gold lotus foiling"

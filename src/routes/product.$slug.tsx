@@ -40,9 +40,9 @@ function ProductPage() {
   const { product, form } = Route.useLoaderData();
 
   return (
-    <div className="pt-32">
+    <div className="page-top">
       <div className="mx-auto grid max-w-[1400px] gap-12 px-5 md:grid-cols-2 md:gap-16 md:px-10">
-        <Reveal className="zoom-frame border border-gold/40">
+        <Reveal className="zoom-frame border border-border/70">
           <img
             src={product.image}
             alt={product.name}
@@ -80,7 +80,7 @@ function ProductPage() {
             ))}
           </dl>
 
-          <div className="mt-9 flex items-start gap-3 border border-gold/40 bg-secondary/50 px-5 py-4">
+          <div className="mt-9 flex items-start gap-3 border border-border/70 bg-secondary/50 px-5 py-4">
             <Paisley className="mt-1 h-6 w-7 shrink-0 text-gold" />
             <p className="text-sm font-light leading-relaxed text-muted-foreground">
               {product.gifting}
@@ -128,7 +128,7 @@ function ProductPage() {
 
       {/* Journey */}
       <section className="haveli-wall py-20 md:py-28">
-        <div className="mx-auto max-w-[1400px] px-5 md:px-10">
+        <div className="container-page">
           <Reveal className="text-center">
             <p className="eyebrow">Your Creative Journey</p>
             <h2 className="display-lg mt-4">Four quiet steps</h2>

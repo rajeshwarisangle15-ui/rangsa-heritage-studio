@@ -27,8 +27,8 @@ const accentText: Record<string, string> = {
 
 function ArtFormsPage() {
   return (
-    <div className="pt-36">
-      <div className="mx-auto max-w-[1400px] px-5 md:px-10">
+    <div className="page-top">
+      <div className="container-page">
         <Reveal className="max-w-2xl">
           <p className="eyebrow">Our Art</p>
           <h1 className="display-lg mt-4">Three forms, opened like a book</h1>
@@ -44,7 +44,7 @@ function ArtFormsPage() {
                 i % 2 === 1 ? "md:[&>*:first-child]:order-2" : ""
               }`}
             >
-              <Reveal className="zoom-frame arch border border-gold/40">
+              <Reveal className="zoom-frame arch border border-border/70">
                 <img
                   src={form.art}
                   alt={`${form.name} artwork`}
