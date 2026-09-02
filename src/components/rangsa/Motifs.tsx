@@ -117,24 +117,3 @@ export function VineRule({ className = "" }: { className?: string }) {
     </svg>
   );
 }
-
-/** Repeating footer border: elephants, lotus, peacocks, paisley, arches, vines. */
-export function FooterBorder({ className = "" }: { className?: string }) {
-  return (
-    <div className={`w-full overflow-hidden ${className}`} aria-hidden="true">
-      <div className="flex min-w-full items-end justify-between gap-6 opacity-70">
-        {Array.from({ length: 7 }).map((_, i) => (
-          <div key={i} className="flex shrink-0 items-end gap-5">
-            <Elephant className="h-8 w-11 text-forest/70" />
-            <Lotus className="h-6 w-9 text-maroon/60" />
-            <Paisley className="h-7 w-8 text-gold" />
-            <Peacock className="h-9 w-9 text-forest/70" />
-            <Paisley className="h-7 w-8 -scale-x-100 text-gold" />
-            <Lotus className="h-6 w-9 text-maroon/60" />
-          </div>
-        ))}
-      </div>
-      <div className="gold-rule mt-3" />
-    </div>
-  );
-}

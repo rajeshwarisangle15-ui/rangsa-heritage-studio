@@ -348,3 +348,13 @@
     border-color: var(--gold);
   }
 }
+
+@utility footer-link {
+  font-size: 0.875rem;
+  font-weight: 300;
+  color: color-mix(in oklab, var(--foreground) 78%, var(--background));
+  transition: color 400ms ease;
+  &:hover {
+    color: var(--maroon);
+  }
+}
