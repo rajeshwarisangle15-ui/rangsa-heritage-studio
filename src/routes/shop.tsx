@@ -22,8 +22,8 @@ export const Route = createFileRoute("/shop")({
 
 function Shop() {
   return (
-    <div className="pt-36 pb-10">
-      <div className="mx-auto max-w-[1400px] px-5 md:px-10">
+    <div className="page-top pb-4">
+      <div className="container-page">
         <Reveal className="max-w-2xl">
           <p className="eyebrow">The Collection</p>
           <h1 className="display-lg mt-4">Every kit is a small studio</h1>

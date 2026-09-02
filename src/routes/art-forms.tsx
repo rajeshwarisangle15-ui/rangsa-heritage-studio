@@ -27,8 +27,8 @@ const accentText: Record<string, string> = {
 
 function ArtFormsPage() {
   return (
-    <div className="pt-36">
-      <div className="mx-auto max-w-[1400px] px-5 md:px-10">
+    <div className="page-top">
+      <div className="container-page">
         <Reveal className="max-w-2xl">
           <p className="eyebrow">Our Art</p>
           <h1 className="display-lg mt-4">Three forms, opened like a book</h1>
@@ -40,11 +40,11 @@ function ArtFormsPage() {
         {artForms.map((form, i) => (
           <section key={form.slug} className={i % 2 === 1 ? "haveli-wall py-20 md:py-28" : ""}>
             <div
-              className={`mx-auto grid max-w-[1400px] items-center gap-12 px-5 md:grid-cols-2 md:gap-20 md:px-10 ${
+              className={`container-page grid items-center gap-12 md:grid-cols-2 md:gap-20 ${
                 i % 2 === 1 ? "md:[&>*:first-child]:order-2" : ""
               }`}
             >
-              <Reveal className="zoom-frame arch border border-gold/40">
+              <Reveal className="zoom-frame arch border border-border/70">
                 <img
                   src={form.art}
                   alt={`${form.name} artwork`}

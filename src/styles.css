@@ -180,6 +180,51 @@
   font-weight: 300;
 }
 
+@utility body-note {
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: var(--muted-foreground);
+  font-weight: 300;
+}
+
+/* ---------- one layout grid for the whole site ---------- */
+
+@utility container-page {
+  width: 100%;
+  max-width: 84rem; /* 1344px */
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+  @media (min-width: 768px) {
+    padding-inline: 2.5rem;
+  }
+  @media (min-width: 1280px) {
+    padding-inline: 4rem;
+  }
+}
+
+@utility section-y {
+  padding-block: 5rem;
+  @media (min-width: 768px) {
+    padding-block: 7rem;
+  }
+}
+
+@utility section-y-tight {
+  padding-block: 3.5rem;
+  @media (min-width: 768px) {
+    padding-block: 5rem;
+  }
+}
+
+/* page top offset that clears the fixed header on every route */
+@utility page-top {
+  padding-top: 8.5rem;
+  @media (min-width: 768px) {
+    padding-top: 10rem;
+  }
+}
+
+
 /* ---------- architectural + decorative utilities ---------- */
 
 @utility arch {
@@ -301,5 +346,15 @@
   &:hover {
     background: color-mix(in oklab, var(--gold) 14%, transparent);
     border-color: var(--gold);
+  }
+}
+
+@utility footer-link {
+  font-size: 0.875rem;
+  font-weight: 300;
+  color: color-mix(in oklab, var(--foreground) 78%, var(--background));
+  transition: color 400ms ease;
+  &:hover {
+    color: var(--maroon);
   }
 }

@@ -22,8 +22,8 @@ export const Route = createFileRoute("/our-story")({
 
 function OurStory() {
   return (
-    <div className="pt-36">
-      <div className="mx-auto max-w-[1400px] px-5 md:px-10">
+    <div className="page-top">
+      <div className="container-page">
         <Reveal className="mx-auto max-w-3xl text-center">
           <p className="eyebrow">Our Story</p>
           <h1 className="display-xl mt-5">Heritage, kept in use.</h1>
@@ -34,7 +34,7 @@ function OurStory() {
           </p>
         </Reveal>
 
-        <Reveal delay={120} className="zoom-frame arch mx-auto mt-16 max-w-3xl border border-gold/40">
+        <Reveal delay={120} className="zoom-frame arch mx-auto mt-16 max-w-3xl border border-border/70">
           <img
             src={hands}
             alt="A young artist painting Aipan patterns by hand"
@@ -47,7 +47,7 @@ function OurStory() {
 
         <div className="mx-auto mt-20 grid max-w-4xl gap-12 md:grid-cols-2">
           <Reveal>
-            <h2 className="text-3xl">Our Philosophy</h2>
+            <h2 id="philosophy" className="scroll-mt-32 text-3xl">Our Philosophy</h2>
             <p className="body-lede mt-5">
               Heritage survives when it is practised. So we don't sell finished artwork — we hand
               over the pigments, the guide lines and the story, and leave the making to you.
