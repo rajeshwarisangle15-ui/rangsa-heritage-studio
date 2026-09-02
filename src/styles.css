@@ -358,3 +358,29 @@
     color: var(--maroon);
   }
 }
+
+/* ---------- art-form card flip (subtle 3D, no bounce) ---------- */
+
+@utility flip-scene {
+  perspective: 1600px;
+}
+
+@utility flip-inner {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+  &[data-flipped="true"] {
+    transform: rotateY(180deg);
+  }
+}
+
+@utility flip-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+@utility flip-back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+}
