@@ -15,27 +15,27 @@ export function Hero() {
       />
       <div className="absolute inset-0 -z-10 bg-gradient-to-b from-background/80 via-background/85 to-background" />
 
-      <div className="container-page grid items-center gap-14 pb-20 pt-36 md:gap-16 md:pb-28 md:pt-44 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20">
+      <div className="container-page grid items-center gap-10 pb-14 pt-28 md:gap-14 md:pb-16 md:pt-32 lg:min-h-[100svh] lg:grid-cols-[1.05fr_0.95fr] lg:gap-20 lg:pb-10 lg:pt-28">
         {/* Copy column — left aligned, editorial hierarchy */}
         <div className="max-w-xl">
           <p className="eyebrow">DIY Indian Art Kits</p>
 
-          <h1 className="display-xl mt-5">
+          <h1 className="display-xl mt-4">
             Gateway to a
             <br />
             Forgotten Canvas
           </h1>
 
-          <p className="mt-7 font-display text-2xl leading-snug text-foreground/85 md:text-[1.75rem]">
+          <p className="mt-5 font-display text-2xl leading-snug text-foreground/85 md:text-[1.65rem]">
             DIY art kits inspired by India's forgotten art forms.
           </p>
 
-          <p className="body-note mt-5 max-w-md">
+          <p className="body-note mt-4 max-w-md">
             Everything you need to learn, create and bring traditional Indian art into your own
             space.
           </p>
 
-          <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+          <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
             <Link to="/shop" className="btn-royal">
               Explore Art Kits
             </Link>
@@ -56,10 +56,10 @@ export function Hero() {
               alt="An Aipan DIY art kit — wooden coasters, pigments and fine brushes laid out on cream linen"
               width={1280}
               height={1280}
-              className="aspect-[4/5] w-full object-cover"
+              className="aspect-[4/5] max-h-[52vh] w-full object-cover lg:max-h-[58vh]"
             />
           </div>
-          <p className="mt-5 text-[0.65rem] uppercase tracking-[0.24em] text-muted-foreground">
+          <p className="mt-4 text-[0.65rem] uppercase tracking-[0.24em] text-muted-foreground">
             Aipan Kit · Uttarakhand
           </p>
         </div>

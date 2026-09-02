@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { artForms } from "@/lib/rangsa-data";
 import { CuspedArch } from "./Motifs";
@@ -21,8 +22,94 @@ const accentText: Record<string, string> = {
   forest: "text-forest",
 };
 
+function ArtFormCard({ form, flipped, onFlip }: {
+  form: (typeof artForms)[number];
+  flipped: boolean;
+  onFlip: () => void;
+}) {
+  return (
+    <div className="group flex h-full flex-col">
+      <div
+        role="button"
+        tabIndex={0}
+        aria-pressed={flipped}
+        aria-label={`Flip the ${form.name} card`}
+        onClick={onFlip}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            onFlip();
+          }
+        }}
+        className="flip-scene cursor-pointer outline-none"
+      >
+        <div className="flip-inner" data-flipped={flipped}>
+          {/* front */}
+          <div
+            className={`flip-face arch zoom-frame relative overflow-hidden border border-border/70 bg-card transition-all duration-700 group-hover:shadow-[var(--shadow-lift)] ${accentRing[form.accent]}`}
+          >
+            <img
+              src={form.art}
+              alt={`${form.name} artwork`}
+              loading="lazy"
+              width={1024}
+              height={1280}
+              className="aspect-[3/4] w-full object-cover opacity-90 saturate-[0.9] transition-all duration-1000 group-hover:opacity-100 group-hover:saturate-100"
+            />
+            <div
+              className={`pointer-events-none absolute inset-0 bg-gradient-to-t ${accentGlow[form.accent]} via-transparent to-transparent opacity-70 transition-opacity duration-700 group-hover:opacity-30`}
+            />
+            <div className="absolute inset-x-0 bottom-0 p-6">
+              <Link
+                to="/collections/$slug"
+                params={{ slug: form.slug }}
+                onClick={(e) => e.stopPropagation()}
+                className="inline-block border-b border-gold/60 pb-1 font-display text-3xl text-cream transition-colors duration-500 hover:border-cream"
+              >
+                {form.name}
+              </Link>
+              <p className="mt-2 text-[0.6rem] uppercase tracking-[0.26em] text-cream/70">
+                {form.origin}
+              </p>
+            </div>
+          </div>
+
+          {/* back */}
+          <div className="flip-face flip-back arch flex flex-col justify-center border border-gold/35 bg-parchment p-8">
+            <Link
+              to="/collections/$slug"
+              params={{ slug: form.slug }}
+              onClick={(e) => e.stopPropagation()}
+              className={`inline-block self-start border-b border-gold/60 pb-1 font-display text-3xl transition-colors duration-500 ${accentText[form.accent]} hover:border-current`}
+            >
+              {form.name}
+            </Link>
+            <p className="mt-2 text-[0.6rem] uppercase tracking-[0.26em] text-muted-foreground">
+              {form.origin}
+            </p>
+            <p className="body-note mt-6">{form.story}</p>
+            <span className="mt-8 text-[0.6rem] uppercase tracking-[0.22em] text-muted-foreground/70">
+              Tap the card to turn it back
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div className="flex flex-1 flex-col">
+        <p className="body-note mt-6">{form.short}</p>
+        <span
+          className={`mt-auto pt-5 text-[0.65rem] uppercase tracking-[0.2em] ${accentText[form.accent]} opacity-70`}
+        >
+          {flipped ? "Click the name to shop" : "Click the card to read its story"}
+        </span>
+      </div>
+    </div>
+  );
+}
+
 export function HaveliGate() {
   const { ref, shown } = useInView<HTMLDivElement>(0.12);
+  const [flipped, setFlipped] = useState<string | null>(null);
 
   return (
     <section className="relative overflow-hidden haveli-wall section-y" id="explore">
@@ -69,43 +156,11 @@ export function HaveliGate() {
                 delay={i * 160}
                 className="min-w-[76%] snap-center sm:min-w-[52%] md:min-w-0"
               >
-                <Link
-                  to="/collections/$slug"
-                  params={{ slug: form.slug }}
-                  className="group flex h-full flex-col"
-                >
-                  <div
-                    className={`arch zoom-frame relative overflow-hidden border border-border/70 bg-card transition-all duration-700 group-hover:shadow-[var(--shadow-lift)] ${accentRing[form.accent]}`}
-                  >
-                    <img
-                      src={form.art}
-                      alt={`${form.name} artwork`}
-                      loading="lazy"
-                      width={1024}
-                      height={1280}
-                      className="aspect-[3/4] w-full object-cover opacity-90 saturate-[0.9] transition-all duration-1000 group-hover:opacity-100 group-hover:saturate-100"
-                    />
-                    {/* doorway illumination */}
-                    <div
-                      className={`pointer-events-none absolute inset-0 bg-gradient-to-t ${accentGlow[form.accent]} via-transparent to-transparent opacity-70 transition-opacity duration-700 group-hover:opacity-30`}
-                    />
-                    <div className="absolute inset-x-0 bottom-0 p-6">
-                      <p className="font-display text-3xl text-cream">{form.name}</p>
-                      <p className="mt-1 text-[0.6rem] uppercase tracking-[0.26em] text-cream/70">
-                        {form.origin}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="flex flex-1 flex-col">
-                    <p className="body-note mt-6">{form.short}</p>
-                    <span
-                      className={`mt-auto pt-5 text-[0.65rem] uppercase tracking-[0.2em] ${accentText[form.accent]} opacity-70 transition-opacity duration-500 group-hover:opacity-100`}
-                    >
-                      Enter the room
-                    </span>
-                  </div>
-                </Link>
+                <ArtFormCard
+                  form={form}
+                  flipped={flipped === form.slug}
+                  onFlip={() => setFlipped((c) => (c === form.slug ? null : form.slug))}
+                />
               </Reveal>
             ))}
           </div>
