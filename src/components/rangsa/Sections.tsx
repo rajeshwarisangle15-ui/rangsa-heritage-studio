@@ -63,7 +63,7 @@ export function WhyRangSa() {
 
         <div className="mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
           {pillars.map((p, i) => {
-            const Icon = pillarIcons[i % pillarIcons.length];
+            const Icon = pillarIcons[i % pillarIcons.length]!;
             return (
               <Reveal key={p.title} delay={i * 110}>
                 <div className="flex h-full flex-col border-t border-border pt-6">
