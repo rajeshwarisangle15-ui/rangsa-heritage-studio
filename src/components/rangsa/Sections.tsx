@@ -1,5 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import hands from "@/assets/hands-creating.jpg";
+import aipanArt from "@/assets/art-aipan.jpg";
+import gondArt from "@/assets/art-gond.jpg";
+import mandalaKit from "@/assets/kit-mandala.jpg";
 import gifting from "@/assets/gifting.jpg";
 import { giftCategories, pillars, products, inr, artForms } from "@/lib/rangsa-data";
 import { Elephant, Lotus, Paisley, Peacock } from "./Motifs";
@@ -144,8 +147,18 @@ export function Process() {
           {steps.map((s, i) => (
             <Reveal as="li" key={s.title} delay={i * 150}>
               <div className="flex h-full flex-col">
-                <span className="font-display text-3xl text-gold">0{i + 1}</span>
-                <h3 className="mt-3 text-xl">{s.title}</h3>
+                <div className="zoom-frame border border-border/70 bg-card">
+                  <img
+                    src={s.image}
+                    alt={s.alt}
+                    loading="lazy"
+                    width={1024}
+                    height={768}
+                    className="aspect-[4/3] w-full object-cover"
+                  />
+                </div>
+                <span className="mt-6 font-display text-3xl text-gold">0{i + 1}</span>
+                <h3 className="mt-2 text-xl">{s.title}</h3>
                 <p className="body-note mt-2">{s.copy}</p>
               </div>
             </Reveal>
