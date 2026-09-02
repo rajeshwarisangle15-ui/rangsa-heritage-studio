@@ -15,7 +15,7 @@ export function Hero() {
       />
       <div className="absolute inset-0 -z-10 bg-gradient-to-b from-background/80 via-background/85 to-background" />
 
-      <div className="container-page grid items-center gap-14 pb-20 pt-36 md:gap-16 md:pb-28 md:pt-44 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20">
+      <div className="container-page grid items-center gap-10 pb-14 pt-28 md:gap-14 md:pb-16 md:pt-32 lg:min-h-[100svh] lg:grid-cols-[1.05fr_0.95fr] lg:gap-20 lg:pb-10 lg:pt-28">
         {/* Copy column — left aligned, editorial hierarchy */}
         <div className="max-w-xl">
           <p className="eyebrow">DIY Indian Art Kits</p>
