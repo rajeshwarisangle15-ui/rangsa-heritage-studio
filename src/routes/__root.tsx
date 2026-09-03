@@ -13,6 +13,10 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Nav } from "@/components/rangsa/Nav";
 import { Footer } from "@/components/rangsa/Footer";
+import { CartDrawer } from "@/components/rangsa/CartDrawer";
+import { AuthProvider } from "@/lib/auth";
+import { CartProvider } from "@/lib/cart";
+import { supabase } from "@/integrations/supabase/client";
 
 function NotFoundComponent() {
   return (
