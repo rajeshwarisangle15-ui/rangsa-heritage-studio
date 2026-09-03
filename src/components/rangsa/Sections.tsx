@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import hands from "@/assets/hands-creating.jpg";
-import aipanArt from "@/assets/art-aipan.jpg";
+import artisan from "@/assets/artisan-hands.jpg";
 import gondArt from "@/assets/art-gond.jpg";
 import mandalaKit from "@/assets/kit-mandala.jpg";
 import gifting from "@/assets/gifting.jpg";
@@ -89,8 +89,8 @@ const steps = [
   {
     title: "Traditional Art",
     copy: "A form with centuries behind it.",
-    image: aipanArt,
-    alt: "Traditional Aipan patterns painted by hand",
+    image: artisan,
+    alt: "An Indian artisan hand-painting traditional motifs with natural pigments",
   },
   {
     title: "Story",
