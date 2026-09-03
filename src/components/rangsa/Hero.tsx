@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import wall from "@/assets/hero-wall.jpg";
-import kit from "@/assets/kit-aipan.jpg";
+import materials from "@/assets/hero-materials.jpg";
 
 export function Hero() {
   return (
@@ -52,15 +52,15 @@ export function Hero() {
         <div className="relative">
           <div className="arch zoom-frame relative overflow-hidden border border-border/70">
             <img
-              src={kit}
-              alt="An Aipan DIY art kit — wooden coasters, pigments and fine brushes laid out on cream linen"
+              src={materials}
+              alt="An artisan's workspace — natural mineral pigments, fine brushes, handmade paper and carved wood on cream linen"
               width={1280}
-              height={1280}
+              height={1600}
               className="aspect-[4/5] max-h-[52vh] w-full object-cover lg:max-h-[58vh]"
             />
           </div>
           <p className="mt-4 text-[0.65rem] uppercase tracking-[0.24em] text-muted-foreground">
-            Aipan Kit · Uttarakhand
+            Pigments · Paper · Craft
           </p>
         </div>
       </div>

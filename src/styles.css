@@ -79,7 +79,7 @@
   --radius: 0.25rem;
 
   /* palette (from brief) */
-  --maroon: oklch(0.318 0.148 27.5); /* #680000 */
+  --maroon: oklch(0.335 0.044 43); /* #4A2F24 deep heritage brown */
   --royal: oklch(0.351 0.156 268.5); /* #043486 */
   --forest: oklch(0.396 0.104 158.5); /* #05572E */
   --burnt: oklch(0.552 0.152 48.5); /* #BD570F */
