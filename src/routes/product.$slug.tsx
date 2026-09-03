@@ -38,6 +38,15 @@ const journey = [
 
 function ProductPage() {
   const { product, form } = Route.useLoaderData();
+  const { add, setOpen } = useCart();
+  const [feedback, setFeedback] = useState("");
+
+  const addToCart = () => {
+    const result = add(product.slug);
+    setFeedback(result.message);
+    if (result.ok) setOpen(true);
+  };
+
 
   return (
     <div className="page-top">
