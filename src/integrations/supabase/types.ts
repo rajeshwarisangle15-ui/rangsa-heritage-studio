@@ -14,7 +14,135 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      order_items: {
+        Row: {
+          created_at: string
+          id: string
+          order_id: string
+          product_id: string
+          quantity: number
+          unit_price_inr: number
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          order_id: string
+          product_id: string
+          quantity?: number
+          unit_price_inr: number
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          order_id?: string
+          product_id?: string
+          quantity?: number
+          unit_price_inr?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "order_items_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "order_items_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      orders: {
+        Row: {
+          created_at: string
+          id: string
+          shipping_inr: number
+          status: string
+          subtotal_inr: number
+          total_inr: number
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          shipping_inr?: number
+          status?: string
+          subtotal_inr?: number
+          total_inr?: number
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          shipping_inr?: number
+          status?: string
+          subtotal_inr?: number
+          total_inr?: number
+          user_id?: string
+        }
+        Relationships: []
+      }
+      products: {
+        Row: {
+          art_form: string
+          created_at: string
+          id: string
+          is_active: boolean
+          name: string
+          price_inr: number
+          short_description: string
+          slug: string
+        }
+        Insert: {
+          art_form: string
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          name: string
+          price_inr: number
+          short_description: string
+          slug: string
+        }
+        Update: {
+          art_form?: string
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          name?: string
+          price_inr?: number
+          short_description?: string
+          slug?: string
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          created_at: string
+          email: string | null
+          full_name: string | null
+          id: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          email?: string | null
+          full_name?: string | null
+          id: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          email?: string | null
+          full_name?: string | null
+          id?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
