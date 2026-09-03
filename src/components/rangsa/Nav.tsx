@@ -1,7 +1,9 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Menu, Search, ShoppingBag, User, X } from "lucide-react";
 import logo from "@/assets/rangsa-logo.png";
+import { useAuth } from "@/lib/auth";
+import { useCart } from "@/lib/cart";
 
 const links = [
   { label: "Home", to: "/" },
@@ -14,6 +16,20 @@ const links = [
 export function Nav() {
   const [solid, setSolid] = useState(false);
   const [open, setOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [query, setQuery] = useState("");
+  const navigate = useNavigate();
+  const { user, displayName } = useAuth();
+  const { count, setOpen: setCartOpen } = useCart();
+
+  const submitSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    const q = query.trim();
+    if (!q) return;
+    setSearchOpen(false);
+    setOpen(false);
+    navigate({ to: "/search", search: { q } });
+  };
 
   useEffect(() => {
     const onScroll = () => setSolid(window.scrollY > 24);
@@ -76,24 +92,31 @@ export function Nav() {
           <button
             type="button"
             aria-label="Search"
+            aria-expanded={searchOpen}
+            onClick={() => setSearchOpen((v) => !v)}
             className="grid h-10 w-10 place-items-center text-maroon/80 transition-colors hover:text-maroon"
           >
             <Search className="h-[18px] w-[18px]" strokeWidth={1.2} />
           </button>
-          <button
-            type="button"
-            aria-label="Account"
+          <Link
+            to={user ? "/account" : "/auth"}
+            aria-label={user ? `Account — ${displayName}` : "Sign in"}
             className="hidden h-10 w-10 place-items-center text-maroon/80 transition-colors hover:text-maroon sm:grid"
           >
             <User className="h-[18px] w-[18px]" strokeWidth={1.2} />
-          </button>
+          </Link>
           <button
             type="button"
-            aria-label="Cart"
+            aria-label={`Cart, ${count} ${count === 1 ? "item" : "items"}`}
+            onClick={() => setCartOpen(true)}
             className="relative grid h-10 w-10 place-items-center text-maroon/80 transition-colors hover:text-maroon"
           >
             <ShoppingBag className="h-[18px] w-[18px]" strokeWidth={1.2} />
-            <span className="absolute right-2 top-2 h-1.5 w-1.5 rounded-full bg-terracotta" />
+            {count > 0 && (
+              <span className="absolute -right-0.5 top-1 grid h-4 min-w-4 place-items-center rounded-full bg-terracotta px-1 text-[0.55rem] font-medium leading-none text-background">
+                {count}
+              </span>
+            )}
           </button>
           <button
             type="button"
@@ -105,6 +128,30 @@ export function Nav() {
           </button>
         </div>
       </nav>
+
+      {/* Search bar */}
+      <div
+        className={`overflow-hidden border-border/70 bg-background/95 backdrop-blur-md transition-all duration-500 ${
+          searchOpen ? "max-h-24 border-b" : "max-h-0"
+        }`}
+      >
+        <form onSubmit={submitSearch} className="container-page flex items-center gap-4 py-4">
+          <Search className="h-4 w-4 shrink-0 text-gold" strokeWidth={1.2} />
+          <input
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search kits, art forms, occasions…"
+            aria-label="Search RangSa"
+            className="w-full bg-transparent py-1 text-sm font-light text-foreground outline-none placeholder:text-muted-foreground/70"
+          />
+          <button
+            type="submit"
+            className="shrink-0 border-b border-gold/50 pb-1 text-[0.65rem] uppercase tracking-[0.2em] text-maroon"
+          >
+            Search
+          </button>
+        </form>
+      </div>
 
       {/* Mobile drawer */}
       <div
@@ -136,6 +183,15 @@ export function Nav() {
             </li>
           ))}
         </ul>
+        <div className="container-page mt-8">
+          <Link
+            to={user ? "/account" : "/auth"}
+            onClick={() => setOpen(false)}
+            className="font-display text-2xl text-maroon"
+          >
+            {user ? "My Account" : "Sign In"}
+          </Link>
+        </div>
         <p className="container-page mt-10 text-[0.6rem] uppercase tracking-[0.26em] text-muted-foreground">
           Bringing Colours of Heritage
         </p>

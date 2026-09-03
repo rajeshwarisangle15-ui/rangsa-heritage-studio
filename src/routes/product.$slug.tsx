@@ -2,6 +2,8 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { getForm, getProduct, inr } from "@/lib/rangsa-data";
 import { Reveal } from "@/components/rangsa/Reveal";
 import { Lotus, Paisley, VineRule } from "@/components/rangsa/Motifs";
+import { useCart } from "@/lib/cart";
+import { useState } from "react";
 
 export const Route = createFileRoute("/product/$slug")({
   loader: ({ params }) => {
@@ -38,6 +40,15 @@ const journey = [
 
 function ProductPage() {
   const { product, form } = Route.useLoaderData();
+  const { add, setOpen } = useCart();
+  const [feedback, setFeedback] = useState("");
+
+  const addToCart = () => {
+    const result = add(product.slug);
+    setFeedback(result.message);
+    if (result.ok) setOpen(true);
+  };
+
 
   return (
     <div className="page-top">
@@ -87,9 +98,18 @@ function ProductPage() {
             </p>
           </div>
 
-          <button type="button" className="btn-royal mt-9 w-full sm:w-auto">
+          <button
+            type="button"
+            onClick={addToCart}
+            className="btn-royal mt-9 w-full sm:w-auto"
+          >
             Start Creating
           </button>
+          {feedback && (
+            <p className="mt-4 text-sm font-light text-muted-foreground" role="status">
+              {feedback}
+            </p>
+          )}
         </Reveal>
       </div>
 
@@ -145,7 +165,7 @@ function ProductPage() {
             ))}
           </ol>
           <div className="mt-16 text-center">
-            <button type="button" className="btn-royal">
+            <button type="button" onClick={addToCart} className="btn-royal">
               Start Creating
             </button>
           </div>

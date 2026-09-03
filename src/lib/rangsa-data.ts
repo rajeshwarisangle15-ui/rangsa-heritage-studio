@@ -144,3 +144,37 @@ export const inr = (n: number) => `₹${n.toLocaleString("en-IN")}`;
 export const getForm = (slug: string) => artForms.find((f) => f.slug === slug);
 export const getProduct = (slug: string) => products.find((p) => p.slug === slug);
 export const productsByForm = (slug: string) => products.filter((p) => p.form === slug);
+
+/** Case-insensitive search across product names, art forms, descriptions and keywords. */
+export const searchProducts = (query: string): Product[] => {
+  const q = query.trim().toLowerCase();
+  if (!q) return [];
+  const terms = q.split(/\s+/);
+  return products.filter((p) => {
+    const form = artForms.find((f) => f.slug === p.form);
+    const haystack = [
+      p.name,
+      p.slug.replace(/-/g, " "),
+      p.short,
+      p.difficulty,
+      p.gifting,
+      ...p.inside,
+      form?.name ?? "",
+      form?.origin ?? "",
+      form?.short ?? "",
+      form?.story ?? "",
+      "art kit diy kit indian art painting",
+    ]
+      .join(" ")
+      .toLowerCase();
+    return terms.every((t) => haystack.includes(t));
+  });
+};
+
+export const searchArtForms = (query: string): ArtForm[] => {
+  const q = query.trim().toLowerCase();
+  if (!q) return [];
+  return artForms.filter((f) =>
+    [f.name, f.origin, f.short, f.story].join(" ").toLowerCase().includes(q),
+  );
+};
