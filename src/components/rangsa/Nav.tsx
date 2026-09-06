@@ -186,29 +186,50 @@ export function Nav() {
             <X className="h-5 w-5" strokeWidth={1.2} />
           </button>
         </div>
-        <ul className="container-page mt-6">
+        <ul className="container-page mt-4 max-h-[calc(100svh-9rem)] overflow-y-auto">
+          <li className="border-b border-border/70">
+            <Link
+              to="/"
+              onClick={() => setOpen(false)}
+              className="block py-4 font-display text-3xl text-maroon"
+            >
+              Home
+            </Link>
+          </li>
           {links.map((l) => (
             <li key={l.to} className="border-b border-border/70">
               <Link
                 to={l.to}
                 onClick={() => setOpen(false)}
-                className="block py-5 font-display text-3xl text-maroon"
+                className="block py-4 font-display text-3xl text-maroon"
               >
                 {l.label}
               </Link>
             </li>
           ))}
+          <li className="border-b border-border/70">
+            <a
+              href={site.instagram}
+              target="_blank"
+              rel="noreferrer noopener"
+              onClick={() => setOpen(false)}
+              className="flex items-center gap-3 py-4 font-display text-3xl text-maroon"
+            >
+              Instagram
+              <Instagram className="h-5 w-5 text-gold" strokeWidth={1.2} />
+            </a>
+          </li>
+          <li>
+            <Link
+              to={user ? "/account" : "/auth"}
+              onClick={() => setOpen(false)}
+              className="block py-4 font-display text-2xl text-maroon"
+            >
+              {user ? "My Account" : "Sign In"}
+            </Link>
+          </li>
         </ul>
-        <div className="container-page mt-8">
-          <Link
-            to={user ? "/account" : "/auth"}
-            onClick={() => setOpen(false)}
-            className="font-display text-2xl text-maroon"
-          >
-            {user ? "My Account" : "Sign In"}
-          </Link>
-        </div>
-        <p className="container-page mt-10 text-[0.6rem] uppercase tracking-[0.26em] text-muted-foreground">
+        <p className="container-page mt-4 text-[0.6rem] uppercase tracking-[0.26em] text-muted-foreground">
           Bringing Colours of Heritage
         </p>
       </div>
