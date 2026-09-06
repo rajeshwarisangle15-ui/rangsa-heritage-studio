@@ -48,6 +48,7 @@ export function Nav() {
   }, [open]);
 
   return (
+    <>
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-700 ${
         solid
@@ -169,6 +170,7 @@ export function Nav() {
         </form>
       </div>
 
+    </header>
       {/* Mobile drawer */}
       <div
         className={`fixed inset-0 z-50 bg-background haveli-wall transition-all duration-500 lg:hidden ${
@@ -233,6 +235,6 @@ export function Nav() {
           Bringing Colours of Heritage
         </p>
       </div>
-    </header>
+    </>
   );
 }
