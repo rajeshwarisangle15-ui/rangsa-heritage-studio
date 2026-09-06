@@ -55,21 +55,26 @@ export function Nav() {
           : "border-b border-transparent bg-background/45 backdrop-blur-sm"
       }`}
     >
-      <nav className="container-page grid h-20 grid-cols-[auto_1fr_auto] items-center gap-6">
-        <Link to="/" className="flex items-center gap-3" aria-label="RangSa home">
+      <AnnouncementBar />
+      <nav className="container-page grid h-[4.5rem] grid-cols-[auto_1fr_auto] items-center gap-4 sm:h-20 sm:gap-6">
+        <Link
+          to="/"
+          className="flex min-w-0 items-center gap-3 py-1 pr-2"
+          aria-label="RangSa home"
+        >
           <img
             src={logo}
-            alt="RangSa emblem"
+            alt="RangSa — bringing colours of heritage"
             width={1024}
             height={1024}
-            className="h-11 w-auto shrink-0"
+            className="h-10 w-auto shrink-0 object-contain sm:h-12"
           />
           <span className="hidden min-w-0 flex-col leading-none sm:flex">
             <span className="font-display text-2xl leading-none tracking-wide text-maroon">
               RangSa
             </span>
             <span className="mt-1.5 text-[0.55rem] uppercase tracking-[0.26em] text-muted-foreground">
-              Colours of Heritage
+              DIY Indian Art Kits
             </span>
           </span>
         </Link>
