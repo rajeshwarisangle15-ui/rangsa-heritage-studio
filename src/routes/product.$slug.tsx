@@ -3,7 +3,8 @@ import { getForm, getProduct, inr } from "@/lib/rangsa-data";
 import { Reveal } from "@/components/rangsa/Reveal";
 import { Lotus, Paisley, VineRule } from "@/components/rangsa/Motifs";
 import { useCart } from "@/lib/cart";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { trackPixel } from "@/lib/pixel";
 
 export const Route = createFileRoute("/product/$slug")({
   loader: ({ params }) => {
@@ -42,6 +43,17 @@ function ProductPage() {
   const { product, form } = Route.useLoaderData();
   const { add, setOpen } = useCart();
   const [feedback, setFeedback] = useState("");
+
+  useEffect(() => {
+    trackPixel("ViewContent", {
+      content_ids: [product.slug],
+      content_name: product.name,
+      content_type: "product",
+      content_category: form.name,
+      value: product.price,
+      currency: "INR",
+    });
+  }, [product.slug, product.name, product.price, form.name]);
 
   const addToCart = () => {
     const result = add(product.slug);

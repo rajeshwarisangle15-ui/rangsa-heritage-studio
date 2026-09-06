@@ -1,5 +1,6 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { trackPixel } from "@/lib/pixel";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
 import { useCart } from "@/lib/cart";
@@ -34,6 +35,25 @@ function Checkout() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [placed, setPlaced] = useState(false);
+
+  const initiated = useRef(false);
+
+  useEffect(() => {
+    if (initiated.current || lines.length === 0) return;
+    initiated.current = true;
+    trackPixel("InitiateCheckout", {
+      content_ids: lines.map((l) => l.slug),
+      content_type: "product",
+      contents: lines.map((l) => ({
+        id: l.slug,
+        quantity: l.qty,
+        item_price: getProduct(l.slug)?.price,
+      })),
+      num_items: lines.reduce((n, l) => n + l.qty, 0),
+      value: subtotal,
+      currency: "INR",
+    });
+  }, [lines, subtotal]);
 
   const shipping = lines.length === 0 || subtotal >= FREE_SHIPPING_OVER ? 0 : SHIPPING_INR;
   const total = subtotal + shipping;
@@ -80,6 +100,23 @@ function Checkout() {
 
       const { error: iErr } = await supabase.from("order_items").insert(items);
       if (iErr) throw iErr;
+
+      trackPixel(
+        "Purchase",
+        {
+          content_ids: lines.map((l) => l.slug),
+          content_type: "product",
+          contents: lines.map((l) => ({
+            id: l.slug,
+            quantity: l.qty,
+            item_price: getProduct(l.slug)?.price,
+          })),
+          num_items: lines.reduce((n, l) => n + l.qty, 0),
+          value: total,
+          currency: "INR",
+        },
+        order.id,
+      );
 
       clear();
       setPlaced(true);
