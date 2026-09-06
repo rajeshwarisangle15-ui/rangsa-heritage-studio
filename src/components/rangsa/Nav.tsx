@@ -1,16 +1,18 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { Menu, Search, ShoppingBag, User, X } from "lucide-react";
+import { Instagram, Menu, Search, ShoppingBag, User, X } from "lucide-react";
 import logo from "@/assets/rangsa-logo.png";
 import { useAuth } from "@/lib/auth";
 import { useCart } from "@/lib/cart";
+import { site } from "@/lib/site";
+import { AnnouncementBar } from "./AnnouncementBar";
 
 const links = [
-  { label: "Home", to: "/" },
-  { label: "Shop", to: "/shop" },
+  { label: "Art Kits", to: "/shop" },
   { label: "Art Forms", to: "/art-forms" },
-  { label: "Our Story", to: "/our-story" },
   { label: "Gifting", to: "/gifting" },
+  { label: "Our Story", to: "/our-story" },
+  { label: "Contact", to: "/contact" },
 ] as const;
 
 export function Nav() {
