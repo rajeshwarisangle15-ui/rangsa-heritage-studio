@@ -173,7 +173,7 @@ export function Nav() {
     </header>
       {/* Mobile drawer */}
       <div
-        className={`fixed inset-0 z-50 bg-background haveli-wall transition-all duration-500 lg:hidden ${
+        className={`fixed inset-0 z-[60] bg-background haveli-wall transition-all duration-500 lg:hidden ${
           open ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"
         }`}
       >
