@@ -1,11 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Hero } from "@/components/rangsa/Hero";
 import { HaveliGate } from "@/components/rangsa/HaveliGate";
+import { Discover } from "@/components/rangsa/Discover";
 import { Process, ProductRail, Storytelling } from "@/components/rangsa/Sections";
 
-const title = "RangSa — Bringing Colours of Heritage";
+const title = "RangSa — DIY Indian Art Kits | Colours of Heritage";
 const description =
-  "Traditional Indian art, reimagined as something you can create yourself. Premium DIY kits in Aipan, Mandala and Gond.";
+  "DIY Indian art kits: discover traditional art forms — Aipan, Mandala and Gond — and create them yourself with everything included in one kit.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -23,6 +24,7 @@ function Index() {
   return (
     <>
       <Hero />
+      <Discover />
       <HaveliGate />
       <Storytelling />
       <ProductRail />

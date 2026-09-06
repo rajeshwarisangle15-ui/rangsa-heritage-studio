@@ -14,6 +14,7 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as ArtFormsRouteImport } from './routes/art-forms'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as CheckoutRouteImport } from './routes/checkout'
+import { Route as ContactRouteImport } from './routes/contact'
 import { Route as GiftingRouteImport } from './routes/gifting'
 import { Route as OurStoryRouteImport } from './routes/our-story'
 import { Route as SearchRouteImport } from './routes/search'
@@ -44,6 +45,11 @@ const AuthRoute = AuthRouteImport.update({
 const CheckoutRoute = CheckoutRouteImport.update({
   id: '/checkout',
   path: '/checkout',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GiftingRoute = GiftingRouteImport.update({
@@ -87,6 +93,7 @@ export interface FileRoutesByFullPath {
   '/art-forms': typeof ArtFormsRoute
   '/auth': typeof AuthRoute
   '/checkout': typeof CheckoutRoute
+  '/contact': typeof ContactRoute
   '/gifting': typeof GiftingRoute
   '/our-story': typeof OurStoryRoute
   '/search': typeof SearchRoute
@@ -100,6 +107,7 @@ export interface FileRoutesByTo {
   '/art-forms': typeof ArtFormsRoute
   '/auth': typeof AuthRoute
   '/checkout': typeof CheckoutRoute
+  '/contact': typeof ContactRoute
   '/gifting': typeof GiftingRoute
   '/our-story': typeof OurStoryRoute
   '/search': typeof SearchRoute
@@ -115,6 +123,7 @@ export interface FileRoutesById {
   '/art-forms': typeof ArtFormsRoute
   '/auth': typeof AuthRoute
   '/checkout': typeof CheckoutRoute
+  '/contact': typeof ContactRoute
   '/gifting': typeof GiftingRoute
   '/our-story': typeof OurStoryRoute
   '/search': typeof SearchRoute
@@ -130,6 +139,7 @@ export interface FileRouteTypes {
     | '/art-forms'
     | '/auth'
     | '/checkout'
+    | '/contact'
     | '/gifting'
     | '/our-story'
     | '/search'
@@ -143,6 +153,7 @@ export interface FileRouteTypes {
     | '/art-forms'
     | '/auth'
     | '/checkout'
+    | '/contact'
     | '/gifting'
     | '/our-story'
     | '/search'
@@ -157,6 +168,7 @@ export interface FileRouteTypes {
     | '/art-forms'
     | '/auth'
     | '/checkout'
+    | '/contact'
     | '/gifting'
     | '/our-story'
     | '/search'
@@ -172,6 +184,7 @@ export interface RootRouteChildren {
   ArtFormsRoute: typeof ArtFormsRoute
   AuthRoute: typeof AuthRoute
   CheckoutRoute: typeof CheckoutRoute
+  ContactRoute: typeof ContactRoute
   GiftingRoute: typeof GiftingRoute
   OurStoryRoute: typeof OurStoryRoute
   SearchRoute: typeof SearchRoute
@@ -215,6 +228,13 @@ declare module '@tanstack/react-router' {
       path: '/checkout'
       fullPath: '/checkout'
       preLoaderRoute: typeof CheckoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/gifting': {
@@ -286,6 +306,7 @@ const rootRouteChildren: RootRouteChildren = {
   ArtFormsRoute: ArtFormsRoute,
   AuthRoute: AuthRoute,
   CheckoutRoute: CheckoutRoute,
+  ContactRoute: ContactRoute,
   GiftingRoute: GiftingRoute,
   OurStoryRoute: OurStoryRoute,
   SearchRoute: SearchRoute,

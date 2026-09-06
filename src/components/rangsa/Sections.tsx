@@ -87,26 +87,26 @@ export function WhyRangSa() {
 
 const steps = [
   {
-    title: "Traditional Art",
-    copy: "A form with centuries behind it.",
+    title: "Tradition",
+    copy: "An artisan, a brush and a form with centuries behind it.",
     image: artisan,
     alt: "An Indian artisan hand-painting traditional motifs with natural pigments",
   },
   {
     title: "Story",
-    copy: "Where it comes from, and why it was made.",
+    copy: "Where the art comes from, and why it was painted.",
     image: gondArt,
     alt: "A Gond painting, dot by dot, in forest colours",
   },
   {
-    title: "DIY Art Experience",
-    copy: "Pigments, guide lines, and a slow afternoon.",
+    title: "The Kit",
+    copy: "Pigments, brushes, surface, guide lines — all in one box.",
     image: mandalaKit,
     alt: "A RangSa mandala kit with pigments, brushes and surfaces laid out",
   },
   {
-    title: "Your Creation",
-    copy: "Something finished by your own hand.",
+    title: "You Create",
+    copy: "Something finished by your own hand, and kept.",
     image: hands,
     alt: "Hands painting fine white patterns onto a wooden panel",
   },
@@ -201,10 +201,13 @@ export function ProductCard({
         </p>
         <h3 className="mt-2 text-2xl leading-tight">{product.name}</h3>
         <p className="body-note mt-3">{product.short}</p>
+        <p className="mt-3 text-[0.6rem] uppercase tracking-[0.22em] text-gold">
+          DIY kit · Materials + instructions included
+        </p>
         <div className="mt-auto flex items-baseline justify-between gap-4 pt-6">
           <span className="font-display text-xl text-maroon">{inr(product.price)}</span>
           <span className="border-b border-gold/50 pb-1 text-[0.65rem] uppercase tracking-[0.2em] text-maroon transition-colors duration-500 group-hover:border-maroon">
-            Create Yours
+            Explore the kit
           </span>
         </div>
       </Link>
@@ -218,11 +221,11 @@ export function ProductRail() {
       <div className="container-page">
         <Reveal className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-xl">
-            <p className="eyebrow">The Kits</p>
-            <h2 className="display-lg mt-4">Begin with one afternoon</h2>
+            <p className="eyebrow">The Art Kits</p>
+            <h2 className="display-lg mt-4">Which story will you create?</h2>
             <p className="body-note mt-5 max-w-md">
-              Three art forms, curated as complete kits — pigments, surfaces, brushes and the story
-              behind each one.
+              Choose an art form and make it yours. Every kit arrives complete — pigments, brushes,
+              the surface, step-by-step instructions and the story behind the art.
             </p>
           </div>
           <Link

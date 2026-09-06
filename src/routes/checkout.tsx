@@ -220,7 +220,9 @@ function Checkout() {
                   </div>
                 )}
                 <p className="body-note mt-4">
-                  Online payments are coming soon — we'll confirm your order personally.
+                  RangSa is currently accepting pre-orders. Orders are prepaid only — cash on
+                  delivery is not available. Online payments are coming soon, and we'll confirm your
+                  pre-order personally.
                 </p>
               </div>
             </Reveal>
