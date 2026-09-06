@@ -5,7 +5,7 @@ type FbqParams = {
   content_name?: string;
   content_type?: string;
   content_category?: string;
-  contents?: { id: string; quantity: number; item_price?: number }[];
+  contents?: { id: string; quantity: number; item_price?: number | undefined }[];
   value?: number;
   currency?: string;
   num_items?: number;
