@@ -4,8 +4,8 @@
  * so nothing else needs to change.
  */
 export const site = {
-  instagram: "https://www.instagram.com/rangsa.in/",
-  instagramHandle: "@rangsa.in",
+  instagram: "https://www.instagram.com/rangsa.arts/",
+  instagramHandle: "@rangsa.arts",
   location: "Bangalore, Karnataka, India",
   /** Set to a real address to show an email link in the footer / contact page. */
   email: "",
