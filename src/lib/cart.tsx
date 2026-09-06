@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { getProduct, products } from "@/lib/rangsa-data";
+import { trackPixel } from "@/lib/pixel";
 
 export type CartLine = { slug: string; qty: number };
 
@@ -83,6 +84,14 @@ export function CartProvider({ children }: { children: ReactNode }) {
             );
           }
           return [...prev, { slug, qty: Math.min(Math.max(qty, 1), 99) }];
+        });
+        trackPixel("AddToCart", {
+          content_ids: [product.slug],
+          content_name: product.name,
+          content_type: "product",
+          contents: [{ id: product.slug, quantity: qty, item_price: product.price }],
+          value: product.price * qty,
+          currency: "INR",
         });
         return { ok: true, message: `${product.name} added to your cart.` };
       },
