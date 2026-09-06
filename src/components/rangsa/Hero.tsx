@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import wall from "@/assets/hero-wall.jpg";
-import materials from "@/assets/hero-materials.jpg";
+import materials from "@/assets/hero-creating.jpg";
+
 
 export function Hero() {
   return (
