@@ -138,7 +138,7 @@ export function Nav() {
             type="button"
             aria-label="Menu"
             onClick={() => setOpen(true)}
-            className="grid h-10 w-10 place-items-center text-maroon lg:hidden"
+            className="ml-1 grid h-10 w-10 place-items-center text-maroon lg:hidden"
           >
             <Menu className="h-5 w-5" strokeWidth={1.2} />
           </button>
