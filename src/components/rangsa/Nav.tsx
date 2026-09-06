@@ -95,7 +95,16 @@ export function Nav() {
           ))}
         </ul>
 
-        <div className="flex items-center justify-end gap-1 sm:gap-2">
+        <div className="flex shrink-0 items-center justify-end gap-1 sm:gap-2">
+          <a
+            href={site.instagram}
+            target="_blank"
+            rel="noreferrer noopener"
+            aria-label="RangSa on Instagram"
+            className="hidden h-10 w-10 place-items-center text-maroon/80 transition-colors hover:text-maroon lg:grid"
+          >
+            <Instagram className="h-[18px] w-[18px]" strokeWidth={1.2} />
+          </a>
           <button
             type="button"
             aria-label="Search"
