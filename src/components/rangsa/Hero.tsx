@@ -66,15 +66,16 @@ export function Hero() {
           <div className="arch zoom-frame relative overflow-hidden border border-border/70">
             <img
               src={materials}
-              alt="An artisan's workspace — natural mineral pigments, fine brushes, handmade paper and carved wood on cream linen"
+              alt="Hands painting a half-finished traditional Indian mandala on a wooden panel, with the DIY art kit box, paint pots and a finished coaster alongside"
               width={1280}
               height={1600}
-              className="aspect-[4/5] max-h-[52vh] w-full object-cover lg:max-h-[58vh]"
+              className="aspect-[4/5] max-h-[52vh] w-full object-cover object-center lg:max-h-[58vh]"
             />
           </div>
           <p className="mt-4 text-[0.65rem] uppercase tracking-[0.24em] text-muted-foreground">
-            Pigments · Paper · Craft
+            Everything in one kit · You create it
           </p>
+
         </div>
       </div>
     </section>
