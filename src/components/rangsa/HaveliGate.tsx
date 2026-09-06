@@ -57,20 +57,20 @@ function ArtFormCard({ form, revealed, onReveal }: {
         {/* story overlay — revealed on hover (desktop) or first tap (touch) */}
         <div
           data-revealed={revealed}
-          className="pointer-events-none absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-ink/85 via-ink/55 to-transparent p-6 opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100 data-[revealed=true]:opacity-100"
+          className="pointer-events-none absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-ink/85 via-ink/60 to-transparent px-6 pb-28 opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100 data-[revealed=true]:opacity-100"
         >
-          <p className="body-note text-cream/85 line-clamp-5">{form.story}</p>
-          <span className="mt-5 text-[0.6rem] uppercase tracking-[0.22em] text-cream">
+          <p className="body-note line-clamp-5 text-cream/85">{form.story}</p>
+          <span className="mt-4 text-[0.6rem] uppercase tracking-[0.22em] text-cream">
             Discover the art form →
           </span>
         </div>
 
-        <div className="absolute inset-x-0 top-0 p-6">
+        <div className="absolute inset-x-0 bottom-0 p-6">
           <Link
             to="/collections/$slug"
             params={{ slug: form.slug }}
             onClick={guardTouch}
-            className="pointer-events-auto relative z-10 inline-block border-b border-gold/60 pb-1 font-display text-3xl text-cream transition-colors duration-300 hover:border-cream"
+            className="relative z-10 inline-block border-b border-gold/60 pb-1 font-display text-3xl text-cream transition-colors duration-300 hover:border-cream"
           >
             {form.name}
           </Link>
@@ -78,6 +78,7 @@ function ArtFormCard({ form, revealed, onReveal }: {
             {form.origin}
           </p>
         </div>
+
       </div>
 
       <div className="flex flex-1 flex-col">
