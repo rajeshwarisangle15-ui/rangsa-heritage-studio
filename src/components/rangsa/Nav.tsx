@@ -86,7 +86,7 @@ export function Nav() {
                 to={l.to}
                 className="group relative block py-2 text-[0.7rem] uppercase tracking-[0.2em] text-foreground/80 transition-colors hover:text-maroon"
                 activeProps={{ className: "text-maroon" }}
-                activeOptions={{ exact: l.to === "/" }}
+                activeOptions={{ exact: false }}
               >
                 {l.label}
                 <span className="absolute -bottom-0.5 left-1/2 h-px w-0 -translate-x-1/2 bg-gold transition-all duration-500 group-hover:w-full" />
