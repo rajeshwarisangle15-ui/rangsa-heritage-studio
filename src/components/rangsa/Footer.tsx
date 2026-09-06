@@ -34,9 +34,21 @@ export function Footer() {
             />
             <p className="mt-4 font-display text-3xl text-maroon">RangSa</p>
             <p className="mt-4 max-w-xs text-sm font-light leading-relaxed text-muted-foreground">
-              Traditional Indian art forms, reimagined as DIY experiences you can learn, make and
-              keep.
+              DIY Indian art kits — discover a traditional art form, create it yourself, and keep
+              what you make.
             </p>
+            <p className="mt-6 text-[0.62rem] uppercase tracking-[0.22em] text-muted-foreground">
+              {site.location}
+            </p>
+            <a
+              href={site.instagram}
+              target="_blank"
+              rel="noreferrer noopener"
+              className="mt-4 inline-flex items-center gap-2 text-sm font-light text-maroon transition-colors hover:text-terracotta"
+            >
+              <Instagram className="h-4 w-4 text-gold" strokeWidth={1.2} />
+              {site.instagramHandle}
+            </a>
           </div>
 
           <div className="lg:col-span-3">
