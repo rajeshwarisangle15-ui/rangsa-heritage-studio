@@ -99,7 +99,8 @@ function ArtFormCard({ form, revealed, onReveal }: {
 
 export function HaveliGate() {
   const { ref, shown } = useInView<HTMLDivElement>(0.12);
-  const [flipped, setFlipped] = useState<string | null>(null);
+  const [revealed, setRevealed] = useState<string | null>(null);
+
 
   return (
     <section className="relative overflow-hidden haveli-wall section-y" id="explore">
