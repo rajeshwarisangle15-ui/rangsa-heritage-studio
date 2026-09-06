@@ -150,9 +150,10 @@ export function HaveliGate() {
               >
                 <ArtFormCard
                   form={form}
-                  flipped={flipped === form.slug}
-                  onFlip={() => setFlipped((c) => (c === form.slug ? null : form.slug))}
+                  revealed={revealed === form.slug}
+                  onReveal={() => setRevealed(form.slug)}
                 />
+
               </Reveal>
             ))}
           </div>
