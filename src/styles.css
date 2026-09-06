@@ -218,9 +218,9 @@
 
 /* page top offset that clears the fixed header on every route */
 @utility page-top {
-  padding-top: 8.5rem;
+  padding-top: 10.75rem;
   @media (min-width: 768px) {
-    padding-top: 10rem;
+    padding-top: 12.25rem;
   }
 }
 
