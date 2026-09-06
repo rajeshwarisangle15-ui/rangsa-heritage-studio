@@ -89,7 +89,7 @@ function ArtFormCard({ form, flipped, onFlip }: {
             </p>
             <p className="body-note mt-6">{form.story}</p>
             <span className="mt-8 text-[0.6rem] uppercase tracking-[0.22em] text-muted-foreground/70">
-              Tap the card to turn it back
+              Click the name to create this art
             </span>
           </div>
         </div>
@@ -100,7 +100,7 @@ function ArtFormCard({ form, flipped, onFlip }: {
         <span
           className={`mt-auto pt-5 text-[0.65rem] uppercase tracking-[0.2em] ${accentText[form.accent]} opacity-70`}
         >
-          {flipped ? "Click the name to shop" : "Click the card to read its story"}
+          {flipped ? "Explore this art form →" : "Discover the story"}
         </span>
       </div>
     </div>
@@ -122,11 +122,11 @@ export function HaveliGate() {
 
       <div ref={ref} className="container-page relative">
         <Reveal className="max-w-xl">
-          <p className="eyebrow">The Haveli</p>
-          <h2 className="display-lg mt-4">Explore Our Art</h2>
+          <p className="eyebrow">Discover</p>
+          <h2 className="display-lg mt-4">Three art forms, three stories</h2>
           <p className="body-note mt-5 max-w-md">
-            Step through the gate. Each doorway opens into a different room — a different art form,
-            a different way of making.
+            Click a card to read the story behind the art form. Click its name to see the kit that
+            lets you create it yourself.
           </p>
         </Reveal>
 
