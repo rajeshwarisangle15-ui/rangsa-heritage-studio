@@ -116,9 +116,10 @@ export function HaveliGate() {
           <p className="eyebrow">Discover</p>
           <h2 className="display-lg mt-4">Three art forms, three stories</h2>
           <p className="body-note mt-5 max-w-md">
-            Click a card to read the story behind the art form. Click its name to see the kit that
-            lets you create it yourself.
+            Hover a card to read the story behind the art form — on a phone, tap once. Then follow
+            its name to the kit that lets you create it yourself.
           </p>
+
         </Reveal>
 
         {/* Gate: three aligned doorways beneath one drawn gold arch */}
