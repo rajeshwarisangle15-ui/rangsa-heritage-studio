@@ -22,94 +22,85 @@ const accentText: Record<string, string> = {
   forest: "text-forest",
 };
 
-function ArtFormCard({ form, flipped, onFlip }: {
+function ArtFormCard({ form, revealed, onReveal }: {
   form: (typeof artForms)[number];
-  flipped: boolean;
-  onFlip: () => void;
+  revealed: boolean;
+  onReveal: () => void;
 }) {
-  return (
-    <div className="group flex h-full flex-col">
-      <div
-        role="button"
-        tabIndex={0}
-        aria-pressed={flipped}
-        aria-label={`Flip the ${form.name} card`}
-        onClick={onFlip}
-        onKeyDown={(e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            onFlip();
-          }
-        }}
-        className="flip-scene cursor-pointer outline-none"
-      >
-        <div className="flip-inner" data-flipped={flipped}>
-          {/* front */}
-          <div
-            className={`flip-face arch zoom-frame relative overflow-hidden border border-border/70 bg-card transition-all duration-700 group-hover:shadow-[var(--shadow-lift)] ${accentRing[form.accent]}`}
-          >
-            <img
-              src={form.art}
-              alt={`${form.name} artwork`}
-              loading="lazy"
-              width={1024}
-              height={1280}
-              className="aspect-[3/4] w-full object-cover opacity-90 saturate-[0.9] transition-all duration-1000 group-hover:opacity-100 group-hover:saturate-100"
-            />
-            <div
-              className={`pointer-events-none absolute inset-0 bg-gradient-to-t ${accentGlow[form.accent]} via-transparent to-transparent opacity-70 transition-opacity duration-700 group-hover:opacity-30`}
-            />
-            <div className="absolute inset-x-0 bottom-0 p-6">
-              <Link
-                to="/collections/$slug"
-                params={{ slug: form.slug }}
-                onClick={(e) => e.stopPropagation()}
-                className="inline-block border-b border-gold/60 pb-1 font-display text-3xl text-cream transition-colors duration-500 hover:border-cream"
-              >
-                {form.name}
-              </Link>
-              <p className="mt-2 text-[0.6rem] uppercase tracking-[0.26em] text-cream/70">
-                {form.origin}
-              </p>
-            </div>
-          </div>
+  const guardTouch = (e: React.MouseEvent) => {
+    // On touch devices the first tap reveals the story instead of navigating.
+    if (!revealed && typeof window !== "undefined" && window.matchMedia("(hover: none)").matches) {
+      e.preventDefault();
+      e.stopPropagation();
+      onReveal();
+    }
+  };
 
-          {/* back */}
-          <div className="flip-face flip-back arch flex flex-col justify-center border border-gold/35 bg-parchment p-8">
-            <Link
-              to="/collections/$slug"
-              params={{ slug: form.slug }}
-              onClick={(e) => e.stopPropagation()}
-              className={`inline-block self-start border-b border-gold/60 pb-1 font-display text-3xl transition-colors duration-500 ${accentText[form.accent]} hover:border-current`}
-            >
-              {form.name}
-            </Link>
-            <p className="mt-2 text-[0.6rem] uppercase tracking-[0.26em] text-muted-foreground">
-              {form.origin}
-            </p>
-            <p className="body-note mt-6">{form.story}</p>
-            <span className="mt-8 text-[0.6rem] uppercase tracking-[0.22em] text-muted-foreground/70">
-              Click the name to create this art
-            </span>
-          </div>
+  return (
+    <div className="group flex h-full flex-col" onClick={onReveal}>
+      <div
+        data-revealed={revealed}
+        className={`arch zoom-frame relative overflow-hidden border border-border/70 bg-card transition-all duration-300 group-hover:shadow-[var(--shadow-lift)] ${accentRing[form.accent]}`}
+      >
+        <img
+          src={form.art}
+          alt={`${form.name} artwork`}
+          loading="lazy"
+          width={1024}
+          height={1280}
+          className="aspect-[3/4] w-full object-cover opacity-90 saturate-[0.9] transition-all duration-500 group-hover:opacity-100 group-hover:saturate-100"
+        />
+        <div
+          className={`pointer-events-none absolute inset-0 bg-gradient-to-t ${accentGlow[form.accent]} via-transparent to-transparent opacity-70 transition-opacity duration-300 group-hover:opacity-40`}
+        />
+
+        {/* story overlay — revealed on hover (desktop) or first tap (touch) */}
+        <div
+          data-revealed={revealed}
+          className="pointer-events-none absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-ink/85 via-ink/60 to-transparent px-6 pb-28 opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100 data-[revealed=true]:opacity-100"
+        >
+          <p className="body-note line-clamp-5 text-cream/85">{form.story}</p>
+          <span className="mt-4 text-[0.6rem] uppercase tracking-[0.22em] text-cream">
+            Discover the art form →
+          </span>
         </div>
+
+        <div className="absolute inset-x-0 bottom-0 p-6">
+          <Link
+            to="/collections/$slug"
+            params={{ slug: form.slug }}
+            onClick={guardTouch}
+            className="relative z-10 inline-block border-b border-gold/60 pb-1 font-display text-3xl text-cream transition-colors duration-300 hover:border-cream"
+          >
+            {form.name}
+          </Link>
+          <p className="mt-2 text-[0.6rem] uppercase tracking-[0.26em] text-cream/70">
+            {form.origin}
+          </p>
+        </div>
+
       </div>
 
       <div className="flex flex-1 flex-col">
         <p className="body-note mt-6">{form.short}</p>
-        <span
-          className={`mt-auto pt-5 text-[0.65rem] uppercase tracking-[0.2em] ${accentText[form.accent]} opacity-70`}
+        <Link
+          to="/collections/$slug"
+          params={{ slug: form.slug }}
+          onClick={guardTouch}
+          className={`mt-auto pt-5 text-[0.65rem] uppercase tracking-[0.2em] ${accentText[form.accent]} opacity-70 transition-opacity duration-300 hover:opacity-100`}
         >
-          {flipped ? "Explore this art form →" : "Discover the story"}
-        </span>
+          Explore this art form →
+        </Link>
       </div>
     </div>
   );
 }
 
+
 export function HaveliGate() {
   const { ref, shown } = useInView<HTMLDivElement>(0.12);
-  const [flipped, setFlipped] = useState<string | null>(null);
+  const [revealed, setRevealed] = useState<string | null>(null);
+
 
   return (
     <section className="relative overflow-hidden haveli-wall section-y" id="explore">
@@ -125,9 +116,10 @@ export function HaveliGate() {
           <p className="eyebrow">Discover</p>
           <h2 className="display-lg mt-4">Three art forms, three stories</h2>
           <p className="body-note mt-5 max-w-md">
-            Click a card to read the story behind the art form. Click its name to see the kit that
-            lets you create it yourself.
+            Hover a card to read the story behind the art form — on a phone, tap once. Then follow
+            its name to the kit that lets you create it yourself.
           </p>
+
         </Reveal>
 
         {/* Gate: three aligned doorways beneath one drawn gold arch */}
@@ -158,9 +150,10 @@ export function HaveliGate() {
               >
                 <ArtFormCard
                   form={form}
-                  flipped={flipped === form.slug}
-                  onFlip={() => setFlipped((c) => (c === form.slug ? null : form.slug))}
+                  revealed={revealed === form.slug}
+                  onReveal={() => setRevealed(form.slug)}
                 />
+
               </Reveal>
             ))}
           </div>
