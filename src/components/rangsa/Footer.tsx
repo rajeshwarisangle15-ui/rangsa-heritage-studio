@@ -73,7 +73,7 @@ export function Footer() {
           </div>
 
           <div className="lg:col-span-3">
-            <h4 className="eyebrow">Explore</h4>
+            <h4 className="eyebrow">Art Kits</h4>
             <ul className="mt-5 space-y-3">
               {artForms.map((f) => (
                 <li key={f.slug}>
@@ -82,13 +82,18 @@ export function Footer() {
                     params={{ slug: f.slug }}
                     className="footer-link"
                   >
-                    {f.name}
+                    {f.name} Kits
                   </Link>
                 </li>
               ))}
               <li>
                 <Link to="/shop" className="footer-link">
-                  All Collections
+                  All Art Kits
+                </Link>
+              </li>
+              <li>
+                <Link to="/gifting" className="footer-link">
+                  Gifting
                 </Link>
               </li>
             </ul>
@@ -97,13 +102,40 @@ export function Footer() {
           <div className="lg:col-span-2">
             <h4 className="eyebrow">Connect</h4>
             <ul className="mt-5 space-y-3">
-              {["Instagram", "Pinterest", "Email"].map((s) => (
-                <li key={s}>
-                  <a href="#" className="footer-link">
-                    {s}
+              <li>
+                <a
+                  href={site.instagram}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="footer-link"
+                >
+                  Instagram
+                </a>
+              </li>
+              <li>
+                <Link to="/contact" className="footer-link">
+                  Contact
+                </Link>
+              </li>
+              {site.email && (
+                <li>
+                  <a href={`mailto:${site.email}`} className="footer-link">
+                    {site.email}
                   </a>
                 </li>
-              ))}
+              )}
+              {site.whatsapp && (
+                <li>
+                  <a
+                    href={`https://wa.me/${site.whatsapp}`}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className="footer-link"
+                  >
+                    WhatsApp
+                  </a>
+                </li>
+              )}
             </ul>
           </div>
         </div>
@@ -111,8 +143,8 @@ export function Footer() {
         <div className="mt-14 border-t border-border/70 pt-6 pb-10">
           <div className="flex flex-col items-center justify-between gap-3 sm:flex-row">
             <p className="font-display text-xl text-maroon">Bringing Colours of Heritage</p>
-            <p className="text-[0.62rem] uppercase tracking-[0.22em] text-muted-foreground">
-              © 2026 RangSa. All rights reserved.
+            <p className="text-center text-[0.62rem] uppercase tracking-[0.22em] text-muted-foreground sm:text-right">
+              Pre-orders open · Prepaid only · © 2026 RangSa
             </p>
           </div>
         </div>
