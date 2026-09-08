@@ -181,12 +181,12 @@ function Checkout() {
       <div className="page-top pb-8">
         <div className="container-page">
           <Reveal className="max-w-xl">
-            <p className="eyebrow">Order Received</p>
+            <p className="eyebrow">Payment Received</p>
             <h1 className="display-lg mt-4">Thank you — your kit is on its way.</h1>
             <VineRule className="mt-6 h-4 w-32 text-gold" />
             <p className="body-lede mt-6">
-              We've noted your order and you'll find it in your account. Payments are coming soon —
-              our team will reach out to complete your order.
+              Your payment is confirmed and your order is saved to your account. We'll be in touch
+              with dispatch details soon.
             </p>
             <div className="mt-9 flex flex-wrap gap-4">
               <Link to="/account" className="btn-royal">
@@ -293,7 +293,7 @@ function Checkout() {
                     disabled={busy}
                     className="btn-royal mt-7 w-full disabled:opacity-60"
                   >
-                    {busy ? "Placing your order…" : "Place order"}
+                    {busy ? "Opening secure payment…" : `Pay ${inr(total)} securely`}
                   </button>
                 ) : (
                   <div className="mt-7">
@@ -307,8 +307,7 @@ function Checkout() {
                 )}
                 <p className="body-note mt-4">
                   RangSa is currently accepting pre-orders. Orders are prepaid only — cash on
-                  delivery is not available. Online payments are coming soon, and we'll confirm your
-                  pre-order personally.
+                  delivery is not available. Payments are processed securely by Razorpay.
                 </p>
               </div>
             </Reveal>
