@@ -54,7 +54,7 @@ export type OpenCheckoutArgs = {
   currency: string;
   name: string;
   description: string;
-  prefill?: { name?: string; email?: string; contact?: string };
+  prefill?: { name?: string | undefined; email?: string | undefined; contact?: string | undefined };
   onSuccess: (response: RazorpayResponse) => void;
   onDismiss: () => void;
   onFailed: (message: string) => void;
