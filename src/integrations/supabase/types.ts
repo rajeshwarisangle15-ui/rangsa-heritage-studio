@@ -60,6 +60,9 @@ export type Database = {
         Row: {
           created_at: string
           id: string
+          paid_at: string | null
+          razorpay_order_id: string | null
+          razorpay_payment_id: string | null
           shipping_inr: number
           status: string
           subtotal_inr: number
@@ -69,6 +72,9 @@ export type Database = {
         Insert: {
           created_at?: string
           id?: string
+          paid_at?: string | null
+          razorpay_order_id?: string | null
+          razorpay_payment_id?: string | null
           shipping_inr?: number
           status?: string
           subtotal_inr?: number
@@ -78,6 +84,9 @@ export type Database = {
         Update: {
           created_at?: string
           id?: string
+          paid_at?: string | null
+          razorpay_order_id?: string | null
+          razorpay_payment_id?: string | null
           shipping_inr?: number
           status?: string
           subtotal_inr?: number

@@ -1,10 +1,13 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useRef, useState } from "react";
 import { trackPixel } from "@/lib/pixel";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
 import { useCart } from "@/lib/cart";
 import { getForm, getProduct, inr } from "@/lib/rangsa-data";
+import { openRazorpayCheckout } from "@/lib/razorpay-checkout";
+import { createRazorpayOrder, verifyRazorpayPayment } from "@/lib/razorpay.functions";
 import { Reveal } from "@/components/rangsa/Reveal";
 import { VineRule } from "@/components/rangsa/Motifs";
 
@@ -35,6 +38,8 @@ function Checkout() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [placed, setPlaced] = useState(false);
+  const createOrder = useServerFn(createRazorpayOrder);
+  const verifyPayment = useServerFn(verifyRazorpayPayment);
 
   const initiated = useRef(false);
 
@@ -101,28 +106,72 @@ function Checkout() {
       const { error: iErr } = await supabase.from("order_items").insert(items);
       if (iErr) throw iErr;
 
-      trackPixel(
-        "Purchase",
-        {
-          content_ids: lines.map((l) => l.slug),
-          content_type: "product",
-          contents: lines.map((l) => ({
-            id: l.slug,
-            quantity: l.qty,
-            item_price: getProduct(l.slug)?.price,
-          })),
-          num_items: lines.reduce((n, l) => n + l.qty, 0),
-          value: total,
-          currency: "INR",
-        },
-        order.id,
-      );
+      const rzp = await createOrder({ data: { orderId: order.id } });
 
-      clear();
-      setPlaced(true);
+      await openRazorpayCheckout({
+        keyId: rzp.key_id,
+        orderId: rzp.order_id,
+        amount: rzp.amount,
+        currency: rzp.currency,
+        name: "RangSa",
+        description: "DIY Indian art kits",
+        prefill: {
+          email: user?.email ?? undefined,
+          name: (user?.user_metadata as { full_name?: string })?.full_name ?? undefined,
+        },
+        onSuccess: async (response) => {
+          try {
+            const result = await verifyPayment({
+              data: {
+                orderId: order.id,
+                razorpayOrderId: response.razorpay_order_id,
+                razorpayPaymentId: response.razorpay_payment_id,
+                razorpaySignature: response.razorpay_signature,
+              },
+            });
+            if (!result.verified) {
+              setError(
+                "We couldn't verify this payment. Please contact us before trying again — no order has been confirmed.",
+              );
+              return;
+            }
+
+            trackPixel(
+              "Purchase",
+              {
+                content_ids: lines.map((l) => l.slug),
+                content_type: "product",
+                contents: lines.map((l) => ({
+                  id: l.slug,
+                  quantity: l.qty,
+                  item_price: getProduct(l.slug)?.price,
+                })),
+                num_items: lines.reduce((n, l) => n + l.qty, 0),
+                value: total,
+                currency: "INR",
+              },
+              order.id,
+            );
+
+            clear();
+            setPlaced(true);
+          } catch {
+            setError("Your payment went through but we couldn't confirm it. Please contact us.");
+          } finally {
+            setBusy(false);
+          }
+        },
+        onDismiss: () => {
+          setError("Payment was cancelled. Your cart is still here whenever you're ready.");
+          setBusy(false);
+        },
+        onFailed: (message) => {
+          setError(message);
+          setBusy(false);
+        },
+      });
     } catch {
-      setError("We couldn't place your order just now. Please try again in a moment.");
-    } finally {
+      setError("We couldn't start your payment just now. Please try again in a moment.");
       setBusy(false);
     }
   }
@@ -132,12 +181,12 @@ function Checkout() {
       <div className="page-top pb-8">
         <div className="container-page">
           <Reveal className="max-w-xl">
-            <p className="eyebrow">Order Received</p>
+            <p className="eyebrow">Payment Received</p>
             <h1 className="display-lg mt-4">Thank you — your kit is on its way.</h1>
             <VineRule className="mt-6 h-4 w-32 text-gold" />
             <p className="body-lede mt-6">
-              We've noted your order and you'll find it in your account. Payments are coming soon —
-              our team will reach out to complete your order.
+              Your payment is confirmed and your order is saved to your account. We'll be in touch
+              with dispatch details soon.
             </p>
             <div className="mt-9 flex flex-wrap gap-4">
               <Link to="/account" className="btn-royal">
@@ -244,7 +293,7 @@ function Checkout() {
                     disabled={busy}
                     className="btn-royal mt-7 w-full disabled:opacity-60"
                   >
-                    {busy ? "Placing your order…" : "Place order"}
+                    {busy ? "Opening secure payment…" : `Pay ${inr(total)} securely`}
                   </button>
                 ) : (
                   <div className="mt-7">
@@ -258,8 +307,7 @@ function Checkout() {
                 )}
                 <p className="body-note mt-4">
                   RangSa is currently accepting pre-orders. Orders are prepaid only — cash on
-                  delivery is not available. Online payments are coming soon, and we'll confirm your
-                  pre-order personally.
+                  delivery is not available. Payments are processed securely by Razorpay.
                 </p>
               </div>
             </Reveal>
