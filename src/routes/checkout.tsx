@@ -1,10 +1,13 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useRef, useState } from "react";
 import { trackPixel } from "@/lib/pixel";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
 import { useCart } from "@/lib/cart";
 import { getForm, getProduct, inr } from "@/lib/rangsa-data";
+import { openRazorpayCheckout } from "@/lib/razorpay-checkout";
+import { createRazorpayOrder, verifyRazorpayPayment } from "@/lib/razorpay.functions";
 import { Reveal } from "@/components/rangsa/Reveal";
 import { VineRule } from "@/components/rangsa/Motifs";
 
