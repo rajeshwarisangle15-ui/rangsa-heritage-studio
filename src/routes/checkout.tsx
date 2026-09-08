@@ -101,28 +101,72 @@ function Checkout() {
       const { error: iErr } = await supabase.from("order_items").insert(items);
       if (iErr) throw iErr;
 
-      trackPixel(
-        "Purchase",
-        {
-          content_ids: lines.map((l) => l.slug),
-          content_type: "product",
-          contents: lines.map((l) => ({
-            id: l.slug,
-            quantity: l.qty,
-            item_price: getProduct(l.slug)?.price,
-          })),
-          num_items: lines.reduce((n, l) => n + l.qty, 0),
-          value: total,
-          currency: "INR",
-        },
-        order.id,
-      );
+      const rzp = await createOrder({ data: { orderId: order.id } });
 
-      clear();
-      setPlaced(true);
+      await openRazorpayCheckout({
+        keyId: rzp.key_id,
+        orderId: rzp.order_id,
+        amount: rzp.amount,
+        currency: rzp.currency,
+        name: "RangSa",
+        description: "DIY Indian art kits",
+        prefill: {
+          email: user?.email ?? undefined,
+          name: (user?.user_metadata as { full_name?: string })?.full_name ?? undefined,
+        },
+        onSuccess: async (response) => {
+          try {
+            const result = await verifyPayment({
+              data: {
+                orderId: order.id,
+                razorpayOrderId: response.razorpay_order_id,
+                razorpayPaymentId: response.razorpay_payment_id,
+                razorpaySignature: response.razorpay_signature,
+              },
+            });
+            if (!result.verified) {
+              setError(
+                "We couldn't verify this payment. Please contact us before trying again — no order has been confirmed.",
+              );
+              return;
+            }
+
+            trackPixel(
+              "Purchase",
+              {
+                content_ids: lines.map((l) => l.slug),
+                content_type: "product",
+                contents: lines.map((l) => ({
+                  id: l.slug,
+                  quantity: l.qty,
+                  item_price: getProduct(l.slug)?.price,
+                })),
+                num_items: lines.reduce((n, l) => n + l.qty, 0),
+                value: total,
+                currency: "INR",
+              },
+              order.id,
+            );
+
+            clear();
+            setPlaced(true);
+          } catch {
+            setError("Your payment went through but we couldn't confirm it. Please contact us.");
+          } finally {
+            setBusy(false);
+          }
+        },
+        onDismiss: () => {
+          setError("Payment was cancelled. Your cart is still here whenever you're ready.");
+          setBusy(false);
+        },
+        onFailed: (message) => {
+          setError(message);
+          setBusy(false);
+        },
+      });
     } catch {
-      setError("We couldn't place your order just now. Please try again in a moment.");
-    } finally {
+      setError("We couldn't start your payment just now. Please try again in a moment.");
       setBusy(false);
     }
   }
