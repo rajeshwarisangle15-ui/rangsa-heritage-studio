@@ -17,6 +17,16 @@ declare global {
   }
 }
 
+/** Fires a custom event on the pixel already installed in the page head. */
+export function trackPixelCustom(event: string, params?: Record<string, unknown>) {
+  if (typeof window === "undefined" || typeof window.fbq !== "function") return;
+  try {
+    window.fbq("trackCustom", event, params ?? {});
+  } catch {
+    /* tracking must never break the shopping experience */
+  }
+}
+
 /** Fires a Meta standard event on the pixel already installed in the page head. */
 export function trackPixel(event: FbqEvent, params?: FbqParams, eventID?: string) {
   if (typeof window === "undefined" || typeof window.fbq !== "function") return;

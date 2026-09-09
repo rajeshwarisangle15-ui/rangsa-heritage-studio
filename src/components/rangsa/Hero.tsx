@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import wall from "@/assets/hero-wall.jpg";
+import { trackPixelCustom } from "@/lib/pixel";
 import materials from "@/assets/hero-creating.jpg";
 
 
