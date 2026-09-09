@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import wall from "@/assets/hero-wall.jpg";
+import { trackPixelCustom } from "@/lib/pixel";
 import materials from "@/assets/hero-creating.jpg";
 
 
@@ -40,7 +41,11 @@ export function Hero() {
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
-            <Link to="/shop" className="btn-royal transition-transform hover:-translate-y-0.5">
+            <Link
+              to="/shop"
+              onClick={() => trackPixelCustom("ExploreShop", { source: "hero" })}
+              className="btn-royal transition-transform hover:-translate-y-0.5"
+            >
               Explore Art Kits
             </Link>
             <Link

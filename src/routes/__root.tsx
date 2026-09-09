@@ -146,6 +146,13 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const router = useRouter();
 
+  // SPA navigation doesn't reload the page, so fire a Pixel PageView on each route change.
+  useEffect(() => {
+    return router.subscribe("onResolved", () => {
+      if (typeof window.fbq === "function") window.fbq("track", "PageView");
+    });
+  }, [router]);
+
   useEffect(() => {
     const { data: sub } = supabase.auth.onAuthStateChange((event) => {
       if (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED") return;
