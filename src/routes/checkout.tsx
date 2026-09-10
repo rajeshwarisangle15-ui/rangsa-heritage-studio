@@ -81,6 +81,50 @@ function validateShipping(s: Shipping): Partial<Record<keyof Shipping, string>> 
   return errors;
 }
 
+const fieldClass =
+  "mt-2 w-full border border-border bg-background px-4 py-3 text-sm font-light text-foreground outline-none transition-colors placeholder:text-muted-foreground/70 focus:border-gold";
+const labelClass = "text-[0.6rem] uppercase tracking-[0.24em] text-muted-foreground";
+
+function Field({
+  id,
+  label,
+  value,
+  onChange,
+  error,
+  className = "",
+  type = "text",
+  ...rest
+}: {
+  id: string;
+  label: string;
+  value: string;
+  onChange: (v: string) => void;
+  error?: string;
+  className?: string;
+  type?: string;
+  autoComplete?: string;
+  inputMode?: "tel" | "numeric" | "text";
+  placeholder?: string;
+}) {
+  return (
+    <div className={className}>
+      <label className={labelClass} htmlFor={id}>
+        {label}
+      </label>
+      <input
+        id={id}
+        type={type}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        aria-invalid={!!error}
+        className={`${fieldClass} ${error ? "border-terracotta" : ""}`}
+        {...rest}
+      />
+      {error && <p className="mt-2 text-xs font-light text-terracotta">{error}</p>}
+    </div>
+  );
+}
+
 function Checkout() {
   const { lines, subtotal, clear } = useCart();
   const { user, loading } = useAuth();
