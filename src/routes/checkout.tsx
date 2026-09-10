@@ -342,6 +342,104 @@ function Checkout() {
                   );
                 })}
               </ul>
+
+              <div id="shipping-details" className="mt-14 border-t border-border pt-6">
+                <p className="eyebrow">Delivery Details</p>
+                <p className="body-note mt-3 max-w-md">
+                  We need a complete address before your kit can be dispatched. Fields marked * are
+                  required.
+                </p>
+
+                <div className="mt-7 grid gap-5 sm:grid-cols-2">
+                  <Field
+                    id="ship-name"
+                    label="Full Name *"
+                    value={ship.fullName}
+                    onChange={setField("fullName")}
+                    error={fieldErrors.fullName}
+                    autoComplete="name"
+                    placeholder="Your full name"
+                  />
+                  <Field
+                    id="ship-phone"
+                    label="Phone Number *"
+                    value={ship.phone}
+                    onChange={setField("phone")}
+                    error={fieldErrors.phone}
+                    autoComplete="tel"
+                    inputMode="tel"
+                    placeholder="10-digit mobile number"
+                  />
+                  <Field
+                    id="ship-email"
+                    label="Email Address *"
+                    value={ship.email}
+                    onChange={setField("email")}
+                    error={fieldErrors.email}
+                    autoComplete="email"
+                    type="email"
+                    placeholder="you@example.com"
+                    className="sm:col-span-2"
+                  />
+                  <Field
+                    id="ship-address1"
+                    label="Address Line 1 *"
+                    value={ship.address1}
+                    onChange={setField("address1")}
+                    error={fieldErrors.address1}
+                    autoComplete="address-line1"
+                    placeholder="House / flat, street"
+                    className="sm:col-span-2"
+                  />
+                  <Field
+                    id="ship-address2"
+                    label="Address Line 2 (optional)"
+                    value={ship.address2}
+                    onChange={setField("address2")}
+                    error={fieldErrors.address2}
+                    autoComplete="address-line2"
+                    placeholder="Landmark, area"
+                    className="sm:col-span-2"
+                  />
+                  <Field
+                    id="ship-city"
+                    label="City *"
+                    value={ship.city}
+                    onChange={setField("city")}
+                    error={fieldErrors.city}
+                    autoComplete="address-level2"
+                    placeholder="City"
+                  />
+                  <Field
+                    id="ship-state"
+                    label="State *"
+                    value={ship.state}
+                    onChange={setField("state")}
+                    error={fieldErrors.state}
+                    autoComplete="address-level1"
+                    placeholder="State"
+                  />
+                  <Field
+                    id="ship-pincode"
+                    label="PIN Code *"
+                    value={ship.pincode}
+                    onChange={setField("pincode")}
+                    error={fieldErrors.pincode}
+                    autoComplete="postal-code"
+                    inputMode="numeric"
+                    placeholder="6-digit PIN code"
+                  />
+                  <Field
+                    id="ship-country"
+                    label="Country *"
+                    value={ship.country}
+                    onChange={setField("country")}
+                    error={fieldErrors.country}
+                    autoComplete="country-name"
+                    placeholder="India"
+                  />
+                </div>
+              </div>
             </Reveal>
 
             <Reveal delay={120}>
