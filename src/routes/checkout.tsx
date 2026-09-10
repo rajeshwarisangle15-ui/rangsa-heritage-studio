@@ -202,8 +202,9 @@ function Checkout() {
         name: "RangSa",
         description: "DIY Indian art kits",
         prefill: {
-          email: user?.email ?? undefined,
-          name: (user?.user_metadata as { full_name?: string })?.full_name ?? undefined,
+          email: ship.email.trim() || user?.email || undefined,
+          name: ship.fullName.trim() || undefined,
+          contact: ship.phone.replace(/[\s-]/g, "") || undefined,
         },
         onSuccess: async (response) => {
           try {
@@ -330,7 +331,8 @@ function Checkout() {
                           {p.name}
                         </p>
                         <p className="mt-1 text-sm font-light text-muted-foreground">
-                          Qty {l.qty} · {inr(p.price)} each
+                          Qty {l.qty} · <span className="line-through">{inr(p.mrp)}</span>{" "}
+                          <span className="text-maroon">{inr(p.price)}</span> each
                         </p>
                       </div>
                       <span className="font-display text-lg text-maroon">
