@@ -131,7 +131,9 @@ function Checkout() {
   const navigate = useNavigate();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const [placed, setPlaced] = useState(false);
+  const [placed, setPlaced] = useState<false | "online" | "cod">(false);
+  const [method, setMethod] = useState<"online" | "cod">("online");
+  const [placedTotal, setPlacedTotal] = useState(0);
   const [ship, setShip] = useState<Shipping>(emptyShipping);
   const [fieldErrors, setFieldErrors] = useState<Partial<Record<keyof Shipping, string>>>({});
   const createOrder = useServerFn(createRazorpayOrder);
@@ -214,6 +216,7 @@ function Checkout() {
           shipping_state: ship.state.trim(),
           shipping_pincode: ship.pincode.trim(),
           shipping_country: ship.country.trim(),
+          payment_method: method,
         })
         .select("id")
         .single();
@@ -235,6 +238,30 @@ function Checkout() {
 
       const { error: iErr } = await supabase.from("order_items").insert(items);
       if (iErr) throw iErr;
+
+      if (method === "cod") {
+        trackPixel(
+          "Purchase",
+          {
+            content_ids: lines.map((l) => l.slug),
+            content_type: "product",
+            contents: lines.map((l) => ({
+              id: l.slug,
+              quantity: l.qty,
+              item_price: getProduct(l.slug)?.price,
+            })),
+            num_items: lines.reduce((n, l) => n + l.qty, 0),
+            value: total,
+            currency: "INR",
+          },
+          order.id,
+        );
+        clear();
+        setPlacedTotal(total);
+        setPlaced("cod");
+        setBusy(false);
+        return;
+      }
 
       const rzp = await createOrder({ data: { orderId: order.id } });
 
@@ -285,7 +312,7 @@ function Checkout() {
             );
 
             clear();
-            setPlaced(true);
+            setPlaced("online");
           } catch {
             setError("Your payment went through but we couldn't confirm it. Please contact us.");
           } finally {
@@ -302,7 +329,11 @@ function Checkout() {
         },
       });
     } catch {
-      setError("We couldn't start your payment just now. Please try again in a moment.");
+      setError(
+        method === "cod"
+          ? "We couldn't place your order just now. Please try again in a moment."
+          : "We couldn't start your payment just now. Please try again in a moment.",
+      );
       setBusy(false);
     }
   }
@@ -312,12 +343,13 @@ function Checkout() {
       <div className="page-top pb-8">
         <div className="container-page">
           <Reveal className="max-w-xl">
-            <p className="eyebrow">Payment Received</p>
+            <p className="eyebrow">{placed === "cod" ? "Order Confirmed" : "Payment Received"}</p>
             <h1 className="display-lg mt-4">Thank you — your kit is on its way.</h1>
             <VineRule className="mt-6 h-4 w-32 text-gold" />
             <p className="body-lede mt-6">
-              Your payment is confirmed and your order is saved to your account. We'll be in touch
-              with dispatch details soon.
+              {placed === "cod"
+                ? `Your Cash on Delivery order is saved to your account. Please keep ${inr(placedTotal)} ready in cash when your kit is delivered — we'll be in touch with dispatch details soon.`
+                : "Your payment is confirmed and your order is saved to your account. We'll be in touch with dispatch details soon."}
             </p>
             <div className="mt-9 flex flex-wrap gap-4">
               <Link to="/account" className="btn-royal">
@@ -508,6 +540,53 @@ function Checkout() {
                   </div>
                 </dl>
 
+                <fieldset className="mt-8 border-t border-border pt-6">
+                  <legend className="sr-only">Payment method</legend>
+                  <p className="eyebrow">Payment Method</p>
+                  <div className="mt-4 space-y-3">
+                    {(
+                      [
+                        {
+                          value: "online" as const,
+                          label: "Online Payment",
+                          note: "Cards, UPI, netbanking — secured by Razorpay.",
+                        },
+                        {
+                          value: "cod" as const,
+                          label: "Cash on Delivery",
+                          note: "Pay in cash when your kit is delivered.",
+                        },
+                      ]
+                    ).map((option) => (
+                      <label
+                        key={option.value}
+                        className={`flex cursor-pointer gap-3 border px-4 py-3 transition-colors ${
+                          method === option.value
+                            ? "border-gold bg-maroon/[0.04]"
+                            : "border-border hover:border-gold/60"
+                        }`}
+                      >
+                        <input
+                          type="radio"
+                          name="payment-method"
+                          value={option.value}
+                          checked={method === option.value}
+                          onChange={() => setMethod(option.value)}
+                          className="mt-1 accent-maroon"
+                        />
+                        <span>
+                          <span className="block text-[0.62rem] uppercase tracking-[0.22em] text-maroon">
+                            {option.label}
+                          </span>
+                          <span className="mt-1 block text-sm font-light text-muted-foreground">
+                            {option.note}
+                          </span>
+                        </span>
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
+
                 {error && (
                   <p className="mt-6 border-l-2 border-terracotta pl-4 text-sm font-light text-terracotta">
                     {error}
@@ -523,7 +602,13 @@ function Checkout() {
                     disabled={busy}
                     className="btn-royal mt-7 w-full disabled:opacity-60"
                   >
-                    {busy ? "Opening secure payment…" : `Pay ${inr(total)} securely`}
+                    {busy
+                      ? method === "cod"
+                        ? "Placing your order…"
+                        : "Opening secure payment…"
+                      : method === "cod"
+                        ? `Place COD order · ${inr(total)}`
+                        : `Pay ${inr(total)} securely`}
                   </button>
                 ) : (
                   <div className="mt-7">
@@ -536,8 +621,8 @@ function Checkout() {
                   </div>
                 )}
                 <p className="body-note mt-4">
-                  RangSa is currently accepting pre-orders. Orders are prepaid only — cash on
-                  delivery is not available. Payments are processed securely by Razorpay.
+                  RangSa is currently accepting pre-orders. Cash on Delivery is available, and
+                  online payments are processed securely by Razorpay.
                 </p>
                 <p className="body-note mt-3">
                   Returns and exchanges are not available for RangSa art kits — all purchases are

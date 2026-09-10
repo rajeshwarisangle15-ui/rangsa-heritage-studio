@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import wall from "@/assets/hero-wall.jpg";
 import { trackPixelCustom } from "@/lib/pixel";
-import materials from "@/assets/hero-creating.jpg";
+import heroCreating from "@/assets/hero-rangsa-creating.png.asset.json";
 
 
 export function Hero() {
@@ -70,11 +70,11 @@ export function Hero() {
         <div className="relative">
           <div className="arch zoom-frame relative overflow-hidden border border-border/70">
             <img
-              src={materials}
-              alt="Hands painting a half-finished traditional Indian mandala on a wooden panel, with the DIY art kit box, paint pots and a finished coaster alongside"
-              width={1280}
-              height={1600}
-              className="aspect-[4/5] max-h-[52vh] w-full object-cover object-center lg:max-h-[58vh]"
+              src={heroCreating.url}
+              alt="Hands painting a traditional Indian artwork of an elephant and peacocks with a fine brush, beside RangSa paint pots, brushes and the kit box"
+              width={1417}
+              height={1101}
+              className="aspect-[5/6] w-full object-cover object-[52%_58%] sm:aspect-[4/3] sm:object-center lg:max-h-[62vh]"
             />
           </div>
           <p className="mt-4 text-[0.65rem] uppercase tracking-[0.24em] text-muted-foreground">

@@ -149,7 +149,7 @@ export function Footer() {
           <div className="flex flex-col items-center justify-between gap-3 sm:flex-row">
             <p className="font-display text-xl text-maroon">Bringing Colours of Heritage</p>
             <p className="text-center text-[0.62rem] uppercase tracking-[0.22em] text-muted-foreground sm:text-right">
-              Pre-orders open · Prepaid only · © 2026 RangSa
+              Pre-orders open · COD available · © 2026 RangSa
             </p>
           </div>
         </div>

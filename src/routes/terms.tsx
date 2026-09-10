@@ -5,7 +5,7 @@ import { site, whatsappLink } from "@/lib/site";
 
 const title = "Terms & Conditions — RangSa Art Kits";
 const description =
-  "RangSa purchase terms: pre-orders, prepaid payments, shipping, and our no-returns and no-exchanges policy on DIY Indian art kits.";
+  "RangSa purchase terms: pre-orders, online payment and Cash on Delivery, shipping, and our no-returns and no-exchanges policy on DIY Indian art kits.";
 
 export const Route = createFileRoute("/terms")({
   head: () => ({
@@ -37,7 +37,8 @@ const sections = [
   {
     heading: "Payments",
     body: [
-      "Orders are prepaid only — cash on delivery is not available. Payments are processed securely by Razorpay, and RangSa never stores your card or banking details.",
+      "You can pay online or choose Cash on Delivery. Cash on Delivery is available across serviceable PIN codes in India, and the full order amount is collected in cash when your kit is delivered.",
+      "Online payments are processed securely by Razorpay, and RangSa never stores your card or banking details.",
       "All prices are in Indian Rupees (₹) and include applicable taxes unless stated otherwise.",
     ],
   },
