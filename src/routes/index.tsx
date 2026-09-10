@@ -1,8 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Hero } from "@/components/rangsa/Hero";
 import { HaveliGate } from "@/components/rangsa/HaveliGate";
-import { Discover } from "@/components/rangsa/Discover";
-import { Process, ProductRail, Storytelling } from "@/components/rangsa/Sections";
+import { Gifting, Process, ProductRail } from "@/components/rangsa/Sections";
 
 const title = "RangSa — DIY Indian Art Kits | Colours of Heritage";
 const description =
@@ -24,11 +23,10 @@ function Index() {
   return (
     <>
       <Hero />
-      <Discover />
       <HaveliGate />
-      <Storytelling />
       <ProductRail />
       <Process />
+      <Gifting />
     </>
   );
 }

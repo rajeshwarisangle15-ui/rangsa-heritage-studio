@@ -100,7 +100,8 @@ export function CartDrawer() {
                         {product.name}
                       </Link>
                       <p className="mt-1 text-sm font-light text-muted-foreground">
-                        {inr(product.price)} each
+                        <span className="line-through">{inr(product.mrp)}</span>{" "}
+                        <span className="text-maroon">{inr(product.price)}</span> each
                       </p>
 
                       <div className="mt-3 flex items-center justify-between gap-4">
