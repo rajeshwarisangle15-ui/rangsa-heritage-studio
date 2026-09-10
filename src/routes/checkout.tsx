@@ -112,11 +112,36 @@ function Checkout() {
     });
   }, [lines, subtotal]);
 
+  // Prefill from the signed-in account, without overwriting anything typed.
+  useEffect(() => {
+    if (!user) return;
+    const fullName = (user.user_metadata as { full_name?: string })?.full_name ?? "";
+    setShip((prev) => ({
+      ...prev,
+      email: prev.email || user.email || "",
+      fullName: prev.fullName || fullName,
+    }));
+  }, [user]);
+
   const shipping = lines.length === 0 || subtotal >= FREE_SHIPPING_OVER ? 0 : SHIPPING_INR;
   const total = subtotal + shipping;
 
+  const setField = (key: keyof Shipping) => (value: string) => {
+    setShip((prev) => ({ ...prev, [key]: value }));
+    setFieldErrors((prev) => ({ ...prev, [key]: undefined }));
+  };
+
   async function placeOrder() {
     setError("");
+
+    const errors = validateShipping(ship);
+    if (Object.keys(errors).length > 0) {
+      setFieldErrors(errors);
+      setError("Please complete your delivery address before paying.");
+      document.getElementById("shipping-details")?.scrollIntoView({ behavior: "smooth" });
+      return;
+    }
+
     setBusy(true);
     try {
       const { data: dbProducts, error: pErr } = await supabase
@@ -136,6 +161,15 @@ function Checkout() {
           subtotal_inr: subtotal,
           shipping_inr: shipping,
           total_inr: total,
+          shipping_name: ship.fullName.trim(),
+          shipping_phone: ship.phone.replace(/[\s-]/g, ""),
+          shipping_email: ship.email.trim(),
+          shipping_address1: ship.address1.trim(),
+          shipping_address2: ship.address2.trim() || null,
+          shipping_city: ship.city.trim(),
+          shipping_state: ship.state.trim(),
+          shipping_pincode: ship.pincode.trim(),
+          shipping_country: ship.country.trim(),
         })
         .select("id")
         .single();
