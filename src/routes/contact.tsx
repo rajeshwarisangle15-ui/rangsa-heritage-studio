@@ -6,7 +6,7 @@ import { site } from "@/lib/site";
 
 const title = "Contact RangSa — DIY Indian Art Kits";
 const description =
-  "Get in touch with RangSa, a DIY Indian art kit studio based in Bangalore, Karnataka. Pre-orders are open; prepaid orders only.";
+  "Get in touch with RangSa, a DIY Indian art kit studio based in Bangalore, Karnataka. Pre-orders are open; Cash on Delivery available.";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -76,8 +76,8 @@ function ContactPage() {
 
         <Reveal delay={200} className="mt-16 border-t border-border/70 pt-6">
           <p className="body-note max-w-lg">
-            RangSa is currently accepting pre-orders. Orders are prepaid only — cash on delivery is
-            not available.
+            RangSa is currently accepting pre-orders. You can pay online or choose Cash on Delivery
+            — both options are available at checkout.
           </p>
         </Reveal>
       </div>

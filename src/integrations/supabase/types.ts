@@ -61,6 +61,7 @@ export type Database = {
           created_at: string
           id: string
           paid_at: string | null
+          payment_method: string
           razorpay_order_id: string | null
           razorpay_payment_id: string | null
           shipping_address1: string | null
@@ -82,6 +83,7 @@ export type Database = {
           created_at?: string
           id?: string
           paid_at?: string | null
+          payment_method?: string
           razorpay_order_id?: string | null
           razorpay_payment_id?: string | null
           shipping_address1?: string | null
@@ -103,6 +105,7 @@ export type Database = {
           created_at?: string
           id?: string
           paid_at?: string | null
+          payment_method?: string
           razorpay_order_id?: string | null
           razorpay_payment_id?: string | null
           shipping_address1?: string | null
