@@ -8,49 +8,6 @@ import { giftCategories, pillars, products, inr, artForms } from "@/lib/rangsa-d
 import { Elephant, Lotus, Paisley, Peacock } from "./Motifs";
 import { Reveal, useInView } from "./Reveal";
 
-/* ---------------- Storytelling ---------------- */
-
-export function Storytelling() {
-  return (
-    <section className="section-y">
-      <div className="container-page grid items-center gap-14 md:grid-cols-2 md:gap-16 lg:gap-20">
-        <Reveal className="max-w-xl">
-          <p className="eyebrow">Our Purpose</p>
-          <h2 className="display-lg mt-4 max-w-md">Where Heritage Meets Your Hands</h2>
-          <div className="mt-7 space-y-5">
-            <p className="body-lede">
-              Many Indian art forms once lived in everyday life — on doorsteps, walls, cloth and
-              paper. Today, most of us can name them but few of us have ever drawn one.
-            </p>
-            <p className="body-lede">
-              RangSa turns these forms into approachable DIY experiences. You get the story, the
-              pigments and the guide lines — and you do the making. What you finish is a piece of
-              heritage in your own hand.
-            </p>
-          </div>
-          <Link
-            to="/art-forms"
-            className="mt-9 inline-block border-b border-gold/50 pb-1 text-[0.7rem] uppercase tracking-[0.2em] text-maroon transition-colors duration-500 hover:border-maroon"
-          >
-            Read the art forms
-          </Link>
-        </Reveal>
-
-        <Reveal delay={140} className="zoom-frame border border-border/70">
-          <img
-            src={hands}
-            alt="Hands painting fine white Aipan patterns onto a wooden panel"
-            loading="lazy"
-            width={1280}
-            height={1600}
-            className="aspect-[4/5] w-full object-cover"
-          />
-        </Reveal>
-      </div>
-    </section>
-  );
-}
-
 /* ---------------- Why RangSa ---------------- */
 
 const pillarIcons = [Lotus, Paisley, Peacock, Elephant] as const;
