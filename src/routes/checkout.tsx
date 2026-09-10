@@ -99,12 +99,12 @@ function Field({
   label: string;
   value: string;
   onChange: (v: string) => void;
-  error?: string;
-  className?: string;
-  type?: string;
-  autoComplete?: string;
-  inputMode?: "tel" | "numeric" | "text";
-  placeholder?: string;
+  error?: string | undefined;
+  className?: string | undefined;
+  type?: string | undefined;
+  autoComplete?: string | undefined;
+  inputMode?: "tel" | "numeric" | "text" | undefined;
+  placeholder?: string | undefined;
 }) {
   return (
     <div className={className}>
