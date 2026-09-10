@@ -174,6 +174,7 @@ function RootComponent() {
           </main>
           <Footer />
           <CartDrawer />
+          <WhatsAppFloat />
         </CartProvider>
       </AuthProvider>
     </QueryClientProvider>
