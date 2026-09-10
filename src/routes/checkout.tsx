@@ -31,6 +31,100 @@ export const Route = createFileRoute("/checkout")({
   component: Checkout,
 });
 
+type Shipping = {
+  fullName: string;
+  phone: string;
+  email: string;
+  address1: string;
+  address2: string;
+  city: string;
+  state: string;
+  pincode: string;
+  country: string;
+};
+
+const emptyShipping: Shipping = {
+  fullName: "",
+  phone: "",
+  email: "",
+  address1: "",
+  address2: "",
+  city: "",
+  state: "",
+  pincode: "",
+  country: "India",
+};
+
+function validateShipping(s: Shipping): Partial<Record<keyof Shipping, string>> {
+  const errors: Partial<Record<keyof Shipping, string>> = {};
+  const phone = s.phone.replace(/[\s-]/g, "");
+
+  if (s.fullName.trim().length < 2) errors.fullName = "Please enter your full name.";
+  else if (s.fullName.trim().length > 100) errors.fullName = "Name is too long.";
+
+  if (!/^(\+91)?[6-9]\d{9}$/.test(phone))
+    errors.phone = "Enter a valid 10-digit Indian mobile number.";
+
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s.email.trim()))
+    errors.email = "Enter a valid email address.";
+
+  if (s.address1.trim().length < 5) errors.address1 = "Please enter your house / street address.";
+  else if (s.address1.trim().length > 200) errors.address1 = "Address is too long.";
+
+  if (s.address2.trim().length > 200) errors.address2 = "Address is too long.";
+
+  if (s.city.trim().length < 2) errors.city = "Please enter your city.";
+  if (s.state.trim().length < 2) errors.state = "Please enter your state.";
+  if (!/^[1-9]\d{5}$/.test(s.pincode.trim())) errors.pincode = "Enter a valid 6-digit PIN code.";
+  if (s.country.trim().length < 2) errors.country = "Please enter your country.";
+
+  return errors;
+}
+
+const fieldClass =
+  "mt-2 w-full border border-border bg-background px-4 py-3 text-sm font-light text-foreground outline-none transition-colors placeholder:text-muted-foreground/70 focus:border-gold";
+const labelClass = "text-[0.6rem] uppercase tracking-[0.24em] text-muted-foreground";
+
+function Field({
+  id,
+  label,
+  value,
+  onChange,
+  error,
+  className = "",
+  type = "text",
+  ...rest
+}: {
+  id: string;
+  label: string;
+  value: string;
+  onChange: (v: string) => void;
+  error?: string | undefined;
+  className?: string | undefined;
+  type?: string | undefined;
+  autoComplete?: string | undefined;
+  inputMode?: "tel" | "numeric" | "text" | undefined;
+  placeholder?: string | undefined;
+}) {
+  return (
+    <div className={className}>
+      <label className={labelClass} htmlFor={id}>
+        {label}
+      </label>
+      <input
+        id={id}
+        type={type}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        aria-invalid={!!error}
+        className={`${fieldClass} ${error ? "border-terracotta" : ""}`}
+        {...rest}
+      />
+      {error && <p className="mt-2 text-xs font-light text-terracotta">{error}</p>}
+    </div>
+  );
+}
+
 function Checkout() {
   const { lines, subtotal, clear } = useCart();
   const { user, loading } = useAuth();
@@ -38,6 +132,8 @@ function Checkout() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [placed, setPlaced] = useState(false);
+  const [ship, setShip] = useState<Shipping>(emptyShipping);
+  const [fieldErrors, setFieldErrors] = useState<Partial<Record<keyof Shipping, string>>>({});
   const createOrder = useServerFn(createRazorpayOrder);
   const verifyPayment = useServerFn(verifyRazorpayPayment);
 
@@ -60,11 +156,36 @@ function Checkout() {
     });
   }, [lines, subtotal]);
 
+  // Prefill from the signed-in account, without overwriting anything typed.
+  useEffect(() => {
+    if (!user) return;
+    const fullName = (user.user_metadata as { full_name?: string })?.full_name ?? "";
+    setShip((prev) => ({
+      ...prev,
+      email: prev.email || user.email || "",
+      fullName: prev.fullName || fullName,
+    }));
+  }, [user]);
+
   const shipping = lines.length === 0 || subtotal >= FREE_SHIPPING_OVER ? 0 : SHIPPING_INR;
   const total = subtotal + shipping;
 
+  const setField = (key: keyof Shipping) => (value: string) => {
+    setShip((prev) => ({ ...prev, [key]: value }));
+    setFieldErrors((prev) => ({ ...prev, [key]: undefined }));
+  };
+
   async function placeOrder() {
     setError("");
+
+    const errors = validateShipping(ship);
+    if (Object.keys(errors).length > 0) {
+      setFieldErrors(errors);
+      setError("Please complete your delivery address before paying.");
+      document.getElementById("shipping-details")?.scrollIntoView({ behavior: "smooth" });
+      return;
+    }
+
     setBusy(true);
     try {
       const { data: dbProducts, error: pErr } = await supabase
@@ -84,6 +205,15 @@ function Checkout() {
           subtotal_inr: subtotal,
           shipping_inr: shipping,
           total_inr: total,
+          shipping_name: ship.fullName.trim(),
+          shipping_phone: ship.phone.replace(/[\s-]/g, ""),
+          shipping_email: ship.email.trim(),
+          shipping_address1: ship.address1.trim(),
+          shipping_address2: ship.address2.trim() || null,
+          shipping_city: ship.city.trim(),
+          shipping_state: ship.state.trim(),
+          shipping_pincode: ship.pincode.trim(),
+          shipping_country: ship.country.trim(),
         })
         .select("id")
         .single();
@@ -116,8 +246,9 @@ function Checkout() {
         name: "RangSa",
         description: "DIY Indian art kits",
         prefill: {
-          email: user?.email ?? undefined,
-          name: (user?.user_metadata as { full_name?: string })?.full_name ?? undefined,
+          email: ship.email.trim() || user?.email || undefined,
+          name: ship.fullName.trim() || undefined,
+          contact: ship.phone.replace(/[\s-]/g, "") || undefined,
         },
         onSuccess: async (response) => {
           try {
@@ -244,7 +375,8 @@ function Checkout() {
                           {p.name}
                         </p>
                         <p className="mt-1 text-sm font-light text-muted-foreground">
-                          Qty {l.qty} · {inr(p.price)} each
+                          Qty {l.qty} · <span className="line-through">{inr(p.mrp)}</span>{" "}
+                          <span className="text-maroon">{inr(p.price)}</span> each
                         </p>
                       </div>
                       <span className="font-display text-lg text-maroon">
@@ -254,6 +386,104 @@ function Checkout() {
                   );
                 })}
               </ul>
+
+              <div id="shipping-details" className="mt-14 border-t border-border pt-6">
+                <p className="eyebrow">Delivery Details</p>
+                <p className="body-note mt-3 max-w-md">
+                  We need a complete address before your kit can be dispatched. Fields marked * are
+                  required.
+                </p>
+
+                <div className="mt-7 grid gap-5 sm:grid-cols-2">
+                  <Field
+                    id="ship-name"
+                    label="Full Name *"
+                    value={ship.fullName}
+                    onChange={setField("fullName")}
+                    error={fieldErrors.fullName}
+                    autoComplete="name"
+                    placeholder="Your full name"
+                  />
+                  <Field
+                    id="ship-phone"
+                    label="Phone Number *"
+                    value={ship.phone}
+                    onChange={setField("phone")}
+                    error={fieldErrors.phone}
+                    autoComplete="tel"
+                    inputMode="tel"
+                    placeholder="10-digit mobile number"
+                  />
+                  <Field
+                    id="ship-email"
+                    label="Email Address *"
+                    value={ship.email}
+                    onChange={setField("email")}
+                    error={fieldErrors.email}
+                    autoComplete="email"
+                    type="email"
+                    placeholder="you@example.com"
+                    className="sm:col-span-2"
+                  />
+                  <Field
+                    id="ship-address1"
+                    label="Address Line 1 *"
+                    value={ship.address1}
+                    onChange={setField("address1")}
+                    error={fieldErrors.address1}
+                    autoComplete="address-line1"
+                    placeholder="House / flat, street"
+                    className="sm:col-span-2"
+                  />
+                  <Field
+                    id="ship-address2"
+                    label="Address Line 2 (optional)"
+                    value={ship.address2}
+                    onChange={setField("address2")}
+                    error={fieldErrors.address2}
+                    autoComplete="address-line2"
+                    placeholder="Landmark, area"
+                    className="sm:col-span-2"
+                  />
+                  <Field
+                    id="ship-city"
+                    label="City *"
+                    value={ship.city}
+                    onChange={setField("city")}
+                    error={fieldErrors.city}
+                    autoComplete="address-level2"
+                    placeholder="City"
+                  />
+                  <Field
+                    id="ship-state"
+                    label="State *"
+                    value={ship.state}
+                    onChange={setField("state")}
+                    error={fieldErrors.state}
+                    autoComplete="address-level1"
+                    placeholder="State"
+                  />
+                  <Field
+                    id="ship-pincode"
+                    label="PIN Code *"
+                    value={ship.pincode}
+                    onChange={setField("pincode")}
+                    error={fieldErrors.pincode}
+                    autoComplete="postal-code"
+                    inputMode="numeric"
+                    placeholder="6-digit PIN code"
+                  />
+                  <Field
+                    id="ship-country"
+                    label="Country *"
+                    value={ship.country}
+                    onChange={setField("country")}
+                    error={fieldErrors.country}
+                    autoComplete="country-name"
+                    placeholder="India"
+                  />
+                </div>
+              </div>
             </Reveal>
 
             <Reveal delay={120}>
@@ -308,6 +538,17 @@ function Checkout() {
                 <p className="body-note mt-4">
                   RangSa is currently accepting pre-orders. Orders are prepaid only — cash on
                   delivery is not available. Payments are processed securely by Razorpay.
+                </p>
+                <p className="body-note mt-3">
+                  Returns and exchanges are not available for RangSa art kits — all purchases are
+                  final. Read our{" "}
+                  <Link
+                    to="/terms"
+                    className="border-b border-gold/50 text-maroon transition-colors hover:border-maroon"
+                  >
+                    Terms &amp; Conditions
+                  </Link>
+                  .
                 </p>
               </div>
             </Reveal>

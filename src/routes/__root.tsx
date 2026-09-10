@@ -14,6 +14,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Nav } from "@/components/rangsa/Nav";
 import { Footer } from "@/components/rangsa/Footer";
 import { CartDrawer } from "@/components/rangsa/CartDrawer";
+import { WhatsAppFloat } from "@/components/rangsa/WhatsAppFloat";
 import { AuthProvider } from "@/lib/auth";
 import { CartProvider } from "@/lib/cart";
 import { supabase } from "@/integrations/supabase/client";
@@ -173,6 +174,7 @@ function RootComponent() {
           </main>
           <Footer />
           <CartDrawer />
+          <WhatsAppFloat />
         </CartProvider>
       </AuthProvider>
     </QueryClientProvider>

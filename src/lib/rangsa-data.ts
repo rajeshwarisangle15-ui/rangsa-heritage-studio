@@ -54,7 +54,10 @@ export type Product = {
   slug: string;
   name: string;
   form: ArtFormSlug;
+  /** Current selling price — used for cart, checkout and payment. */
   price: number;
+  /** Original / MRP price, shown struck through. */
+  mrp: number;
   short: string;
   image: string;
   difficulty: string;
@@ -68,7 +71,8 @@ export const products: Product[] = [
     slug: "aipan-coaster-set",
     name: "Aipan Wooden Coaster Set",
     form: "aipan",
-    price: 1490,
+    price: 799,
+    mrp: 999,
     short: "Four mango-wood coasters, pre-marked with Kumaoni grids to paint in white and gold.",
     image: aipanKit,
     difficulty: "Beginner",
@@ -86,7 +90,8 @@ export const products: Product[] = [
     slug: "mandala-wall-panel",
     name: "Mandala Wall Panel",
     form: "mandala",
-    price: 1890,
+    price: 799,
+    mrp: 999,
     short: "A round birch panel with a pre-drawn mandala, gold ink and three jewel pigments.",
     image: mandalaKit,
     difficulty: "Gentle",
@@ -105,7 +110,8 @@ export const products: Product[] = [
     slug: "gond-canvas-kit",
     name: "Gond Storyteller Canvas",
     form: "gond",
-    price: 1690,
+    price: 799,
+    mrp: 999,
     short: "Handmade paper canvas outlined with a Gond deer, waiting for your dots and dashes.",
     image: gondKit,
     difficulty: "Beginner",
@@ -123,13 +129,25 @@ export const products: Product[] = [
 
 export const giftCategories = [
   {
-    title: "For Friends",
-    copy: "Something to make together on a slow Sunday.",
+    title: "For Teams",
+    copy: "An afternoon your team spends creating together, not another mug.",
     accent: "terracotta",
   },
-  { title: "For Family", copy: "A shared evening instead of another object.", accent: "maroon" },
-  { title: "For Art Lovers", copy: "Pigments, gold ink and a form they haven't tried.", accent: "royal" },
-  { title: "For Curious Minds", copy: "A first brush, a first pattern, a first story.", accent: "forest" },
+  {
+    title: "For Clients",
+    copy: "A considered Indian art experience that stays on their desk.",
+    accent: "maroon",
+  },
+  {
+    title: "For Partners",
+    copy: "Heritage craft, gift-boxed and ready to send in bulk.",
+    accent: "royal",
+  },
+  {
+    title: "For Events",
+    copy: "Onboarding, offsites and festive hampers, personalised at volume.",
+    accent: "forest",
+  },
 ];
 
 export const pillars = [
@@ -138,6 +156,9 @@ export const pillars = [
   { title: "Connect", copy: "Experience Indian heritage in a personal way." },
   { title: "Keep", copy: "Turn the finished artwork into something meaningful." },
 ];
+
+export const discountPercent = (p: Product) =>
+  p.mrp > p.price ? Math.round(((p.mrp - p.price) / p.mrp) * 100) : 0;
 
 export const inr = (n: number) => `₹${n.toLocaleString("en-IN")}`;
 

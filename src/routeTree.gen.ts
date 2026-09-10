@@ -19,6 +19,7 @@ import { Route as GiftingRouteImport } from './routes/gifting'
 import { Route as OurStoryRouteImport } from './routes/our-story'
 import { Route as SearchRouteImport } from './routes/search'
 import { Route as ShopRouteImport } from './routes/shop'
+import { Route as TermsRouteImport } from './routes/terms'
 import { Route as AuthenticatedAccountRouteImport } from './routes/_authenticated/account'
 import { Route as CollectionsSlugRouteImport } from './routes/collections.$slug'
 import { Route as ProductSlugRouteImport } from './routes/product.$slug'
@@ -72,6 +73,11 @@ const ShopRoute = ShopRouteImport.update({
   path: '/shop',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedAccountRoute = AuthenticatedAccountRouteImport.update({
   id: '/account',
   path: '/account',
@@ -98,6 +104,7 @@ export interface FileRoutesByFullPath {
   '/our-story': typeof OurStoryRoute
   '/search': typeof SearchRoute
   '/shop': typeof ShopRoute
+  '/terms': typeof TermsRoute
   '/account': typeof AuthenticatedAccountRoute
   '/collections/$slug': typeof CollectionsSlugRoute
   '/product/$slug': typeof ProductSlugRoute
@@ -112,6 +119,7 @@ export interface FileRoutesByTo {
   '/our-story': typeof OurStoryRoute
   '/search': typeof SearchRoute
   '/shop': typeof ShopRoute
+  '/terms': typeof TermsRoute
   '/account': typeof AuthenticatedAccountRoute
   '/collections/$slug': typeof CollectionsSlugRoute
   '/product/$slug': typeof ProductSlugRoute
@@ -128,6 +136,7 @@ export interface FileRoutesById {
   '/our-story': typeof OurStoryRoute
   '/search': typeof SearchRoute
   '/shop': typeof ShopRoute
+  '/terms': typeof TermsRoute
   '/_authenticated/account': typeof AuthenticatedAccountRoute
   '/collections/$slug': typeof CollectionsSlugRoute
   '/product/$slug': typeof ProductSlugRoute
@@ -144,6 +153,7 @@ export interface FileRouteTypes {
     | '/our-story'
     | '/search'
     | '/shop'
+    | '/terms'
     | '/account'
     | '/collections/$slug'
     | '/product/$slug'
@@ -158,6 +168,7 @@ export interface FileRouteTypes {
     | '/our-story'
     | '/search'
     | '/shop'
+    | '/terms'
     | '/account'
     | '/collections/$slug'
     | '/product/$slug'
@@ -173,6 +184,7 @@ export interface FileRouteTypes {
     | '/our-story'
     | '/search'
     | '/shop'
+    | '/terms'
     | '/_authenticated/account'
     | '/collections/$slug'
     | '/product/$slug'
@@ -189,6 +201,7 @@ export interface RootRouteChildren {
   OurStoryRoute: typeof OurStoryRoute
   SearchRoute: typeof SearchRoute
   ShopRoute: typeof ShopRoute
+  TermsRoute: typeof TermsRoute
   CollectionsSlugRoute: typeof CollectionsSlugRoute
   ProductSlugRoute: typeof ProductSlugRoute
 }
@@ -265,6 +278,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ShopRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_authenticated/account': {
       id: '/_authenticated/account'
       path: '/account'
@@ -311,6 +331,7 @@ const rootRouteChildren: RootRouteChildren = {
   OurStoryRoute: OurStoryRoute,
   SearchRoute: SearchRoute,
   ShopRoute: ShopRoute,
+  TermsRoute: TermsRoute,
   CollectionsSlugRoute: CollectionsSlugRoute,
   ProductSlugRoute: ProductSlugRoute,
 }

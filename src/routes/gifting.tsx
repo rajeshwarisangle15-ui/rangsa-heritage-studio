@@ -1,13 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 import gift from "@/assets/gifting.jpg";
 import { giftCategories, products } from "@/lib/rangsa-data";
+import { whatsappLink, whatsappMessages } from "@/lib/site";
 import { ProductCard } from "@/components/rangsa/Sections";
 import { Reveal } from "@/components/rangsa/Reveal";
 import { Paisley, VineRule } from "@/components/rangsa/Motifs";
 
-const title = "Gifting — Give Something They Can Create | RangSa";
+const title = "Corporate Gifting — Meaningful Indian Art Gifts | RangSa";
 const description =
-  "Gift-ready DIY Indian art kits in rigid boxes with gold-foiled lotus detailing. For friends, family, art lovers and curious minds.";
+  "Corporate gifting with RangSa: bulk DIY Indian art kits for teams, clients, partners and events. Enquire on WhatsApp for volume orders.";
 
 export const Route = createFileRoute("/gifting")({
   head: () => ({
@@ -33,12 +34,21 @@ function GiftingPage() {
     <div className="page-top">
       <div className="container-page">
         <Reveal className="mx-auto max-w-2xl text-center">
-          <p className="eyebrow">Gifting</p>
-          <h1 className="display-lg mt-4">Give Something They Can Create.</h1>
+          <p className="eyebrow">Corporate Gifting</p>
+          <h1 className="display-lg mt-4">Make Your Corporate Gifting More Meaningful</h1>
           <VineRule className="mx-auto mt-7 h-4 w-40 text-gold" />
-          <p className="body-lede mx-auto mt-6 max-w-lg">
-            A box that asks for an afternoon instead of a shelf.
+          <p className="body-lede mx-auto mt-6 max-w-xl">
+            Move beyond ordinary corporate gifts. Give your team, clients and partners an experience
+            rooted in India's rich artistic heritage.
           </p>
+          <a
+            href={whatsappLink(whatsappMessages.corporate)}
+            target="_blank"
+            rel="noreferrer noopener"
+            className="btn-royal mt-9 inline-block"
+          >
+            Enquire for Corporate Gifting
+          </a>
         </Reveal>
 
         <Reveal delay={120} className="zoom-frame mt-14 border border-border/70">
@@ -66,8 +76,25 @@ function GiftingPage() {
           ))}
         </div>
 
+        <Reveal className="mt-24 max-w-2xl">
+          <p className="eyebrow">How it works</p>
+          <h2 className="display-lg mt-4">Bulk orders, handled with care</h2>
+          <p className="body-note mt-5">
+            Tell us the quantity, the occasion and your timeline. We'll share bulk pricing, branding
+            and personalisation options, and arrange delivery to one address or many.
+          </p>
+          <a
+            href={whatsappLink(whatsappMessages.corporate)}
+            target="_blank"
+            rel="noreferrer noopener"
+            className="btn-royal mt-9 inline-block"
+          >
+            Enquire for Corporate Gifting
+          </a>
+        </Reveal>
+
         <Reveal className="mt-24">
-          <h2 className="display-lg">Ready to gift</h2>
+          <h2 className="display-lg">Kits available for corporate orders</h2>
         </Reveal>
         <div className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
           {products.map((p, i) => (

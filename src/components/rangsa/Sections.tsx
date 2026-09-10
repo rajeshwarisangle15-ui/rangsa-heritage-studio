@@ -4,52 +4,11 @@ import artisan from "@/assets/artisan-hands.jpg";
 import gondArt from "@/assets/art-gond.jpg";
 import mandalaKit from "@/assets/kit-mandala.jpg";
 import gifting from "@/assets/gifting.jpg";
-import { giftCategories, pillars, products, inr, artForms } from "@/lib/rangsa-data";
+import { giftCategories, pillars, products, artForms } from "@/lib/rangsa-data";
+import { whatsappLink, whatsappMessages } from "@/lib/site";
 import { Elephant, Lotus, Paisley, Peacock } from "./Motifs";
+import { Price } from "./Price";
 import { Reveal, useInView } from "./Reveal";
-
-/* ---------------- Storytelling ---------------- */
-
-export function Storytelling() {
-  return (
-    <section className="section-y">
-      <div className="container-page grid items-center gap-14 md:grid-cols-2 md:gap-16 lg:gap-20">
-        <Reveal className="max-w-xl">
-          <p className="eyebrow">Our Purpose</p>
-          <h2 className="display-lg mt-4 max-w-md">Where Heritage Meets Your Hands</h2>
-          <div className="mt-7 space-y-5">
-            <p className="body-lede">
-              Many Indian art forms once lived in everyday life — on doorsteps, walls, cloth and
-              paper. Today, most of us can name them but few of us have ever drawn one.
-            </p>
-            <p className="body-lede">
-              RangSa turns these forms into approachable DIY experiences. You get the story, the
-              pigments and the guide lines — and you do the making. What you finish is a piece of
-              heritage in your own hand.
-            </p>
-          </div>
-          <Link
-            to="/art-forms"
-            className="mt-9 inline-block border-b border-gold/50 pb-1 text-[0.7rem] uppercase tracking-[0.2em] text-maroon transition-colors duration-500 hover:border-maroon"
-          >
-            Read the art forms
-          </Link>
-        </Reveal>
-
-        <Reveal delay={140} className="zoom-frame border border-border/70">
-          <img
-            src={hands}
-            alt="Hands painting fine white Aipan patterns onto a wooden panel"
-            loading="lazy"
-            width={1280}
-            height={1600}
-            className="aspect-[4/5] w-full object-cover"
-          />
-        </Reveal>
-      </div>
-    </section>
-  );
-}
 
 /* ---------------- Why RangSa ---------------- */
 
@@ -204,8 +163,8 @@ export function ProductCard({
         <p className="mt-3 text-[0.6rem] uppercase tracking-[0.22em] text-gold">
           DIY kit · Materials + instructions included
         </p>
-        <div className="mt-auto flex items-baseline justify-between gap-4 pt-6">
-          <span className="font-display text-xl text-maroon">{inr(product.price)}</span>
+        <div className="mt-auto flex flex-wrap items-baseline justify-between gap-4 pt-6">
+          <Price price={product.price} mrp={product.mrp} showBadge />
           <span className="border-b border-gold/50 pb-1 text-[0.65rem] uppercase tracking-[0.2em] text-maroon transition-colors duration-500 group-hover:border-maroon">
             Explore the kit
           </span>
@@ -271,11 +230,13 @@ export function Gifting() {
         </Reveal>
 
         <Reveal delay={140} className="max-w-xl">
-          <p className="eyebrow">Gifting</p>
-          <h2 className="display-lg mt-4 max-w-sm">Give Something They Can Create.</h2>
+          <p className="eyebrow">Corporate Gifting</p>
+          <h2 className="display-lg mt-4 max-w-md">
+            Make Your Corporate Gifting More Meaningful
+          </h2>
           <p className="body-lede mt-6 max-w-md">
-            Every kit arrives gift-ready — rigid box, gold-foiled lotus, handmade paper band and a
-            blank card for your note.
+            Move beyond ordinary corporate gifts. Give your team, clients and partners an experience
+            rooted in India's rich artistic heritage.
           </p>
 
           <div className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2">
@@ -287,9 +248,22 @@ export function Gifting() {
             ))}
           </div>
 
-          <Link to="/gifting" className="btn-royal mt-12">
-            Explore Gifting
-          </Link>
+          <div className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-4">
+            <a
+              href={whatsappLink(whatsappMessages.corporate)}
+              target="_blank"
+              rel="noreferrer noopener"
+              className="btn-royal"
+            >
+              Enquire for Corporate Gifting
+            </a>
+            <Link
+              to="/gifting"
+              className="border-b border-gold/50 pb-1 text-[0.7rem] uppercase tracking-[0.2em] text-maroon transition-colors duration-500 hover:border-maroon"
+            >
+              See corporate gifting
+            </Link>
+          </div>
         </Reveal>
       </div>
     </section>

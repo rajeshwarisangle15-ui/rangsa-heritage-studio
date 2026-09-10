@@ -63,7 +63,16 @@ export type Database = {
           paid_at: string | null
           razorpay_order_id: string | null
           razorpay_payment_id: string | null
+          shipping_address1: string | null
+          shipping_address2: string | null
+          shipping_city: string | null
+          shipping_country: string | null
+          shipping_email: string | null
           shipping_inr: number
+          shipping_name: string | null
+          shipping_phone: string | null
+          shipping_pincode: string | null
+          shipping_state: string | null
           status: string
           subtotal_inr: number
           total_inr: number
@@ -75,7 +84,16 @@ export type Database = {
           paid_at?: string | null
           razorpay_order_id?: string | null
           razorpay_payment_id?: string | null
+          shipping_address1?: string | null
+          shipping_address2?: string | null
+          shipping_city?: string | null
+          shipping_country?: string | null
+          shipping_email?: string | null
           shipping_inr?: number
+          shipping_name?: string | null
+          shipping_phone?: string | null
+          shipping_pincode?: string | null
+          shipping_state?: string | null
           status?: string
           subtotal_inr?: number
           total_inr?: number
@@ -87,7 +105,16 @@ export type Database = {
           paid_at?: string | null
           razorpay_order_id?: string | null
           razorpay_payment_id?: string | null
+          shipping_address1?: string | null
+          shipping_address2?: string | null
+          shipping_city?: string | null
+          shipping_country?: string | null
+          shipping_email?: string | null
           shipping_inr?: number
+          shipping_name?: string | null
+          shipping_phone?: string | null
+          shipping_pincode?: string | null
+          shipping_state?: string | null
           status?: string
           subtotal_inr?: number
           total_inr?: number
@@ -101,6 +128,7 @@ export type Database = {
           created_at: string
           id: string
           is_active: boolean
+          mrp_inr: number | null
           name: string
           price_inr: number
           short_description: string
@@ -111,6 +139,7 @@ export type Database = {
           created_at?: string
           id?: string
           is_active?: boolean
+          mrp_inr?: number | null
           name: string
           price_inr: number
           short_description: string
@@ -121,6 +150,7 @@ export type Database = {
           created_at?: string
           id?: string
           is_active?: boolean
+          mrp_inr?: number | null
           name?: string
           price_inr?: number
           short_description?: string

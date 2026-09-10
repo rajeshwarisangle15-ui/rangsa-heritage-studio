@@ -3,7 +3,7 @@ import { Instagram } from "lucide-react";
 import logo from "@/assets/rangsa-logo.png";
 import strip from "@/assets/footer-motif-strip.png";
 import { artForms } from "@/lib/rangsa-data";
-import { site } from "@/lib/site";
+import { site, whatsappLink } from "@/lib/site";
 
 export function Footer() {
   return (
@@ -69,6 +69,11 @@ export function Footer() {
                   Our Philosophy
                 </Link>
               </li>
+              <li>
+                <Link to="/terms" className="footer-link">
+                  Terms &amp; Conditions
+                </Link>
+              </li>
             </ul>
           </div>
 
@@ -93,7 +98,7 @@ export function Footer() {
               </li>
               <li>
                 <Link to="/gifting" className="footer-link">
-                  Gifting
+                  Corporate Gifting
                 </Link>
               </li>
             </ul>
@@ -127,12 +132,12 @@ export function Footer() {
               {site.whatsapp && (
                 <li>
                   <a
-                    href={`https://wa.me/${site.whatsapp}`}
+                    href={whatsappLink()}
                     target="_blank"
                     rel="noreferrer noopener"
                     className="footer-link"
                   >
-                    WhatsApp
+                    WhatsApp {site.whatsappDisplay}
                   </a>
                 </li>
               )}

@@ -1,5 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { getForm, getProduct, inr } from "@/lib/rangsa-data";
+import { getForm, getProduct } from "@/lib/rangsa-data";
+import { Price } from "@/components/rangsa/Price";
 import { Reveal } from "@/components/rangsa/Reveal";
 import { Lotus, Paisley, VineRule } from "@/components/rangsa/Motifs";
 import { useCart } from "@/lib/cart";
@@ -84,7 +85,13 @@ function ProductPage() {
             {form.name} · {form.origin}
           </Link>
           <h1 className="display-lg mt-4">{product.name}</h1>
-          <p className="mt-5 font-display text-3xl text-maroon">{inr(product.price)}</p>
+          <Price
+            price={product.price}
+            mrp={product.mrp}
+            size="text-3xl"
+            className="mt-5"
+            showBadge
+          />
           <VineRule className="mt-7 h-4 w-36 text-gold" />
           <p className="body-lede mt-7">{product.short}</p>
 
