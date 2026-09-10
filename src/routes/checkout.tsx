@@ -539,6 +539,17 @@ function Checkout() {
                   RangSa is currently accepting pre-orders. Orders are prepaid only — cash on
                   delivery is not available. Payments are processed securely by Razorpay.
                 </p>
+                <p className="body-note mt-3">
+                  Returns and exchanges are not available for RangSa art kits — all purchases are
+                  final. Read our{" "}
+                  <Link
+                    to="/terms"
+                    className="border-b border-gold/50 text-maroon transition-colors hover:border-maroon"
+                  >
+                    Terms &amp; Conditions
+                  </Link>
+                  .
+                </p>
               </div>
             </Reveal>
           </div>
