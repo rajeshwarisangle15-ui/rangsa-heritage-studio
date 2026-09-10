@@ -31,6 +31,56 @@ export const Route = createFileRoute("/checkout")({
   component: Checkout,
 });
 
+type Shipping = {
+  fullName: string;
+  phone: string;
+  email: string;
+  address1: string;
+  address2: string;
+  city: string;
+  state: string;
+  pincode: string;
+  country: string;
+};
+
+const emptyShipping: Shipping = {
+  fullName: "",
+  phone: "",
+  email: "",
+  address1: "",
+  address2: "",
+  city: "",
+  state: "",
+  pincode: "",
+  country: "India",
+};
+
+function validateShipping(s: Shipping): Partial<Record<keyof Shipping, string>> {
+  const errors: Partial<Record<keyof Shipping, string>> = {};
+  const phone = s.phone.replace(/[\s-]/g, "");
+
+  if (s.fullName.trim().length < 2) errors.fullName = "Please enter your full name.";
+  else if (s.fullName.trim().length > 100) errors.fullName = "Name is too long.";
+
+  if (!/^(\+91)?[6-9]\d{9}$/.test(phone))
+    errors.phone = "Enter a valid 10-digit Indian mobile number.";
+
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s.email.trim()))
+    errors.email = "Enter a valid email address.";
+
+  if (s.address1.trim().length < 5) errors.address1 = "Please enter your house / street address.";
+  else if (s.address1.trim().length > 200) errors.address1 = "Address is too long.";
+
+  if (s.address2.trim().length > 200) errors.address2 = "Address is too long.";
+
+  if (s.city.trim().length < 2) errors.city = "Please enter your city.";
+  if (s.state.trim().length < 2) errors.state = "Please enter your state.";
+  if (!/^[1-9]\d{5}$/.test(s.pincode.trim())) errors.pincode = "Enter a valid 6-digit PIN code.";
+  if (s.country.trim().length < 2) errors.country = "Please enter your country.";
+
+  return errors;
+}
+
 function Checkout() {
   const { lines, subtotal, clear } = useCart();
   const { user, loading } = useAuth();
@@ -38,6 +88,8 @@ function Checkout() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [placed, setPlaced] = useState(false);
+  const [ship, setShip] = useState<Shipping>(emptyShipping);
+  const [fieldErrors, setFieldErrors] = useState<Partial<Record<keyof Shipping, string>>>({});
   const createOrder = useServerFn(createRazorpayOrder);
   const verifyPayment = useServerFn(verifyRazorpayPayment);
 
