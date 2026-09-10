@@ -54,7 +54,10 @@ export type Product = {
   slug: string;
   name: string;
   form: ArtFormSlug;
+  /** Current selling price — used for cart, checkout and payment. */
   price: number;
+  /** Original / MRP price, shown struck through. */
+  mrp: number;
   short: string;
   image: string;
   difficulty: string;
