@@ -68,7 +68,7 @@ export function Nav() {
               alt="RangSa — bringing colours of heritage"
               width={1024}
               height={1024}
-              className="h-10 w-auto shrink-0 object-contain sm:h-12"
+              className="h-12 w-auto shrink-0 object-contain sm:h-14"
             />
           </Link>
 
