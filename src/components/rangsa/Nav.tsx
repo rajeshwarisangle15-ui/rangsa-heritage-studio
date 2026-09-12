@@ -57,7 +57,7 @@ export function Nav() {
         }`}
       >
         <AnnouncementBar />
-        <nav className="container-page grid h-[4.5rem] grid-cols-[auto_1fr_auto] items-center gap-4 sm:h-20 sm:gap-6">
+        <nav className="container-page grid h-16 grid-cols-[auto_1fr_auto] items-center gap-4 sm:h-20 sm:gap-6">
           <Link
             to="/"
             className="flex min-w-0 items-center py-1 pr-2"
@@ -68,7 +68,7 @@ export function Nav() {
               alt="RangSa — bringing colours of heritage"
               width={1024}
               height={1024}
-              className="h-12 w-auto shrink-0 object-contain sm:h-14"
+              className="h-10 w-auto shrink-0 object-contain sm:h-14"
             />
           </Link>
 
@@ -168,7 +168,7 @@ export function Nav() {
           open ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"
         }`}
       >
-        <div className="container-page flex h-20 items-center justify-between">
+        <div className="container-page flex h-16 items-center justify-between">
           <span className="font-display text-2xl text-maroon">RangSa</span>
           <button
             type="button"
@@ -179,12 +179,12 @@ export function Nav() {
             <X className="h-5 w-5" strokeWidth={1.2} />
           </button>
         </div>
-        <ul className="container-page mt-4 max-h-[calc(100svh-9rem)] overflow-y-auto">
+        <ul className="container-page mt-2 max-h-[calc(100svh-8rem)] overflow-y-auto">
           <li className="border-b border-border/70">
             <Link
               to="/"
               onClick={() => setOpen(false)}
-              className="block py-4 font-display text-3xl text-maroon"
+              className="block py-3 font-display text-[1.65rem] text-maroon"
             >
               Home
             </Link>
@@ -194,7 +194,7 @@ export function Nav() {
               <Link
                 to={l.to}
                 onClick={() => setOpen(false)}
-                className="block py-4 font-display text-3xl text-maroon"
+                className="block py-3 font-display text-[1.65rem] text-maroon"
               >
                 {l.label}
               </Link>
@@ -206,7 +206,7 @@ export function Nav() {
               target="_blank"
               rel="noreferrer noopener"
               onClick={() => setOpen(false)}
-              className="flex items-center gap-3 py-4 font-display text-3xl text-maroon"
+              className="flex items-center gap-3 py-3 font-display text-[1.65rem] text-maroon"
             >
               Instagram
               <Instagram className="h-5 w-5 text-gold" strokeWidth={1.2} />
@@ -216,7 +216,7 @@ export function Nav() {
             <Link
               to={user ? "/account" : "/auth"}
               onClick={() => setOpen(false)}
-              className="block py-4 font-display text-2xl text-maroon"
+              className="block py-3 font-display text-xl text-maroon"
             >
               {user ? "My Account" : "Sign In"}
             </Link>
