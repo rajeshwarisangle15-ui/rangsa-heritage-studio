@@ -1,9 +1,9 @@
 import aipanArt from "@/assets/art-aipan.jpg";
 import mandalaArt from "@/assets/art-mandala.jpg";
 import gondArt from "@/assets/art-gond.jpg";
-import aipanKit from "@/assets/kit-aipan.jpg.asset.json";
-import mandalaKit from "@/assets/kit-mandala.jpg.asset.json";
-import gondKit from "@/assets/kit-gond.jpg.asset.json";
+import aipanKit from "@/assets/kit-aipan.png.asset.json";
+import mandalaKit from "@/assets/kit-mandala.png.asset.json";
+import gondKit from "@/assets/kit-gond.png.asset.json";
 
 export type ArtFormSlug = "aipan" | "mandala" | "gond";
 
