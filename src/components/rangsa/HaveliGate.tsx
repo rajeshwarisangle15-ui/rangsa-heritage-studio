@@ -48,7 +48,7 @@ function ArtFormCard({ form, revealed, onReveal }: {
           loading="lazy"
           width={1024}
           height={1280}
-          className="aspect-[3/4] w-full object-cover opacity-90 saturate-[0.9] transition-all duration-500 group-hover:opacity-100 group-hover:saturate-100"
+          className="aspect-[4/5] w-full object-cover opacity-90 saturate-[0.9] transition-all duration-500 group-hover:opacity-100 group-hover:saturate-100 sm:aspect-[3/4]"
         />
         <div
           className={`pointer-events-none absolute inset-0 bg-gradient-to-t ${accentGlow[form.accent]} via-transparent to-transparent opacity-70 transition-opacity duration-300 group-hover:opacity-40`}
@@ -57,7 +57,7 @@ function ArtFormCard({ form, revealed, onReveal }: {
         {/* story overlay — revealed on hover (desktop) or first tap (touch) */}
         <div
           data-revealed={revealed}
-          className="pointer-events-none absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-ink/85 via-ink/60 to-transparent px-6 pb-28 opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100 data-[revealed=true]:opacity-100"
+          className="pointer-events-none absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-ink/85 via-ink/60 to-transparent px-5 pb-24 opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100 data-[revealed=true]:opacity-100 sm:px-6 sm:pb-28"
         >
           <p className="body-note line-clamp-5 text-cream/85">{form.story}</p>
           <span className="mt-4 text-[0.6rem] uppercase tracking-[0.22em] text-cream">
@@ -65,12 +65,12 @@ function ArtFormCard({ form, revealed, onReveal }: {
           </span>
         </div>
 
-        <div className="absolute inset-x-0 bottom-0 p-6">
+        <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
           <Link
             to="/collections/$slug"
             params={{ slug: form.slug }}
             onClick={guardTouch}
-            className="relative z-10 inline-block border-b border-gold/60 pb-1 font-display text-3xl text-cream transition-colors duration-300 hover:border-cream"
+            className="relative z-10 inline-block border-b border-gold/60 pb-1 font-display text-2xl text-cream transition-colors duration-300 hover:border-cream sm:text-3xl"
           >
             {form.name}
           </Link>
@@ -82,12 +82,12 @@ function ArtFormCard({ form, revealed, onReveal }: {
       </div>
 
       <div className="flex flex-1 flex-col">
-        <p className="body-note mt-4 md:mt-6">{form.short}</p>
+        <p className="body-note mt-3 sm:mt-4 md:mt-6">{form.short}</p>
         <Link
           to="/collections/$slug"
           params={{ slug: form.slug }}
           onClick={guardTouch}
-          className={`mt-auto pt-4 text-[0.65rem] uppercase tracking-[0.2em] ${accentText[form.accent]} opacity-70 transition-opacity duration-300 hover:opacity-100 md:pt-5`}
+          className={`mt-auto pt-3 text-[0.65rem] uppercase tracking-[0.2em] ${accentText[form.accent]} opacity-70 transition-opacity duration-300 hover:opacity-100 sm:pt-4 md:pt-5`}
         >
           Explore this art form →
         </Link>
@@ -114,8 +114,8 @@ export function HaveliGate() {
       <div ref={ref} className="container-page relative">
         <Reveal className="max-w-xl">
           <p className="eyebrow">Discover</p>
-          <h2 className="display-lg mt-4">Three art forms, three stories</h2>
-          <p className="body-note mt-4 max-w-md md:mt-5">
+          <h2 className="display-lg mt-3 sm:mt-4">Three art forms, three stories</h2>
+          <p className="body-note mt-3 max-w-md sm:mt-4 md:mt-5">
             Hover a card to read the story behind the art form — on a phone, tap once. Then follow
             its name to the kit that lets you create it yourself.
           </p>
@@ -123,7 +123,7 @@ export function HaveliGate() {
         </Reveal>
 
         {/* Gate: three aligned doorways beneath one drawn gold arch */}
-        <div className="relative mt-10 md:mt-16">
+        <div className="relative mt-7 sm:mt-10 md:mt-16">
           <svg
             viewBox="0 0 1200 200"
             preserveAspectRatio="none"
@@ -141,12 +141,12 @@ export function HaveliGate() {
             />
           </svg>
 
-          <div className="scrollbar-none -mx-6 flex snap-x snap-mandatory items-stretch gap-6 overflow-x-auto px-6 pb-2 md:mx-0 md:grid md:grid-cols-3 md:gap-10 md:overflow-visible md:px-0 md:pb-0">
+          <div className="scrollbar-none -mx-5 flex snap-x snap-mandatory items-stretch gap-4 overflow-x-auto px-5 pb-2 sm:-mx-6 sm:gap-6 sm:px-6 md:mx-0 md:grid md:grid-cols-3 md:gap-10 md:overflow-visible md:px-0 md:pb-0">
             {artForms.map((form, i) => (
               <Reveal
                 key={form.slug}
                 delay={i * 160}
-                className="min-w-[76%] snap-center sm:min-w-[52%] md:min-w-0"
+                className="min-w-[68%] snap-center sm:min-w-[52%] md:min-w-0"
               >
                 <ArtFormCard
                   form={form}

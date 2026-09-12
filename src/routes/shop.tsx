@@ -33,9 +33,11 @@ function Shop() {
           </p>
         </Reveal>
 
-        <div className="mt-16 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="scrollbar-none -mx-5 mt-9 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:mt-16 sm:grid sm:grid-cols-2 sm:gap-10 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3">
           {products.map((p, i) => (
-            <ProductCard key={p.slug} product={p} index={i} />
+            <div key={p.slug} className="min-w-[76%] snap-center sm:min-w-0">
+              <ProductCard product={p} index={i} />
+            </div>
           ))}
         </div>
       </div>

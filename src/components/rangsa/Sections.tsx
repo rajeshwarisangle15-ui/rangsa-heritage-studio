@@ -23,15 +23,15 @@ export function WhyRangSa() {
           <h2 className="display-lg mt-4">Made slowly, kept for long</h2>
         </Reveal>
 
-        <div className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 md:mt-14 md:gap-y-12 lg:grid-cols-4">
+        <div className="mt-7 grid grid-cols-2 gap-x-5 gap-y-7 sm:mt-10 sm:gap-x-10 sm:gap-y-8 md:mt-14 md:gap-y-12 lg:grid-cols-4">
           {pillars.map((p, i) => {
             const Icon = pillarIcons[i % pillarIcons.length]!;
             return (
               <Reveal key={p.title} delay={i * 110}>
-                <div className="flex h-full flex-col border-t border-border pt-5 md:pt-6">
-                  <Icon className="h-8 w-11 text-gold" />
-                  <h3 className="mt-4 text-2xl md:mt-6">{p.title}</h3>
-                  <p className="body-note mt-3">{p.copy}</p>
+                <div className="flex h-full flex-col border-t border-border pt-4 sm:pt-5 md:pt-6">
+                  <Icon className="h-7 w-9 text-gold sm:h-8 sm:w-11" />
+                  <h3 className="mt-3 text-xl sm:mt-4 sm:text-2xl md:mt-6">{p.title}</h3>
+                  <p className="body-note mt-2 sm:mt-3">{p.copy}</p>
                 </div>
               </Reveal>
             );
@@ -86,7 +86,7 @@ export function Process() {
           viewBox="0 0 800 60"
           preserveAspectRatio="none"
           aria-hidden="true"
-          className="mt-8 h-8 w-full text-gold md:mt-12 md:h-10"
+          className="mt-6 h-6 w-full text-gold sm:mt-8 sm:h-8 md:mt-12 md:h-10"
           fill="none"
           stroke="currentColor"
           strokeWidth="1"
@@ -102,9 +102,9 @@ export function Process() {
           />
         </svg>
 
-        <ol className="grid gap-x-10 gap-y-8 sm:grid-cols-2 md:gap-y-12 lg:grid-cols-4">
+        <ol className="scrollbar-none -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-x-10 sm:gap-y-8 sm:overflow-visible sm:px-0 sm:pb-0 md:gap-y-12 lg:grid-cols-4">
           {steps.map((s, i) => (
-            <Reveal as="li" key={s.title} delay={i * 150}>
+            <Reveal as="li" key={s.title} delay={i * 150} className="min-w-[68%] snap-center sm:min-w-0">
               <div className="flex h-full flex-col">
                 <div className="zoom-frame border border-border/70 bg-card">
                   <img
@@ -116,9 +116,9 @@ export function Process() {
                     className="aspect-[4/3] w-full object-cover"
                   />
                 </div>
-                <span className="mt-4 font-display text-3xl text-gold md:mt-6">0{i + 1}</span>
-                <h3 className="mt-2 text-xl">{s.title}</h3>
-                <p className="body-note mt-2">{s.copy}</p>
+                <span className="mt-3 font-display text-2xl text-gold sm:mt-4 sm:text-3xl md:mt-6">0{i + 1}</span>
+                <h3 className="mt-1 text-xl sm:mt-2">{s.title}</h3>
+                <p className="body-note mt-1 sm:mt-2">{s.copy}</p>
               </div>
             </Reveal>
           ))}
@@ -195,9 +195,11 @@ export function ProductRail() {
           </Link>
         </Reveal>
 
-        <div className="mt-10 grid items-stretch gap-x-10 gap-y-10 sm:grid-cols-2 md:mt-14 md:gap-y-14 lg:grid-cols-3">
+        <div className="scrollbar-none -mx-5 mt-7 flex snap-x snap-mandatory items-stretch gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:mt-10 sm:grid sm:grid-cols-2 sm:gap-x-10 sm:gap-y-10 sm:overflow-visible sm:px-0 sm:pb-0 md:mt-14 md:gap-y-14 lg:grid-cols-3">
           {products.map((p, i) => (
-            <ProductCard key={p.slug} product={p} index={i} />
+            <div key={p.slug} className="min-w-[76%] snap-center sm:min-w-0">
+              <ProductCard product={p} index={i} />
+            </div>
           ))}
         </div>
       </div>
@@ -217,7 +219,7 @@ const giftAccent: Record<string, string> = {
 export function Gifting() {
   return (
     <section className="haveli-wall section-y">
-      <div className="container-page grid items-start gap-8 lg:grid-cols-2 lg:gap-20">
+      <div className="container-page grid items-start gap-6 sm:gap-8 lg:grid-cols-2 lg:gap-20">
         <Reveal className="zoom-frame border border-border/70">
           <img
             src={gifting}
@@ -225,7 +227,7 @@ export function Gifting() {
             loading="lazy"
             width={1600}
             height={1200}
-            className="aspect-[4/3] w-full object-cover sm:aspect-[4/5]"
+            className="aspect-[16/9] w-full object-cover sm:aspect-[4/5]"
           />
         </Reveal>
 
@@ -239,16 +241,16 @@ export function Gifting() {
             rooted in India's rich artistic heritage.
           </p>
 
-          <div className="mt-8 grid gap-x-10 gap-y-6 sm:grid-cols-2 md:mt-10 md:gap-y-8">
+          <div className="mt-6 grid grid-cols-2 gap-x-5 gap-y-5 sm:mt-8 sm:gap-x-10 sm:gap-y-6 md:mt-10 md:gap-y-8">
             {giftCategories.map((g) => (
-              <div key={g.title} className="flex h-full flex-col border-t border-border pt-5">
-                <h3 className={`text-xl ${giftAccent[g.accent]}`}>{g.title}</h3>
-                <p className="body-note mt-2">{g.copy}</p>
+              <div key={g.title} className="flex h-full flex-col border-t border-border pt-4 sm:pt-5">
+                <h3 className={`text-lg sm:text-xl ${giftAccent[g.accent]}`}>{g.title}</h3>
+                <p className="body-note mt-1 sm:mt-2">{g.copy}</p>
               </div>
             ))}
           </div>
 
-          <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4 md:mt-12">
+          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 sm:mt-8 sm:gap-x-8 sm:gap-y-4 md:mt-12">
             <a
               href={whatsappLink(whatsappMessages.corporate)}
               target="_blank"
