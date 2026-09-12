@@ -17,7 +17,7 @@ export function Hero() {
       />
       <div className="absolute inset-0 -z-10 bg-gradient-to-b from-background/80 via-background/85 to-background" />
 
-      <div className="container-page grid items-center gap-10 pb-14 pt-36 md:gap-14 md:pb-16 md:pt-40 lg:min-h-[100svh] lg:grid-cols-[1.05fr_0.95fr] lg:gap-20 lg:pb-10 lg:pt-36">
+      <div className="container-page grid items-center gap-7 pb-10 pt-[7.5rem] md:gap-14 md:pb-16 md:pt-40 lg:min-h-[100svh] lg:grid-cols-[1.05fr_0.95fr] lg:gap-20 lg:pb-10 lg:pt-36">
         {/* Copy column — left aligned, editorial hierarchy */}
         <div className="max-w-xl">
           <p className="eyebrow flex flex-wrap items-center gap-x-3 gap-y-1">
@@ -25,22 +25,22 @@ export function Hero() {
             DIY Indian Art Kits
           </p>
 
-          <h1 className="display-xl mt-4">
+          <h1 className="display-xl mt-3 md:mt-4">
             Gateway to a
             <br />
             Forgotten Canvas
           </h1>
 
-          <p className="mt-5 font-display text-2xl leading-snug text-foreground/85 md:text-[1.65rem]">
+          <p className="mt-4 font-display text-[1.3rem] leading-snug text-foreground/85 sm:text-2xl md:mt-5 md:text-[1.65rem]">
             Discover India's traditional art forms — and create them yourself.
           </p>
 
-          <p className="body-note mt-4 max-w-md">
+          <p className="body-note mt-3 max-w-md md:mt-4">
             Everything you need to explore, learn and create traditional Indian art, brought
             together in one beautiful kit.
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
+          <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-4 md:mt-8">
             <Link
               to="/shop"
               onClick={() => trackPixelCustom("ExploreShop", { source: "hero" })}
@@ -57,7 +57,7 @@ export function Hero() {
           </div>
 
           {/* the kit promise, in three words */}
-          <ol className="mt-10 flex max-w-md items-center gap-3 border-t border-border/70 pt-5 text-[0.58rem] uppercase tracking-[0.2em] text-muted-foreground sm:gap-4 sm:text-[0.62rem] sm:tracking-[0.24em]">
+          <ol className="mt-7 flex max-w-md items-center gap-3 border-t border-border/70 pt-4 text-[0.58rem] uppercase tracking-[0.2em] text-muted-foreground sm:gap-4 sm:text-[0.62rem] sm:tracking-[0.24em] md:mt-10 md:pt-5">
             <li className="text-maroon">Discover</li>
             <li aria-hidden="true" className="h-px flex-1 bg-gold/45" />
             <li className="text-maroon">Create</li>
@@ -74,10 +74,10 @@ export function Hero() {
               alt="Hands painting a traditional Indian artwork of an elephant and peacocks with a fine brush, beside RangSa paint pots, brushes and the kit box"
               width={1417}
               height={1101}
-              className="aspect-[5/6] w-full scale-110 object-cover object-[52%_58%] sm:aspect-[4/3] sm:object-center lg:max-h-[62vh]"
+              className="aspect-[4/5] w-full scale-110 object-cover object-[52%_58%] sm:aspect-[4/3] sm:object-center lg:max-h-[62vh]"
             />
           </div>
-          <p className="mt-4 text-[0.65rem] uppercase tracking-[0.24em] text-muted-foreground">
+          <p className="mt-3 text-[0.65rem] uppercase tracking-[0.24em] text-muted-foreground md:mt-4">
             Everything in one kit · You create it
           </p>
 
