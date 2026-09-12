@@ -12,20 +12,20 @@ export function Footer() {
     <footer className="relative mt-4 haveli-wall">
       <div className="container-page">
         {/* hand-illustrated folk-art border */}
-        <div className="overflow-hidden pt-14">
+        <div className="overflow-hidden pt-9 sm:pt-14">
           <img
             src={strip}
             alt=""
             loading="lazy"
             width={1920}
             height={512}
-            className="mx-auto h-20 w-full max-w-5xl object-contain opacity-80 md:h-28"
+            className="mx-auto h-14 w-full max-w-5xl object-contain opacity-80 sm:h-20 md:h-28"
           />
         </div>
         <div className="gold-rule" />
 
-        <div className="grid gap-x-10 gap-y-12 pt-14 md:grid-cols-2 lg:grid-cols-12">
-          <div className="lg:col-span-4">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-8 pt-9 sm:grid-cols-1 sm:gap-x-10 sm:gap-y-12 sm:pt-14 md:grid-cols-2 lg:grid-cols-12">
+          <div className="col-span-2 sm:col-span-1 lg:col-span-4">
             <img
               src={logo}
               alt="RangSa emblem"
@@ -106,7 +106,7 @@ export function Footer() {
             </ul>
           </div>
 
-          <div className="lg:col-span-2">
+          <div className="col-span-2 sm:col-span-1 lg:col-span-2">
             <h4 className="eyebrow">Connect</h4>
             <ul className="mt-5 space-y-3">
               <li>
@@ -147,7 +147,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 border-t border-border/70 pt-6 pb-10">
+        <div className="mt-9 border-t border-border/70 pt-5 pb-7 sm:mt-14 sm:pt-6 sm:pb-10">
           <div className="flex flex-col items-center justify-between gap-3 sm:flex-row">
             <p className="font-display text-xl text-maroon">Bringing Colours of Heritage</p>
             <p className="text-center text-[0.62rem] uppercase tracking-[0.22em] text-muted-foreground sm:text-right">
