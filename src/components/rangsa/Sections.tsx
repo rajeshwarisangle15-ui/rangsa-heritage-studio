@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import hands from "@/assets/hands-creating.jpg";
 import artisan from "@/assets/artisan-hands.jpg";
 import gondArt from "@/assets/art-gond.jpg";
-import mandalaKit from "@/assets/kit-mandala.jpg";
+import mandalaKit from "@/assets/kit-mandala.png.asset.json";
 import gifting from "@/assets/gifting.jpg";
 import { giftCategories, pillars, products, artForms } from "@/lib/rangsa-data";
 import { whatsappLink, whatsappMessages } from "@/lib/site";
@@ -60,7 +60,7 @@ const steps = [
   {
     title: "The Kit",
     copy: "Pigments, brushes, surface, guide lines — all in one box.",
-    image: mandalaKit,
+    image: mandalaKit.url,
     alt: "A RangSa mandala kit with pigments, brushes and surfaces laid out",
   },
   {

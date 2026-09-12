@@ -1,9 +1,9 @@
 import aipanArt from "@/assets/art-aipan.jpg";
 import mandalaArt from "@/assets/art-mandala.jpg";
 import gondArt from "@/assets/art-gond.jpg";
-import aipanKit from "@/assets/kit-aipan.jpg";
-import mandalaKit from "@/assets/kit-mandala.jpg";
-import gondKit from "@/assets/kit-gond.jpg";
+import aipanKit from "@/assets/kit-aipan.png.asset.json";
+import mandalaKit from "@/assets/kit-mandala.png.asset.json";
+import gondKit from "@/assets/kit-gond.png.asset.json";
 
 export type ArtFormSlug = "aipan" | "mandala" | "gond";
 
@@ -74,7 +74,7 @@ export const products: Product[] = [
     price: 799,
     mrp: 999,
     short: "Create your own Aipan artwork with a 6×6 inch canvas, vibrant colours, brushes, tracing essentials, a reference design, and round coasters.",
-    image: aipanKit,
+    image: aipanKit.url,
     difficulty: "Beginner",
     time: "2–3 hours",
     inside: [
@@ -93,7 +93,7 @@ export const products: Product[] = [
     price: 799,
     mrp: 999,
     short: "Design your own mandala with a 6×6 inch canvas, colours, brushes, a compass, tracing essentials, a reference design, and round coasters.",
-    image: mandalaKit,
+    image: mandalaKit.url,
     difficulty: "Gentle",
     time: "3–4 hours",
     inside: [
@@ -113,7 +113,7 @@ export const products: Product[] = [
     price: 799,
     mrp: 999,
     short: "Explore Gond-inspired patterns with a mount board, vibrant colours, brushes, tracing essentials, a reference design, and round coasters.",
-    image: gondKit,
+    image: gondKit.url,
     difficulty: "Beginner",
     time: "3 hours",
     inside: [
