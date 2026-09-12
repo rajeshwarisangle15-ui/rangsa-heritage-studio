@@ -1,9 +1,11 @@
 import { Link } from "@tanstack/react-router";
 import { Instagram } from "lucide-react";
-import logo from "@/assets/rangsa-logo.png";
+import logoAsset from "@/assets/rangsa-logo-v2.png.asset.json";
 import strip from "@/assets/footer-motif-strip.png";
 import { artForms } from "@/lib/rangsa-data";
 import { site, whatsappLink } from "@/lib/site";
+
+const logo = logoAsset.url;
 
 export function Footer() {
   return (
