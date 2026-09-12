@@ -60,7 +60,7 @@ const steps = [
   {
     title: "The Kit",
     copy: "Pigments, brushes, surface, guide lines — all in one box.",
-    image: mandalaKit,
+    image: mandalaKit.url,
     alt: "A RangSa mandala kit with pigments, brushes and surfaces laid out",
   },
   {
