@@ -23,14 +23,14 @@ export function WhyRangSa() {
           <h2 className="display-lg mt-4">Made slowly, kept for long</h2>
         </Reveal>
 
-        <div className="mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 md:mt-14 md:gap-y-12 lg:grid-cols-4">
           {pillars.map((p, i) => {
             const Icon = pillarIcons[i % pillarIcons.length]!;
             return (
               <Reveal key={p.title} delay={i * 110}>
-                <div className="flex h-full flex-col border-t border-border pt-6">
+                <div className="flex h-full flex-col border-t border-border pt-5 md:pt-6">
                   <Icon className="h-8 w-11 text-gold" />
-                  <h3 className="mt-6 text-2xl">{p.title}</h3>
+                  <h3 className="mt-4 text-2xl md:mt-6">{p.title}</h3>
                   <p className="body-note mt-3">{p.copy}</p>
                 </div>
               </Reveal>
@@ -86,7 +86,7 @@ export function Process() {
           viewBox="0 0 800 60"
           preserveAspectRatio="none"
           aria-hidden="true"
-          className="mt-12 h-10 w-full text-gold"
+          className="mt-8 h-8 w-full text-gold md:mt-12 md:h-10"
           fill="none"
           stroke="currentColor"
           strokeWidth="1"
@@ -102,7 +102,7 @@ export function Process() {
           />
         </svg>
 
-        <ol className="grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="grid gap-x-10 gap-y-8 sm:grid-cols-2 md:gap-y-12 lg:grid-cols-4">
           {steps.map((s, i) => (
             <Reveal as="li" key={s.title} delay={i * 150}>
               <div className="flex h-full flex-col">
@@ -116,7 +116,7 @@ export function Process() {
                     className="aspect-[4/3] w-full object-cover"
                   />
                 </div>
-                <span className="mt-6 font-display text-3xl text-gold">0{i + 1}</span>
+                <span className="mt-4 font-display text-3xl text-gold md:mt-6">0{i + 1}</span>
                 <h3 className="mt-2 text-xl">{s.title}</h3>
                 <p className="body-note mt-2">{s.copy}</p>
               </div>
@@ -155,7 +155,7 @@ export function ProductCard({
             className="aspect-[4/5] w-full object-cover"
           />
         </div>
-        <p className="mt-6 text-[0.6rem] uppercase tracking-[0.26em] text-muted-foreground">
+        <p className="mt-4 text-[0.6rem] uppercase tracking-[0.26em] text-muted-foreground md:mt-6">
           {form?.name}
         </p>
         <h3 className="mt-2 text-2xl leading-tight">{product.name}</h3>
@@ -163,7 +163,7 @@ export function ProductCard({
         <p className="mt-3 text-[0.6rem] uppercase tracking-[0.22em] text-gold">
           DIY kit · Materials + instructions included
         </p>
-        <div className="mt-auto flex flex-wrap items-baseline justify-between gap-4 pt-6">
+        <div className="mt-auto flex flex-wrap items-baseline justify-between gap-4 pt-5 md:pt-6">
           <Price price={product.price} mrp={product.mrp} showBadge />
           <span className="border-b border-gold/50 pb-1 text-[0.65rem] uppercase tracking-[0.2em] text-maroon transition-colors duration-500 group-hover:border-maroon">
             Explore the kit
@@ -195,7 +195,7 @@ export function ProductRail() {
           </Link>
         </Reveal>
 
-        <div className="mt-14 grid items-stretch gap-x-10 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid items-stretch gap-x-10 gap-y-10 sm:grid-cols-2 md:mt-14 md:gap-y-14 lg:grid-cols-3">
           {products.map((p, i) => (
             <ProductCard key={p.slug} product={p} index={i} />
           ))}
@@ -217,7 +217,7 @@ const giftAccent: Record<string, string> = {
 export function Gifting() {
   return (
     <section className="haveli-wall section-y">
-      <div className="container-page grid items-start gap-14 lg:grid-cols-2 lg:gap-20">
+      <div className="container-page grid items-start gap-8 lg:grid-cols-2 lg:gap-20">
         <Reveal className="zoom-frame border border-border/70">
           <img
             src={gifting}
@@ -225,7 +225,7 @@ export function Gifting() {
             loading="lazy"
             width={1600}
             height={1200}
-            className="aspect-[4/5] w-full object-cover"
+            className="aspect-[4/3] w-full object-cover sm:aspect-[4/5]"
           />
         </Reveal>
 
@@ -234,12 +234,12 @@ export function Gifting() {
           <h2 className="display-lg mt-4 max-w-md">
             Make Your Corporate Gifting More Meaningful
           </h2>
-          <p className="body-lede mt-6 max-w-md">
+          <p className="body-lede mt-4 max-w-md md:mt-6">
             Move beyond ordinary corporate gifts. Give your team, clients and partners an experience
             rooted in India's rich artistic heritage.
           </p>
 
-          <div className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2">
+          <div className="mt-8 grid gap-x-10 gap-y-6 sm:grid-cols-2 md:mt-10 md:gap-y-8">
             {giftCategories.map((g) => (
               <div key={g.title} className="flex h-full flex-col border-t border-border pt-5">
                 <h3 className={`text-xl ${giftAccent[g.accent]}`}>{g.title}</h3>
@@ -248,7 +248,7 @@ export function Gifting() {
             ))}
           </div>
 
-          <div className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-4">
+          <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4 md:mt-12">
             <a
               href={whatsappLink(whatsappMessages.corporate)}
               target="_blank"
