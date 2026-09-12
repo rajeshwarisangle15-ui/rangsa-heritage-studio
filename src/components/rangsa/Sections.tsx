@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import hands from "@/assets/hands-creating.jpg";
 import artisan from "@/assets/artisan-hands.jpg";
 import gondArt from "@/assets/art-gond.jpg";
-import mandalaKit from "@/assets/kit-mandala.jpg";
+import mandalaKit from "@/assets/kit-mandala.png.asset.json";
 import gifting from "@/assets/gifting.jpg";
 import { giftCategories, pillars, products, artForms } from "@/lib/rangsa-data";
 import { whatsappLink, whatsappMessages } from "@/lib/site";
