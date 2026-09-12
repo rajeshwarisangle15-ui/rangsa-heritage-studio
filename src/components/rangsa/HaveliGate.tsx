@@ -82,12 +82,12 @@ function ArtFormCard({ form, revealed, onReveal }: {
       </div>
 
       <div className="flex flex-1 flex-col">
-        <p className="body-note mt-6">{form.short}</p>
+        <p className="body-note mt-4 md:mt-6">{form.short}</p>
         <Link
           to="/collections/$slug"
           params={{ slug: form.slug }}
           onClick={guardTouch}
-          className={`mt-auto pt-5 text-[0.65rem] uppercase tracking-[0.2em] ${accentText[form.accent]} opacity-70 transition-opacity duration-300 hover:opacity-100`}
+          className={`mt-auto pt-4 text-[0.65rem] uppercase tracking-[0.2em] ${accentText[form.accent]} opacity-70 transition-opacity duration-300 hover:opacity-100 md:pt-5`}
         >
           Explore this art form →
         </Link>
@@ -115,7 +115,7 @@ export function HaveliGate() {
         <Reveal className="max-w-xl">
           <p className="eyebrow">Discover</p>
           <h2 className="display-lg mt-4">Three art forms, three stories</h2>
-          <p className="body-note mt-5 max-w-md">
+          <p className="body-note mt-4 max-w-md md:mt-5">
             Hover a card to read the story behind the art form — on a phone, tap once. Then follow
             its name to the kit that lets you create it yourself.
           </p>
@@ -123,12 +123,12 @@ export function HaveliGate() {
         </Reveal>
 
         {/* Gate: three aligned doorways beneath one drawn gold arch */}
-        <div className="relative mt-16">
+        <div className="relative mt-10 md:mt-16">
           <svg
             viewBox="0 0 1200 200"
             preserveAspectRatio="none"
             aria-hidden="true"
-            className="pointer-events-none absolute -top-8 left-0 h-16 w-full text-gold md:h-20"
+            className="pointer-events-none absolute -top-5 left-0 h-10 w-full text-gold md:-top-8 md:h-20"
             fill="none"
             stroke="currentColor"
             strokeWidth="1"
