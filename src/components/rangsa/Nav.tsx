@@ -1,7 +1,7 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Instagram, Menu, Search, ShoppingBag, User, X } from "lucide-react";
-import logoAsset from "@/assets/rangsa-logo-transparent.png.asset.json";
+import logoAsset from "@/assets/rangsa-logo-v2.png.asset.json";
 import { useAuth } from "@/lib/auth";
 import { useCart } from "@/lib/cart";
 import { site } from "@/lib/site";
