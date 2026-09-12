@@ -69,7 +69,7 @@ export type Product = {
 export const products: Product[] = [
   {
     slug: "aipan-coaster-set",
-    name: "Aipan Wooden Coaster Set",
+    name: "Aipan Art Kit",
     form: "aipan",
     price: 799,
     mrp: 999,
@@ -88,7 +88,7 @@ export const products: Product[] = [
   },
   {
     slug: "mandala-wall-panel",
-    name: "Mandala Wall Panel",
+    name: "Mandala Art Kit",
     form: "mandala",
     price: 799,
     mrp: 999,
@@ -108,7 +108,7 @@ export const products: Product[] = [
   },
   {
     slug: "gond-canvas-kit",
-    name: "Gond Storyteller Canvas",
+    name: "Gond Art Kit",
     form: "gond",
     price: 799,
     mrp: 999,
