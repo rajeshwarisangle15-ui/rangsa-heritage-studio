@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { getProduct, products } from "@/lib/rangsa-data";
 import { trackPixel } from "@/lib/pixel";
-import { CartContext, type CartLine } from "@/lib/cart-context";
+import { CartContext, type CartContextValue, type CartLine } from "@/lib/cart-context";
 
 const STORAGE_KEY = "rangsa.cart.v1";
 
@@ -43,7 +43,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     }
   }, [lines, hydrated]);
 
-  const value = useMemo(() => {
+  const value = useMemo<CartContextValue>(() => {
     const count = lines.reduce((n, l) => n + l.qty, 0);
     const subtotal = lines.reduce((sum, l) => {
       const p = getProduct(l.slug);
