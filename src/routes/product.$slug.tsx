@@ -3,7 +3,7 @@ import { getForm, getProduct } from "@/lib/rangsa-data";
 import { Price } from "@/components/rangsa/Price";
 import { Reveal } from "@/components/rangsa/Reveal";
 import { Lotus, Paisley, VineRule } from "@/components/rangsa/Motifs";
-import { useCart } from "@/lib/cart";
+import { useCart } from "@/lib/cart-context";
 import { useEffect, useState } from "react";
 import { trackPixel } from "@/lib/pixel";
 
