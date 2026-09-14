@@ -178,21 +178,13 @@ export function ProductRail() {
   return (
     <section className="section-y">
       <div className="container-page">
-        <Reveal className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-          <div className="max-w-xl">
-            <p className="eyebrow">The Art Kits</p>
-            <h2 className="display-lg mt-4">Which story will you create?</h2>
-            <p className="body-note mt-5 max-w-md">
-              Choose an art form and make it yours. Every kit arrives complete — pigments, brushes,
-              the surface, step-by-step instructions and the story behind the art.
-            </p>
-          </div>
-          <Link
-            to="/shop"
-            className="shrink-0 border-b border-gold/50 pb-1 text-[0.7rem] uppercase tracking-[0.2em] text-maroon transition-colors duration-500 hover:border-maroon"
-          >
-            View all kits
-          </Link>
+        <Reveal className="max-w-xl">
+          <p className="eyebrow">The Art Kits</p>
+          <h2 className="display-lg mt-4">Which story will you create?</h2>
+          <p className="body-note mt-5 max-w-md">
+            Choose an art form and make it yours. Every kit arrives complete — pigments, brushes,
+            the surface, step-by-step instructions and the story behind the art.
+          </p>
         </Reveal>
 
         <div className="scrollbar-none -mx-5 mt-7 flex snap-x snap-mandatory items-stretch gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:mt-10 sm:grid sm:grid-cols-2 sm:gap-x-10 sm:gap-y-10 sm:overflow-visible sm:px-0 sm:pb-0 md:mt-14 md:gap-y-14 lg:grid-cols-3">
