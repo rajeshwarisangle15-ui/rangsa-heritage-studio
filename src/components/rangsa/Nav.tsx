@@ -12,7 +12,6 @@ const links = [
   { label: "Art Forms", to: "/art-forms" },
   { label: "Gifting", to: "/gifting" },
   { label: "Our Story", to: "/our-story" },
-  { label: "Contact", to: "/contact" },
 ] as const;
 
 export function Nav() {

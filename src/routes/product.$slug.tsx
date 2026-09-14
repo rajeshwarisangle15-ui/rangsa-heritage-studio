@@ -34,7 +34,7 @@ export const Route = createFileRoute("/product/$slug")({
 });
 
 const journey = [
-  { title: "Open", copy: "Unwrap the box and lay out the pigments." },
+  { title: "Open", copy: "Open the kit and lay out the pigments." },
   { title: "Learn", copy: "Read the story card, trace a motif or two." },
   { title: "Create", copy: "Paint the panel at your own pace." },
   { title: "Display", copy: "Hang it, gift it, keep it." },
@@ -110,12 +110,14 @@ function ProductPage() {
             ))}
           </dl>
 
-          <div className="mt-9 flex items-start gap-3 border border-border/70 bg-secondary/50 px-5 py-4">
-            <Paisley className="mt-1 h-6 w-7 shrink-0 text-gold" />
-            <p className="text-sm font-light leading-relaxed text-muted-foreground">
-              {product.gifting}
-            </p>
-          </div>
+          {product.gifting && (
+            <div className="mt-9 flex items-start gap-3 border border-border/70 bg-secondary/50 px-5 py-4">
+              <Paisley className="mt-1 h-6 w-7 shrink-0 text-gold" />
+              <p className="text-sm font-light leading-relaxed text-muted-foreground">
+                {product.gifting}
+              </p>
+            </div>
+          )}
 
           <button
             type="button"

@@ -84,7 +84,7 @@ export const products: Product[] = [
       "Aipan pattern booklet with 12 motifs",
       "Sealant sachet and lint cloth",
     ],
-    gifting: "Arrives in a maroon rigid box with gold-foiled lotus — ready to gift as is.",
+    gifting: "Ready to gift as is.",
   },
   {
     slug: "mandala-wall-panel",
@@ -104,7 +104,7 @@ export const products: Product[] = [
       "Guide card on layering and breathing pace",
       "Brass hanging hook",
     ],
-    gifting: "Deep green box, gold thread tie, blank note card included.",
+    gifting: "Gold thread tie, blank note card included.",
   },
   {
     slug: "gond-canvas-kit",
@@ -123,7 +123,7 @@ export const products: Product[] = [
       "Palette dish",
       "Story card on Gond art and its makers",
     ],
-    gifting: "Royal blue box with gold lotus emblem and story card.",
+    gifting: "Gold lotus emblem and story card included.",
   },
 ];
 
