@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { trackPixel } from "@/lib/pixel";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
-import { useCart } from "@/lib/cart";
+import { useCart } from "@/lib/cart-context";
 import { getForm, getProduct, inr } from "@/lib/rangsa-data";
 import { openRazorpayCheckout } from "@/lib/razorpay-checkout";
 import { createRazorpayOrder, verifyRazorpayPayment } from "@/lib/razorpay.functions";

@@ -1,24 +1,9 @@
-import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { getProduct, products } from "@/lib/rangsa-data";
 import { trackPixel } from "@/lib/pixel";
-
-export type CartLine = { slug: string; qty: number };
+import { CartContext, type CartLine } from "@/lib/cart-context";
 
 const STORAGE_KEY = "rangsa.cart.v1";
-
-type CartContextValue = {
-  lines: CartLine[];
-  count: number;
-  subtotal: number;
-  open: boolean;
-  setOpen: (v: boolean) => void;
-  add: (slug: string, qty?: number) => { ok: boolean; message: string };
-  remove: (slug: string) => void;
-  setQty: (slug: string, qty: number) => void;
-  clear: () => void;
-};
-
-const CartContext = createContext<CartContextValue | null>(null);
 
 function readStored(): CartLine[] {
   if (typeof window === "undefined") return [];
@@ -58,7 +43,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     }
   }, [lines, hydrated]);
 
-  const value = useMemo<CartContextValue>(() => {
+  const value = useMemo(() => {
     const count = lines.reduce((n, l) => n + l.qty, 0);
     const subtotal = lines.reduce((sum, l) => {
       const p = getProduct(l.slug);
@@ -107,10 +92,4 @@ export function CartProvider({ children }: { children: ReactNode }) {
   }, [lines, open]);
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
-}
-
-export function useCart() {
-  const ctx = useContext(CartContext);
-  if (!ctx) throw new Error("useCart must be used inside CartProvider");
-  return ctx;
 }

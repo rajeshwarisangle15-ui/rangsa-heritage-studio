@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Minus, Plus, X } from "lucide-react";
 import { useEffect } from "react";
-import { useCart } from "@/lib/cart";
+import { useCart } from "@/lib/cart-context";
 import { getForm, getProduct, inr } from "@/lib/rangsa-data";
 
 export function CartDrawer() {
