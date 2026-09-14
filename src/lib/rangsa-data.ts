@@ -111,7 +111,7 @@ export const products: Product[] = [
       "Story Card",
       "Reference Image",
     ],
-    gifting: "Gold thread tie, blank note card included.",
+    gifting: "Ready to gift as is.",
   },
   {
     slug: "gond-canvas-kit",
@@ -134,7 +134,7 @@ export const products: Product[] = [
       "Story Card",
       "Reference Image",
     ],
-    gifting: "Gold lotus emblem and story card included.",
+    gifting: "Ready to gift as is.",
   },
 ];
 
