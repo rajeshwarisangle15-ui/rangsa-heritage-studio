@@ -1,0 +1,1 @@
+REVOKE EXECUTE ON FUNCTION public.fill_order_item_product_name() FROM PUBLIC, anon, authenticated;
