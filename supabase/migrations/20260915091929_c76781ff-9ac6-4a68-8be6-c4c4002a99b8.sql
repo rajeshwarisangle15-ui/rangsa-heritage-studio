@@ -1,0 +1,2 @@
+ALTER TABLE public.order_items ADD COLUMN IF NOT EXISTS product_name text;
+UPDATE public.order_items oi SET product_name = p.name FROM public.products p WHERE p.id = oi.product_id AND oi.product_name IS NULL;

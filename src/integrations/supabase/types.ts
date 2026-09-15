@@ -20,6 +20,7 @@ export type Database = {
           id: string
           order_id: string
           product_id: string
+          product_name: string | null
           quantity: number
           unit_price_inr: number
         }
@@ -28,6 +29,7 @@ export type Database = {
           id?: string
           order_id: string
           product_id: string
+          product_name?: string | null
           quantity?: number
           unit_price_inr: number
         }
@@ -36,6 +38,7 @@ export type Database = {
           id?: string
           order_id?: string
           product_id?: string
+          product_name?: string | null
           quantity?: number
           unit_price_inr?: number
         }
