@@ -31,7 +31,11 @@ async function getToken(): Promise<string> {
   const { email, password } = credentials();
   const res = await fetch(`${SHIPROCKET_API}/auth/login`, {
     method: "POST",
-    headers: { "content-type": "application/json" },
+    headers: {
+      "content-type": "application/json",
+      accept: "application/json",
+      "user-agent": "RangSa/1.0 (+https://rangsa.in)",
+    },
     body: JSON.stringify({ email, password }),
   });
   if (!res.ok) {
@@ -56,6 +60,8 @@ async function request<T>(
     method: init?.method ?? "GET",
     headers: {
       "content-type": "application/json",
+      accept: "application/json",
+      "user-agent": "RangSa/1.0 (+https://rangsa.in)",
       authorization: `Bearer ${token}`,
     },
     ...(init?.body === undefined ? {} : { body: JSON.stringify(init.body) }),
