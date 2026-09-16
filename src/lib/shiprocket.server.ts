@@ -31,11 +31,16 @@ async function getToken(): Promise<string> {
   const { email, password } = credentials();
   const res = await fetch(`${SHIPROCKET_API}/auth/login`, {
     method: "POST",
-    headers: { "content-type": "application/json" },
+    headers: {
+      "content-type": "application/json",
+      accept: "application/json",
+      "user-agent": "RangSa/1.0 (+https://rangsa.in)",
+    },
     body: JSON.stringify({ email, password }),
   });
   if (!res.ok) {
-    console.error("Shiprocket login failed", res.status);
+    // Body never echoes the credentials; it carries Shiprocket's own reason.
+    console.error("Shiprocket login failed", res.status, (await res.text()).slice(0, 300));
     throw new Error("Shiprocket rejected our credentials.");
   }
   const body = (await res.json()) as { token?: string };
@@ -55,6 +60,8 @@ async function request<T>(
     method: init?.method ?? "GET",
     headers: {
       "content-type": "application/json",
+      accept: "application/json",
+      "user-agent": "RangSa/1.0 (+https://rangsa.in)",
       authorization: `Bearer ${token}`,
     },
     ...(init?.body === undefined ? {} : { body: JSON.stringify(init.body) }),
