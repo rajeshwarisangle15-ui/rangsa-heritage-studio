@@ -35,7 +35,8 @@ async function getToken(): Promise<string> {
     body: JSON.stringify({ email, password }),
   });
   if (!res.ok) {
-    console.error("Shiprocket login failed", res.status);
+    // Body never echoes the credentials; it carries Shiprocket's own reason.
+    console.error("Shiprocket login failed", res.status, (await res.text()).slice(0, 300));
     throw new Error("Shiprocket rejected our credentials.");
   }
   const body = (await res.json()) as { token?: string };
