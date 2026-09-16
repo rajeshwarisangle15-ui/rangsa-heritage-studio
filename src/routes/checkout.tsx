@@ -268,6 +268,7 @@ function Checkout() {
           order.id,
         );
         clear();
+        void queueShipment(order.id);
         setPlacedTotal(total);
         setPlaced("cod");
         setBusy(false);
@@ -323,6 +324,7 @@ function Checkout() {
             );
 
             clear();
+            void queueShipment(order.id);
             setPlaced("online");
           } catch {
             setError("Your payment went through but we couldn't confirm it. Please contact us.");
