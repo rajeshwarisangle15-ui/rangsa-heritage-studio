@@ -8,6 +8,7 @@ import { useCart } from "@/lib/cart-context";
 import { getForm, getProduct, inr } from "@/lib/rangsa-data";
 import { openRazorpayCheckout } from "@/lib/razorpay-checkout";
 import { createRazorpayOrder, verifyRazorpayPayment } from "@/lib/razorpay.functions";
+import { createShipmentForMyOrder } from "@/lib/shipping.functions";
 import { Reveal } from "@/components/rangsa/Reveal";
 import { VineRule } from "@/components/rangsa/Motifs";
 
@@ -138,6 +139,16 @@ function Checkout() {
   const [fieldErrors, setFieldErrors] = useState<Partial<Record<keyof Shipping, string>>>({});
   const createOrder = useServerFn(createRazorpayOrder);
   const verifyPayment = useServerFn(verifyRazorpayPayment);
+  const requestShipment = useServerFn(createShipmentForMyOrder);
+
+  // Fulfilment must never block or fail the customer's confirmation.
+  const queueShipment = async (orderId: string) => {
+    try {
+      await requestShipment({ data: { orderId } });
+    } catch {
+      /* handled server-side; admin can retry from the shipping page */
+    }
+  };
 
   const initiated = useRef(false);
 
