@@ -61,12 +61,15 @@ export type Database = {
       }
       orders: {
         Row: {
+          awb_code: string | null
+          courier_name: string | null
           created_at: string
           id: string
           paid_at: string | null
           payment_method: string
           razorpay_order_id: string | null
           razorpay_payment_id: string | null
+          shipped_at: string | null
           shipping_address1: string | null
           shipping_address2: string | null
           shipping_city: string | null
@@ -77,18 +80,25 @@ export type Database = {
           shipping_phone: string | null
           shipping_pincode: string | null
           shipping_state: string | null
+          shipping_status: string
+          shiprocket_order_id: string | null
+          shiprocket_shipment_id: string | null
           status: string
           subtotal_inr: number
           total_inr: number
+          tracking_url: string | null
           user_id: string
         }
         Insert: {
+          awb_code?: string | null
+          courier_name?: string | null
           created_at?: string
           id?: string
           paid_at?: string | null
           payment_method?: string
           razorpay_order_id?: string | null
           razorpay_payment_id?: string | null
+          shipped_at?: string | null
           shipping_address1?: string | null
           shipping_address2?: string | null
           shipping_city?: string | null
@@ -99,18 +109,25 @@ export type Database = {
           shipping_phone?: string | null
           shipping_pincode?: string | null
           shipping_state?: string | null
+          shipping_status?: string
+          shiprocket_order_id?: string | null
+          shiprocket_shipment_id?: string | null
           status?: string
           subtotal_inr?: number
           total_inr?: number
+          tracking_url?: string | null
           user_id: string
         }
         Update: {
+          awb_code?: string | null
+          courier_name?: string | null
           created_at?: string
           id?: string
           paid_at?: string | null
           payment_method?: string
           razorpay_order_id?: string | null
           razorpay_payment_id?: string | null
+          shipped_at?: string | null
           shipping_address1?: string | null
           shipping_address2?: string | null
           shipping_city?: string | null
@@ -121,9 +138,13 @@ export type Database = {
           shipping_phone?: string | null
           shipping_pincode?: string | null
           shipping_state?: string | null
+          shipping_status?: string
+          shiprocket_order_id?: string | null
+          shiprocket_shipment_id?: string | null
           status?: string
           subtotal_inr?: number
           total_inr?: number
+          tracking_url?: string | null
           user_id?: string
         }
         Relationships: []
@@ -188,15 +209,42 @@ export type Database = {
         }
         Relationships: []
       }
+      user_roles: {
+        Row: {
+          created_at: string
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "staff" | "user"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -323,6 +371,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "staff", "user"],
+    },
   },
 } as const
