@@ -66,7 +66,7 @@ export function Hero() {
               alt="Hands painting a traditional Indian artwork of an elephant and peacocks with a fine brush, beside RangSa paint pots, brushes and the kit box"
               width={1417}
               height={1101}
-              className="aspect-[5/4] w-full scale-110 object-cover object-[52%_58%] sm:aspect-[4/3] sm:object-center lg:max-h-[62vh]"
+              className="aspect-[4/3] w-full scale-105 object-cover object-center sm:aspect-[4/3] sm:scale-110 sm:object-center lg:max-h-[62vh]"
             />
           </div>
           <p className="mt-3 text-[0.65rem] uppercase tracking-[0.24em] text-muted-foreground md:mt-4">
