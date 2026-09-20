@@ -141,12 +141,12 @@ export function HaveliGate() {
             />
           </svg>
 
-          <div className="scrollbar-none -mx-5 flex snap-x snap-mandatory items-stretch gap-4 overflow-x-auto px-5 pb-2 sm:-mx-6 sm:gap-6 sm:px-6 md:mx-0 md:grid md:grid-cols-3 md:gap-10 md:overflow-visible md:px-0 md:pb-0">
+          <div className="scrollbar-none -mx-5 flex items-stretch gap-4 overflow-x-auto px-5 pb-2 sm:-mx-6 sm:gap-6 sm:px-6 md:mx-0 md:grid md:grid-cols-3 md:gap-10 md:overflow-visible md:px-0 md:pb-0">
             {artForms.map((form, i) => (
               <Reveal
                 key={form.slug}
                 delay={i * 160}
-                className="min-w-[68%] snap-center sm:min-w-[52%] md:min-w-0"
+                className="min-w-[68%] sm:min-w-[52%] md:min-w-0"
               >
                 <ArtFormCard
                   form={form}
