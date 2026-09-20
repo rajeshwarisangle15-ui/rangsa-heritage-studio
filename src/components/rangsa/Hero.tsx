@@ -31,14 +31,6 @@ export function Hero() {
             Forgotten Canvas
           </h1>
 
-          <p className="mt-4 font-display text-[1.3rem] leading-snug text-foreground/85 sm:text-2xl md:mt-5 md:text-[1.65rem]">
-            Discover India's traditional art forms — and create them yourself.
-          </p>
-
-          <p className="body-note mt-3 max-w-md md:mt-4">
-            Everything you need to explore, learn and create traditional Indian art, brought
-            together in one beautiful kit.
-          </p>
 
           <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3 sm:mt-6 sm:gap-x-8 sm:gap-y-4 md:mt-8">
             <Link
