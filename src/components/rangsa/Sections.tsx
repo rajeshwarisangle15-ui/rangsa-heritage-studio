@@ -102,9 +102,9 @@ export function Process() {
           />
         </svg>
 
-        <ol className="scrollbar-none -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-x-10 sm:gap-y-8 sm:overflow-visible sm:px-0 sm:pb-0 md:gap-y-12 lg:grid-cols-4">
+        <ol className="scrollbar-none -mx-5 flex gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-x-10 sm:gap-y-8 sm:overflow-visible sm:px-0 sm:pb-0 md:gap-y-12 lg:grid-cols-4">
           {steps.map((s, i) => (
-            <Reveal as="li" key={s.title} delay={i * 150} className="min-w-[68%] snap-center sm:min-w-0">
+            <Reveal as="li" key={s.title} delay={i * 150} className="min-w-[68%] sm:min-w-0">
               <div className="flex h-full flex-col">
                 <div className="zoom-frame border border-border/70 bg-card">
                   <img
@@ -187,9 +187,9 @@ export function ProductRail() {
           </p>
         </Reveal>
 
-        <div className="scrollbar-none -mx-5 mt-7 flex snap-x snap-mandatory items-stretch gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:mt-10 sm:grid sm:grid-cols-2 sm:gap-x-10 sm:gap-y-10 sm:overflow-visible sm:px-0 sm:pb-0 md:mt-14 md:gap-y-14 lg:grid-cols-3">
+        <div className="scrollbar-none -mx-5 mt-7 flex items-stretch gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:mt-10 sm:grid sm:grid-cols-2 sm:gap-x-10 sm:gap-y-10 sm:overflow-visible sm:px-0 sm:pb-0 md:mt-14 md:gap-y-14 lg:grid-cols-3">
           {products.map((p, i) => (
-            <div key={p.slug} className="min-w-[76%] snap-center sm:min-w-0">
+            <div key={p.slug} className="min-w-[76%] sm:min-w-0">
               <ProductCard product={p} index={i} />
             </div>
           ))}
