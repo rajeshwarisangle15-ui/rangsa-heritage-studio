@@ -146,7 +146,7 @@ export function HaveliGate() {
               <Reveal
                 key={form.slug}
                 delay={i * 160}
-                className="min-w-[68%] snap-center sm:min-w-[52%] md:min-w-0"
+                className="min-w-[68%] sm:min-w-[52%] md:min-w-0"
               >
                 <ArtFormCard
                   form={form}
