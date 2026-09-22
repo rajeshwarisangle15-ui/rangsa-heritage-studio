@@ -181,10 +181,6 @@ export function ProductRail() {
         <Reveal className="max-w-xl">
           <p className="eyebrow">The Art Kits</p>
           <h2 className="display-lg mt-4">Which story will you create?</h2>
-          <p className="body-note mt-5 max-w-md">
-            Every kit arrives complete — pigments, brushes, the surface, step-by-step instructions
-            and the story behind the art.
-          </p>
 
         </Reveal>
 
