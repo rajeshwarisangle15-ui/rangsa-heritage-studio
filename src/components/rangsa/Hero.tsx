@@ -60,7 +60,7 @@ export function Hero() {
 
         {/* Product image, held in a single arched aperture */}
         <div className="relative">
-          <div className="arch zoom-frame relative overflow-hidden border border-border/70">
+          <div className="arch zoom-frame relative overflow-hidden border border-border/70 sm:bg-parchment sm:p-4">
             <img
               src={heroCreating.url}
               alt="Hands painting a traditional Indian artwork of an elephant and peacocks with a fine brush, beside RangSa paint pots, brushes and the kit box"
