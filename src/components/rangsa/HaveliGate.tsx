@@ -115,10 +115,7 @@ export function HaveliGate() {
         <Reveal className="max-w-xl">
           <p className="eyebrow">Discover</p>
           <h2 className="display-lg mt-3 sm:mt-4">Three art forms, three stories</h2>
-          <p className="body-note mt-3 max-w-md sm:mt-4 md:mt-5">
-            Hover a card to read the story behind the art form — on a phone, tap once. Then follow
-            its name to the kit that lets you create it yourself.
-          </p>
+
 
         </Reveal>
 
