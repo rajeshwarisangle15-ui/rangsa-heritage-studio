@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
-import { getProduct, products } from "@/lib/rangsa-data";
+import { bogoDiscount, getProduct, products } from "@/lib/rangsa-data";
 import { trackPixel } from "@/lib/pixel";
 import { CartContext, type CartContextValue, type CartLine } from "@/lib/cart-context";
 
@@ -49,11 +49,13 @@ export function CartProvider({ children }: { children: ReactNode }) {
       const p = getProduct(l.slug);
       return p ? sum + p.price * l.qty : sum;
     }, 0);
+    const discount = bogoDiscount(lines);
 
     return {
       lines,
       count,
       subtotal,
+      discount,
       open,
       setOpen,
       add: (slug, qty = 1) => {
