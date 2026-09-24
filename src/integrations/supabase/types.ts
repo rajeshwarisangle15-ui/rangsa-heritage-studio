@@ -64,6 +64,7 @@ export type Database = {
           awb_code: string | null
           courier_name: string | null
           created_at: string
+          discount_inr: number
           id: string
           paid_at: string | null
           payment_method: string
@@ -93,6 +94,7 @@ export type Database = {
           awb_code?: string | null
           courier_name?: string | null
           created_at?: string
+          discount_inr?: number
           id?: string
           paid_at?: string | null
           payment_method?: string
@@ -122,6 +124,7 @@ export type Database = {
           awb_code?: string | null
           courier_name?: string | null
           created_at?: string
+          discount_inr?: number
           id?: string
           paid_at?: string | null
           payment_method?: string
