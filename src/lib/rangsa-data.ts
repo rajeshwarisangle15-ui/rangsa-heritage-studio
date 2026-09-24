@@ -175,6 +175,25 @@ export const inr = (n: number) => `₹${n.toLocaleString("en-IN")}`;
 
 export const getForm = (slug: string) => artForms.find((f) => f.slug === slug);
 export const getProduct = (slug: string) => products.find((p) => p.slug === slug);
+
+/** Limited offer: Buy One Get One Free on all kits. */
+export const BOGO_LABEL = "Buy 1 Get 1 Free";
+
+/**
+ * For every 2 kits in the cart, the cheapest one is free.
+ * Works with any mix of kits and quantities (e.g. 3 kits → 1 free, 4 kits → 2 free).
+ */
+export function bogoDiscount(lines: { slug: string; qty: number }[]): number {
+  const prices: number[] = [];
+  for (const line of lines) {
+    const product = getProduct(line.slug);
+    if (!product) continue;
+    for (let i = 0; i < line.qty; i++) prices.push(product.price);
+  }
+  prices.sort((a, b) => a - b);
+  const freeUnits = Math.floor(prices.length / 2);
+  return prices.slice(0, freeUnits).reduce((sum, p) => sum + p, 0);
+}
 export const productsByForm = (slug: string) => products.filter((p) => p.form === slug);
 
 /** Case-insensitive search across product names, art forms, descriptions and keywords. */

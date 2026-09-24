@@ -5,7 +5,7 @@ import { trackPixel } from "@/lib/pixel";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
 import { useCart } from "@/lib/cart-context";
-import { getForm, getProduct, inr } from "@/lib/rangsa-data";
+import { BOGO_LABEL, getForm, getProduct, inr } from "@/lib/rangsa-data";
 import { openRazorpayCheckout } from "@/lib/razorpay-checkout";
 import { createRazorpayOrder, verifyRazorpayPayment } from "@/lib/razorpay.functions";
 import { createShipmentForMyOrder } from "@/lib/shipping.functions";
@@ -127,7 +127,7 @@ function Field({
 }
 
 function Checkout() {
-  const { lines, subtotal, clear } = useCart();
+  const { lines, subtotal, discount, clear } = useCart();
   const { user, loading } = useAuth();
   const navigate = useNavigate();
   const [busy, setBusy] = useState(false);
@@ -164,10 +164,10 @@ function Checkout() {
         item_price: getProduct(l.slug)?.price,
       })),
       num_items: lines.reduce((n, l) => n + l.qty, 0),
-      value: subtotal,
+      value: subtotal - discount,
       currency: "INR",
     });
-  }, [lines, subtotal]);
+  }, [lines, subtotal, discount]);
 
   // Prefill from the signed-in account, without overwriting anything typed.
   useEffect(() => {
@@ -180,8 +180,9 @@ function Checkout() {
     }));
   }, [user]);
 
-  const shipping = lines.length === 0 || subtotal >= FREE_SHIPPING_OVER ? 0 : SHIPPING_INR;
-  const total = subtotal + shipping;
+  const payable = subtotal - discount;
+  const shipping = lines.length === 0 || payable >= FREE_SHIPPING_OVER ? 0 : SHIPPING_INR;
+  const total = payable + shipping;
 
   const setField = (key: keyof Shipping) => (value: string) => {
     setShip((prev) => ({ ...prev, [key]: value }));
@@ -216,6 +217,7 @@ function Checkout() {
           user_id: user!.id,
           status: "pending",
           subtotal_inr: subtotal,
+          discount_inr: discount,
           shipping_inr: shipping,
           total_inr: total,
           shipping_name: ship.fullName.trim(),
@@ -539,6 +541,12 @@ function Checkout() {
                     <dt className="text-muted-foreground">Subtotal</dt>
                     <dd className="text-foreground/85">{inr(subtotal)}</dd>
                   </div>
+                  {discount > 0 && (
+                    <div className="flex justify-between">
+                      <dt className="text-forest">{BOGO_LABEL} — limited offer</dt>
+                      <dd className="text-forest">−{inr(discount)}</dd>
+                    </div>
+                  )}
                   <div className="flex justify-between">
                     <dt className="text-muted-foreground">Shipping</dt>
                     <dd className="text-foreground/85">
