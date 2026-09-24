@@ -60,13 +60,13 @@ export function Hero() {
 
         {/* Product image, held in a single arched aperture */}
         <div className="relative">
-          <div className="arch zoom-frame relative overflow-hidden border border-border/70 sm:bg-parchment sm:p-4">
+          <div className="arch zoom-frame relative overflow-hidden border border-border/70">
             <img
               src={heroCreating.url}
               alt="Hands painting a traditional Indian artwork of an elephant and peacocks with a fine brush, beside RangSa paint pots, brushes and the kit box"
               width={1417}
               height={1101}
-              className="aspect-[1417/1101] w-full scale-100 object-contain object-center sm:aspect-square sm:scale-100 sm:object-contain"
+              className="aspect-[1417/1101] w-full scale-100 object-contain object-center"
             />
           </div>
         </div>
