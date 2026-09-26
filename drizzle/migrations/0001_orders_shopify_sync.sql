@@ -1,0 +1,2 @@
+ALTER TABLE public.orders ADD COLUMN IF NOT EXISTS shopify_order_id text, ADD COLUMN IF NOT EXISTS shopify_order_name text, ADD COLUMN IF NOT EXISTS shopify_synced_at timestamptz;
+CREATE UNIQUE INDEX IF NOT EXISTS orders_shopify_order_id_key ON public.orders(shopify_order_id) WHERE shopify_order_id IS NOT NULL;

@@ -8,6 +8,13 @@
       "when": 1790224616964,
       "tag": "0000_orders_discount_inr",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1790389271109,
+      "tag": "0001_orders_shopify_sync",
+      "breakpoints": true
     }
   ]
 }
