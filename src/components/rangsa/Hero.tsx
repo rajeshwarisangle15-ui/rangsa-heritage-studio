@@ -84,15 +84,6 @@ export function Hero() {
               Discover the art forms
             </Link>
           </div>
-
-          {/* the kit promise, in three words */}
-          <ol className="mt-5 flex max-w-md items-center gap-3 border-t border-border/70 pt-3 text-[0.58rem] uppercase tracking-[0.2em] text-muted-foreground sm:mt-7 sm:gap-4 sm:pt-4 sm:text-[0.62rem] sm:tracking-[0.24em] md:mt-10 md:pt-5">
-            <li className="text-maroon">Discover</li>
-            <li aria-hidden="true" className="h-px flex-1 bg-gold/45" />
-            <li className="text-maroon">Create</li>
-            <li aria-hidden="true" className="h-px flex-1 bg-gold/45" />
-            <li className="text-maroon">Finished art</li>
-          </ol>
         </div>
 
         {/* Product image, held in a single arched aperture */}
