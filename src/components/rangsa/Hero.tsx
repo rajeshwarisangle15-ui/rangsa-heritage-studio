@@ -1,7 +1,14 @@
+import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import wall from "@/assets/hero-wall.jpg";
 import { trackPixelCustom } from "@/lib/pixel";
 import heroCreating from "@/assets/hero-rangsa-creating.png.asset.json";
+
+const HEADLINES: [string, string][] = [
+  ["Gateway to a", "Forgotten Canvas"],
+  ["Art for Everyone,", "From Beginner to Pro"],
+  ["Discover.", "Create. Carry It Forward."],
+];
 
 
 export function Hero() {
