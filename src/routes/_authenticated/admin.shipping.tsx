@@ -92,6 +92,33 @@ function AdminShippingPage() {
     onError: (err: Error) => setNotice(err.message),
   });
 
+  const DONE = ["delivered", "cancelled", "returned"];
+  const kitSummary = (() => {
+    const pending = (orders.data?.orders ?? []).filter(
+      (o) => !DONE.includes(String(o.shipping_status)),
+    );
+    const map = new Map<string, { name: string; units: number; online: number; cod: number }>();
+    let totalUnits = 0;
+    for (const o of pending) {
+      const isCod = o.payment_method === "cod";
+      for (const line of o.order_items ?? []) {
+        const name = line.product_name ?? "Kit";
+        const qty = Number(line.quantity) || 0;
+        const row = map.get(name) ?? { name, units: 0, online: 0, cod: 0 };
+        row.units += qty;
+        if (isCod) row.cod += qty;
+        else row.online += qty;
+        map.set(name, row);
+        totalUnits += qty;
+      }
+    }
+    return {
+      rows: [...map.values()].sort((a, b) => b.units - a.units),
+      totalUnits,
+      orderCount: pending.length,
+    };
+  })();
+
   if (orders.isError) {
     return (
       <main className="mx-auto max-w-3xl px-4 py-16">
