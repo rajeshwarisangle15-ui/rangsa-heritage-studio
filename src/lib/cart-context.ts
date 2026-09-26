@@ -6,8 +6,6 @@ export type CartContextValue = {
   lines: CartLine[];
   count: number;
   subtotal: number;
-  /** Buy 1 Get 1 Free savings — the cheapest kit in every pair is free. */
-  discount: number;
   open: boolean;
   setOpen: (value: boolean) => void;
   add: (slug: string, qty?: number) => { ok: boolean; message: string };

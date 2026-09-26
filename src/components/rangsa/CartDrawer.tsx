@@ -2,10 +2,10 @@ import { Link } from "@tanstack/react-router";
 import { Minus, Plus, X } from "lucide-react";
 import { useEffect } from "react";
 import { useCart } from "@/lib/cart-context";
-import { BOGO_LABEL, getForm, getProduct, inr } from "@/lib/rangsa-data";
+import { getForm, getProduct, inr } from "@/lib/rangsa-data";
 
 export function CartDrawer() {
-  const { open, setOpen, lines, subtotal, discount, count, setQty, remove } = useCart();
+  const { open, setOpen, lines, subtotal, count, setQty, remove } = useCart();
 
   useEffect(() => {
     if (!open) return;
@@ -150,24 +150,6 @@ export function CartDrawer() {
                 </span>
                 <span className="font-display text-2xl text-maroon">{inr(subtotal)}</span>
               </div>
-              {discount > 0 && (
-                <>
-                  <div className="mt-2 flex items-baseline justify-between">
-                    <span className="text-[0.6rem] uppercase tracking-[0.24em] text-forest">
-                      {BOGO_LABEL}
-                    </span>
-                    <span className="font-display text-lg text-forest">−{inr(discount)}</span>
-                  </div>
-                  <div className="mt-2 flex items-baseline justify-between border-t border-border/70 pt-2">
-                    <span className="text-[0.6rem] uppercase tracking-[0.24em] text-muted-foreground">
-                      To pay
-                    </span>
-                    <span className="font-display text-2xl text-maroon">
-                      {inr(subtotal - discount)}
-                    </span>
-                  </div>
-                </>
-              )}
               <p className="body-note mt-2">Shipping calculated at checkout.</p>
               <Link
                 to="/checkout"
