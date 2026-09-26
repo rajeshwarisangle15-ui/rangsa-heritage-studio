@@ -34,13 +34,12 @@ function RotatingHeadline() {
   return (
     <h1
       aria-live="off"
-      className={`display-xl mt-3 transition-[opacity,transform] duration-500 ease-out md:mt-4 ${
+      className={`display-xl mt-3 transition-[opacity,transform] duration-500 ease-out md:mt-4 md:text-[clamp(2.6rem,4.8vw,4.3rem)] ${
         visible ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"
       }`}
     >
-      {line1}
-      <br />
-      {line2}
+      <span className="block md:whitespace-nowrap">{line1}</span>
+      <span className="block md:whitespace-nowrap">{line2}</span>
     </h1>
   );
 }
