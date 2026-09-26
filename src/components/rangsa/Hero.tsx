@@ -11,6 +11,41 @@ const HEADLINES: [string, string][] = [
 ];
 
 
+function RotatingHeadline() {
+  const [index, setIndex] = useState(0);
+  const [visible, setVisible] = useState(true);
+
+  useEffect(() => {
+    let swap: ReturnType<typeof setTimeout> | undefined;
+    const id = setInterval(() => {
+      setVisible(false);
+      swap = setTimeout(() => {
+        setIndex((i) => (i + 1) % HEADLINES.length);
+        setVisible(true);
+      }, 500);
+    }, 3000);
+    return () => {
+      clearInterval(id);
+      if (swap) clearTimeout(swap);
+    };
+  }, []);
+
+  const [line1, line2] = HEADLINES[index];
+
+  return (
+    <h1
+      aria-live="off"
+      className={`display-xl mt-3 transition-[opacity,transform] duration-500 ease-out md:mt-4 ${
+        visible ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"
+      }`}
+    >
+      {line1}
+      <br />
+      {line2}
+    </h1>
+  );
+}
+
 export function Hero() {
   return (
     <section className="relative isolate overflow-hidden">
