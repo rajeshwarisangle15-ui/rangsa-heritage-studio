@@ -7,7 +7,6 @@ import heroCreating from "@/assets/hero-rangsa-creating.png.asset.json";
 const HEADLINES: [string, string][] = [
   ["Gateway to a", "Forgotten Canvas"],
   ["Art for Everyone,", "From Beginner to Pro"],
-  ["Discover.", "Create. Carry It Forward."],
 ];
 
 
