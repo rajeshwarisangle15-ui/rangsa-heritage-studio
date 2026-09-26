@@ -92,6 +92,33 @@ function AdminShippingPage() {
     onError: (err: Error) => setNotice(err.message),
   });
 
+  const DONE = ["delivered", "cancelled", "returned"];
+  const kitSummary = (() => {
+    const pending = (orders.data?.orders ?? []).filter(
+      (o) => !DONE.includes(String(o.shipping_status)),
+    );
+    const map = new Map<string, { name: string; units: number; online: number; cod: number }>();
+    let totalUnits = 0;
+    for (const o of pending) {
+      const isCod = o.payment_method === "cod";
+      for (const line of o.order_items ?? []) {
+        const name = line.product_name ?? "Kit";
+        const qty = Number(line.quantity) || 0;
+        const row = map.get(name) ?? { name, units: 0, online: 0, cod: 0 };
+        row.units += qty;
+        if (isCod) row.cod += qty;
+        else row.online += qty;
+        map.set(name, row);
+        totalUnits += qty;
+      }
+    }
+    return {
+      rows: [...map.values()].sort((a, b) => b.units - a.units),
+      totalUnits,
+      orderCount: pending.length,
+    };
+  })();
+
   if (orders.isError) {
     return (
       <main className="mx-auto max-w-3xl px-4 py-16">
@@ -116,6 +143,40 @@ function AdminShippingPage() {
           {notice}
         </p>
       ) : null}
+
+      <section className="mt-8 rounded-lg border border-border p-4">
+        <h2 className="text-sm font-medium uppercase tracking-wide">Kits to prepare</h2>
+        <p className="mt-1 text-xs text-muted-foreground">
+          Units still to be made and packed, across orders not yet delivered, cancelled or returned.
+        </p>
+        {orders.isLoading ? (
+          <p className="mt-3 text-sm text-muted-foreground">Loading…</p>
+        ) : kitSummary.rows.length === 0 ? (
+          <p className="mt-3 text-sm text-muted-foreground">Nothing pending right now.</p>
+        ) : (
+          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {kitSummary.rows.map((row) => (
+              <div key={row.name} className="rounded-md border border-border px-3 py-3">
+                <div className="text-xs uppercase tracking-wide text-muted-foreground">
+                  {row.name}
+                </div>
+                <div className="mt-1 font-serif text-2xl">{row.units}</div>
+                <div className="text-xs text-muted-foreground">
+                  {row.units === 1 ? "unit" : "units"} · {row.online} online · {row.cod} COD
+                </div>
+              </div>
+            ))}
+            <div className="rounded-md border border-border bg-muted/40 px-3 py-3">
+              <div className="text-xs uppercase tracking-wide text-muted-foreground">Total</div>
+              <div className="mt-1 font-serif text-2xl">{kitSummary.totalUnits}</div>
+              <div className="text-xs text-muted-foreground">
+                across {kitSummary.orderCount} {kitSummary.orderCount === 1 ? "order" : "orders"}
+              </div>
+            </div>
+          </div>
+        )}
+      </section>
+
 
       <section className="mt-8 rounded-lg border border-border p-4">
         <h2 className="text-sm font-medium uppercase tracking-wide">Courier check</h2>
