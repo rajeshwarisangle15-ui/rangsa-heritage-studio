@@ -1,5 +1,4 @@
 const notes = [
-  "Buy 1 Get 1 Free — limited offer",
   "Pre-orders now open",
   "COD available",
   "Online payment available",
@@ -11,7 +10,7 @@ export function AnnouncementBar() {
       <div className="container-page flex h-9 items-center justify-center">
         {/* compact on small screens, full line from sm up */}
         <p className="text-[0.55rem] uppercase tracking-[0.18em] text-maroon/80 sm:hidden">
-          Buy 1 Get 1 Free <span className="text-gold/80">•</span> COD available
+          Pre-orders open <span className="text-gold/80">•</span> COD available
         </p>
         <p className="hidden items-center gap-3 whitespace-nowrap sm:flex">
           {notes.map((n, i) => (
