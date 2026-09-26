@@ -1,8 +1,50 @@
+import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import wall from "@/assets/hero-wall.jpg";
 import { trackPixelCustom } from "@/lib/pixel";
 import heroCreating from "@/assets/hero-rangsa-creating.png.asset.json";
 
+const HEADLINES: [string, string][] = [
+  ["Gateway to a", "Forgotten Canvas"],
+  ["Art for Everyone,", "From Beginner to Pro"],
+  ["Discover.", "Create. Carry It Forward."],
+];
+
+
+function RotatingHeadline() {
+  const [index, setIndex] = useState(0);
+  const [visible, setVisible] = useState(true);
+
+  useEffect(() => {
+    let swap: ReturnType<typeof setTimeout> | undefined;
+    const id = setInterval(() => {
+      setVisible(false);
+      swap = setTimeout(() => {
+        setIndex((i) => (i + 1) % HEADLINES.length);
+        setVisible(true);
+      }, 500);
+    }, 3000);
+    return () => {
+      clearInterval(id);
+      if (swap) clearTimeout(swap);
+    };
+  }, []);
+
+  const [line1, line2] = HEADLINES[index] ?? HEADLINES[0]!;
+
+  return (
+    <h1
+      aria-live="off"
+      className={`display-xl mt-3 transition-[opacity,transform] duration-500 ease-out md:mt-4 ${
+        visible ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"
+      }`}
+    >
+      {line1}
+      <br />
+      {line2}
+    </h1>
+  );
+}
 
 export function Hero() {
   return (
@@ -25,11 +67,7 @@ export function Hero() {
             DIY Indian Art Kits
           </p>
 
-          <h1 className="display-xl mt-3 md:mt-4">
-            Gateway to a
-            <br />
-            Forgotten Canvas
-          </h1>
+          <RotatingHeadline />
 
 
           <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3 sm:mt-6 sm:gap-x-8 sm:gap-y-4 md:mt-8">
