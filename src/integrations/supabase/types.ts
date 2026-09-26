@@ -84,6 +84,9 @@ export type Database = {
           shipping_status: string
           shiprocket_order_id: string | null
           shiprocket_shipment_id: string | null
+          shopify_order_id: string | null
+          shopify_order_name: string | null
+          shopify_synced_at: string | null
           status: string
           subtotal_inr: number
           total_inr: number
@@ -114,6 +117,9 @@ export type Database = {
           shipping_status?: string
           shiprocket_order_id?: string | null
           shiprocket_shipment_id?: string | null
+          shopify_order_id?: string | null
+          shopify_order_name?: string | null
+          shopify_synced_at?: string | null
           status?: string
           subtotal_inr?: number
           total_inr?: number
@@ -144,6 +150,9 @@ export type Database = {
           shipping_status?: string
           shiprocket_order_id?: string | null
           shiprocket_shipment_id?: string | null
+          shopify_order_id?: string | null
+          shopify_order_name?: string | null
+          shopify_synced_at?: string | null
           status?: string
           subtotal_inr?: number
           total_inr?: number
