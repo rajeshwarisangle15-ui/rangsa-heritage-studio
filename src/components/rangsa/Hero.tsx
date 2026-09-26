@@ -67,11 +67,7 @@ export function Hero() {
             DIY Indian Art Kits
           </p>
 
-          <h1 className="display-xl mt-3 md:mt-4">
-            Gateway to a
-            <br />
-            Forgotten Canvas
-          </h1>
+          <RotatingHeadline />
 
 
           <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3 sm:mt-6 sm:gap-x-8 sm:gap-y-4 md:mt-8">
