@@ -118,6 +118,40 @@ function AdminShippingPage() {
       ) : null}
 
       <section className="mt-8 rounded-lg border border-border p-4">
+        <h2 className="text-sm font-medium uppercase tracking-wide">Kits to prepare</h2>
+        <p className="mt-1 text-xs text-muted-foreground">
+          Units still to be made and packed, across orders not yet delivered, cancelled or returned.
+        </p>
+        {orders.isLoading ? (
+          <p className="mt-3 text-sm text-muted-foreground">Loading…</p>
+        ) : kitSummary.rows.length === 0 ? (
+          <p className="mt-3 text-sm text-muted-foreground">Nothing pending right now.</p>
+        ) : (
+          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {kitSummary.rows.map((row) => (
+              <div key={row.name} className="rounded-md border border-border px-3 py-3">
+                <div className="text-xs uppercase tracking-wide text-muted-foreground">
+                  {row.name}
+                </div>
+                <div className="mt-1 font-serif text-2xl">{row.units}</div>
+                <div className="text-xs text-muted-foreground">
+                  {row.units === 1 ? "unit" : "units"} · {row.online} online · {row.cod} COD
+                </div>
+              </div>
+            ))}
+            <div className="rounded-md border border-border bg-muted/40 px-3 py-3">
+              <div className="text-xs uppercase tracking-wide text-muted-foreground">Total</div>
+              <div className="mt-1 font-serif text-2xl">{kitSummary.totalUnits}</div>
+              <div className="text-xs text-muted-foreground">
+                across {kitSummary.orderCount} {kitSummary.orderCount === 1 ? "order" : "orders"}
+              </div>
+            </div>
+          </div>
+        )}
+      </section>
+
+
+      <section className="mt-8 rounded-lg border border-border p-4">
         <h2 className="text-sm font-medium uppercase tracking-wide">Courier check</h2>
         <div className="mt-3 flex flex-wrap items-center gap-2">
           <input
