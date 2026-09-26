@@ -16,8 +16,9 @@ const VARIANTS: Record<string, number> = {
 export type ShopifySyncResult = { ok: boolean; shopifyOrderId: string | null; message: string };
 
 export async function syncOrderToShopify(orderId: string): Promise<ShopifySyncResult> {
-  const token = process.env["SHOPIFY_ACCESS_TOKEN"];
-  if (!token) return { ok: false, shopifyOrderId: null, message: "Shopify is not configured." };
+  const { getOrdersAppToken } = await import("./shopify-admin-auth.server");
+  const token = await getOrdersAppToken();
+  if (!token) return { ok: false, shopifyOrderId: null, message: "Shopify orders app is not configured." };
 
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   const { data: order, error } = await supabaseAdmin
