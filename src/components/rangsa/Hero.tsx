@@ -30,7 +30,7 @@ function RotatingHeadline() {
     };
   }, []);
 
-  const [line1, line2] = HEADLINES[index];
+  const [line1, line2] = HEADLINES[index] ?? HEADLINES[0]!;
 
   return (
     <h1
