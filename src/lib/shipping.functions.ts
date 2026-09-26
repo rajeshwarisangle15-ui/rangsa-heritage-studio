@@ -146,6 +146,14 @@ export const createShipmentForMyOrder = createServerFn({ method: "POST" })
       .maybeSingle();
     if (!order || order.user_id !== ctx.userId) throw new Error("Order not found.");
 
+    // Record the confirmed order in Shopify (never blocks the order).
+    try {
+      const { syncOrderToShopify } = await import("./shopify-orders.server");
+      await syncOrderToShopify(data.orderId);
+    } catch (err) {
+      console.error("Shopify order sync failed", data.orderId, err);
+    }
+
     try {
       const { fulfilOrderById } = await import("./shiprocket-fulfilment.server");
       const result = await fulfilOrderById(data.orderId);
