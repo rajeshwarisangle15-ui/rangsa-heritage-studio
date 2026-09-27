@@ -5,7 +5,7 @@ import { site, whatsappLink } from "@/lib/site";
 
 const title = "Terms & Conditions — RangSa Art Kits";
 const description =
-  "RangSa purchase terms: pre-orders, online payment and Cash on Delivery, shipping, and our no-returns and no-exchanges policy on DIY Indian art kits.";
+  "RangSa purchase terms: online payment and Cash on Delivery, shipping, and our no-returns and no-exchanges policy on DIY Indian art kits.";
 
 export const Route = createFileRoute("/terms")({
   head: () => ({
@@ -28,9 +28,9 @@ const sections = [
     ],
   },
   {
-    heading: "Pre-orders & Early-stage Purchases",
+    heading: "Orders & Dispatch",
     body: [
-      "RangSa is currently accepting pre-orders. Your kit is made and packed after your order is confirmed, so dispatch may take longer than a ready-stock purchase. We share dispatch details by email or WhatsApp as soon as your kit is on its way.",
+      "Orders are now open, including bulk orders. We share dispatch details by email or WhatsApp as soon as your kit is on its way.",
       "Kit contents, motifs and packaging may vary slightly as we refine each kit at this early stage. The art form, materials and finished result stay as described.",
     ],
   },

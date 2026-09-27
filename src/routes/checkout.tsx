@@ -635,7 +635,7 @@ function Checkout() {
                   </div>
                 )}
                 <p className="body-note mt-4">
-                  RangSa is currently accepting pre-orders. Cash on Delivery is available, and
+                  Orders are now open, including bulk orders. Cash on Delivery is available, and
                   online payments are processed securely by Razorpay.
                 </p>
                 <p className="body-note mt-3">
