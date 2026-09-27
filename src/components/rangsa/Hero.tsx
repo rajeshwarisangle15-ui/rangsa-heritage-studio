@@ -17,12 +17,13 @@ function RotatingHeadline() {
   useEffect(() => {
     let swap: ReturnType<typeof setTimeout> | undefined;
     const id = setInterval(() => {
+      // ease out slowly, hold a beat with no text, then settle in even slower
       setVisible(false);
       swap = setTimeout(() => {
         setIndex((i) => (i + 1) % HEADLINES.length);
         setVisible(true);
-      }, 500);
-    }, 3000);
+      }, 900);
+    }, 5000);
     return () => {
       clearInterval(id);
       if (swap) clearTimeout(swap);
@@ -34,8 +35,10 @@ function RotatingHeadline() {
   return (
     <h1
       aria-live="off"
-      className={`display-xl mt-3 transition-[opacity,transform] duration-500 ease-out md:mt-4 md:text-[clamp(2.6rem,4.8vw,4.3rem)] ${
-        visible ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"
+      className={`display-xl mt-3 transition-[opacity,transform] md:mt-4 md:text-[clamp(2.6rem,4.8vw,4.3rem)] ${
+        visible
+          ? "translate-y-0 opacity-100 duration-[1100ms] ease-out"
+          : "translate-y-1 opacity-0 duration-[900ms] ease-in"
       }`}
     >
       <span className="block md:whitespace-nowrap">{line1}</span>
