@@ -150,7 +150,7 @@ export function Footer() {
         <div className="mt-9 border-t border-border/70 pt-5 pb-7 sm:mt-14 sm:pt-6 sm:pb-10">
           <div className="flex justify-center sm:justify-end">
             <p className="text-center text-[0.62rem] uppercase tracking-[0.22em] text-muted-foreground">
-              Pre-orders open · COD available · © 2026 RangSa
+              Orders open · Bulk orders welcome · COD available · © 2026 RangSa
             </p>
           </div>
         </div>

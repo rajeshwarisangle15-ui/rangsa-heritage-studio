@@ -17,12 +17,13 @@ function RotatingHeadline() {
   useEffect(() => {
     let swap: ReturnType<typeof setTimeout> | undefined;
     const id = setInterval(() => {
+      // ease out slowly, hold a beat with no text, then settle in even slower
       setVisible(false);
       swap = setTimeout(() => {
         setIndex((i) => (i + 1) % HEADLINES.length);
         setVisible(true);
-      }, 500);
-    }, 3000);
+      }, 900);
+    }, 5000);
     return () => {
       clearInterval(id);
       if (swap) clearTimeout(swap);
