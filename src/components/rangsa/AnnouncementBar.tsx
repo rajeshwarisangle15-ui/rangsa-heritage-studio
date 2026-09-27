@@ -1,7 +1,7 @@
 const notes = [
-  "Pre-orders now open",
+  "Orders now open",
+  "Bulk orders welcome",
   "COD available",
-  "Online payment available",
 ];
 
 export function AnnouncementBar() {
@@ -10,7 +10,7 @@ export function AnnouncementBar() {
       <div className="container-page flex h-9 items-center justify-center">
         {/* compact on small screens, full line from sm up */}
         <p className="text-[0.55rem] uppercase tracking-[0.18em] text-maroon/80 sm:hidden">
-          Pre-orders open <span className="text-gold/80">•</span> COD available
+          Orders open <span className="text-gold/80">•</span> Bulk orders welcome
         </p>
         <p className="hidden items-center gap-3 whitespace-nowrap sm:flex">
           {notes.map((n, i) => (
