@@ -145,7 +145,7 @@ export function ProductCard({
         params={{ slug: product.slug }}
         className="flex h-full flex-col"
       >
-        <div className="zoom-frame border border-border/70 bg-card transition-shadow duration-700 group-hover:shadow-[var(--shadow-haveli)]">
+        <div className="zoom-frame rounded-[1.35rem] border border-border/70 bg-card shadow-[0_20px_45px_-30px_color-mix(in_oklab,var(--maroon)_26%,transparent)] transition-all duration-500 ease-out group-hover:-translate-y-1.5 group-hover:rounded-[1.75rem] group-hover:shadow-[var(--shadow-lift)]">
           <img
             src={product.image}
             alt={product.name}
