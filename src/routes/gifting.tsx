@@ -51,7 +51,7 @@ function GiftingPage() {
           </a>
         </Reveal>
 
-        <Reveal delay={120} className="zoom-frame mt-14 border border-border/70">
+        <Reveal delay={120} className="zoom-frame mt-14 rounded-[1.35rem] lg:rounded-[2.25rem] border border-border/70 shadow-[0_20px_45px_-30px_color-mix(in_oklab,var(--maroon)_26%,transparent)]">
           <img
             src={gift}
             alt="Stacked maroon and deep green RangSa gift boxes with gold lotus foiling"
@@ -62,7 +62,7 @@ function GiftingPage() {
           />
         </Reveal>
 
-        <div className="mt-16 grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-16 grid gap-px overflow-hidden rounded-[1.25rem] border border-border bg-border sm:grid-cols-2 lg:grid-cols-4 lg:rounded-[1.75rem]">
           {giftCategories.map((g, i) => (
             <Reveal key={g.title} delay={i * 110} className="bg-background">
               <div className="h-full px-8 py-12">
