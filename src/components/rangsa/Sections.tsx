@@ -106,7 +106,7 @@ export function Process() {
           {steps.map((s, i) => (
             <Reveal as="li" key={s.title} delay={i * 150} className="min-w-[68%] sm:min-w-0">
               <div className="flex h-full flex-col">
-                <div className="zoom-frame border border-border/70 bg-card">
+                <div className="zoom-frame rounded-[1.25rem] lg:rounded-[1.75rem] border border-border/70 bg-card shadow-[0_20px_45px_-30px_color-mix(in_oklab,var(--maroon)_26%,transparent)]">
                   <img
                     src={s.image}
                     alt={s.alt}
@@ -209,7 +209,7 @@ export function Gifting() {
   return (
     <section className="haveli-wall section-y">
       <div className="container-page grid items-start gap-6 sm:gap-8 lg:grid-cols-2 lg:gap-20">
-        <Reveal className="zoom-frame border border-border/70">
+        <Reveal className="zoom-frame rounded-[1.35rem] lg:rounded-[2.25rem] border border-border/70 shadow-[0_20px_45px_-30px_color-mix(in_oklab,var(--maroon)_26%,transparent)]">
           <img
             src={gifting}
             alt="Maroon and deep green RangSa gift boxes with gold lotus foiling"

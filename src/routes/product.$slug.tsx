@@ -66,7 +66,7 @@ function ProductPage() {
   return (
     <div className="page-top">
       <div className="container-page grid items-start gap-12 md:grid-cols-2 md:gap-16">
-        <Reveal className="zoom-frame border border-border/70">
+        <Reveal className="zoom-frame rounded-[1.35rem] lg:rounded-[2.25rem] border border-border/70 shadow-[0_20px_45px_-30px_color-mix(in_oklab,var(--maroon)_26%,transparent)]">
           <img
             src={product.image}
             alt={product.name}
@@ -95,7 +95,7 @@ function ProductPage() {
           <VineRule className="mt-7 h-4 w-36 text-gold" />
           <p className="body-lede mt-7">{product.short}</p>
 
-          <dl className="mt-9 grid gap-px border border-border bg-border sm:grid-cols-3">
+          <dl className="mt-9 grid gap-px overflow-hidden rounded-[1rem] border border-border bg-border sm:grid-cols-3 lg:rounded-[1.25rem]">
             {[
               ["Difficulty", product.difficulty],
               ["Time", product.time],
@@ -111,7 +111,7 @@ function ProductPage() {
           </dl>
 
           {product.gifting && (
-            <div className="mt-9 flex items-start gap-3 border border-border/70 bg-secondary/50 px-5 py-4">
+            <div className="mt-9 flex items-start gap-3 rounded-[1rem] lg:rounded-[1.25rem] border border-border/70 bg-secondary/50 px-5 py-4">
               <Paisley className="mt-1 h-6 w-7 shrink-0 text-gold" />
               <p className="text-sm font-light leading-relaxed text-muted-foreground">
                 {product.gifting}

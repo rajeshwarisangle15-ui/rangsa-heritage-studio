@@ -411,7 +411,7 @@ function Checkout() {
                         width={200}
                         height={250}
                         loading="lazy"
-                        className="h-24 w-20 shrink-0 border border-border/70 object-cover"
+                        className="h-24 w-20 shrink-0 rounded-[0.85rem] border border-border/70 object-cover"
                       />
                       <div className="min-w-0 flex-1">
                         <p className="text-[0.55rem] uppercase tracking-[0.26em] text-muted-foreground">

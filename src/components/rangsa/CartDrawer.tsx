@@ -76,7 +76,7 @@ export function CartDrawer() {
                       to="/product/$slug"
                       params={{ slug: product.slug }}
                       onClick={() => setOpen(false)}
-                      className="shrink-0 border border-border/70"
+                      className="shrink-0 overflow-hidden rounded-[0.85rem] border border-border/70"
                     >
                       <img
                         src={product.image}
